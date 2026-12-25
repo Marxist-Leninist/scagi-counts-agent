@@ -1,0 +1,26 @@
+{
+  "experiments/README-durable-transformer.md": {
+    "bytes": 7088,
+    "sha256": "9067f3bac73d906dfd21e6fc023e69a17d3b95c6afb1d1f111b6e4d662cdcaec"
+  },
+  "experiments/test_training_agent.py": {
+    "bytes": 9235,
+    "sha256": "ff3f2e3139c3c4a894de02d698137788e6af0b1eb4b94a292bdc83a773a54aa8"
+  },
+  "experiments/training-receipt.json": {
+    "bytes": 3456,
+    "sha256": "217e3d15a3a53acfccd6ccd80dcf0379883e2367cf5cd300fb58eb11f7fceca8"
+  },
+  "src/sgca_agent_cli.py": {
+    "bytes": 9223,
+    "sha256": "62e59f77a12c5deed74d64d9c2475125c289fca215a2fecd992e41b99504a69e"
+  },
+  "src/sgca_training_agent.py": {
+    "bytes": 15564,
+    "sha256": "d537a0999566851b3e01175b618c28cfdd916990d6d5f8ee9f57e27ae8f2abaa"
+  },
+  "src/sgca_transformer_task.py": {
+    "bytes": 11342,
+    "sha256": "2bd596693f86ba64089f423bf274e12cd06122fe1611c3f32661f645c797c857"
+  }
+}

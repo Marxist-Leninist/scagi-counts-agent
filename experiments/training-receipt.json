@@ -1,0 +1,108 @@
+{
+  "checks": {
+    "actual_worker_auto_cpu_training": {
+      "actual_device": "cpu",
+      "checkpoint_sha": "d1d029128ba3682e03c3474018c23ee914b9b2b7dece6470b46b21f1f687b3ae",
+      "initial_dev": {
+        "bpb": 7.059623320350834,
+        "max_ref_logit_error": 0.0,
+        "nll_nats": 4.89335800031642,
+        "tokens": 1550,
+        "top1": 0.00903225806451613
+      },
+      "metrics": {
+        "dev": {
+          "bpb": 1.0346649627238667,
+          "max_ref_logit_error": 0.0,
+          "nll_nats": 0.7171751017362091,
+          "tokens": 1550,
+          "top1": 0.7806451612903226
+        },
+        "initial_test": {
+          "bpb": 7.04520797027517,
+          "max_ref_logit_error": 0.0,
+          "nll_nats": 4.883366041054689,
+          "tokens": 1458,
+          "top1": 0.015089163237311385
+        },
+        "test": {
+          "bpb": 1.175417855642936,
+          "max_ref_logit_error": 0.0,
+          "nll_nats": 0.8147375726187178,
+          "tokens": 1458,
+          "top1": 0.7626886145404664
+        }
+      },
+      "model_sha": "72366ef413e49057a8096a20132f06f31764a7941b597f10030d5462610df9be",
+      "params": 26368,
+      "plan": {
+        "architecture": "tiny-causal-byte-transformer-v1",
+        "checkpoint_limit": 16777216,
+        "chunk_steps": 8,
+        "data": {
+          "dev": {
+            "bytes": 1599,
+            "docs": 49,
+            "sha256": "7f52a6e401b40cde2b707fa2bf7ae9674f799d500ac3ff61e3562d052878fbb4"
+          },
+          "test": {
+            "bytes": 1504,
+            "docs": 46,
+            "sha256": "564ec67191b7b09a12aa1f8a53b9c10aab85b2eea25b1dee20ef68c22b3cbe4f"
+          },
+          "train": {
+            "bytes": 13601,
+            "docs": 417,
+            "sha256": "d52f27bfab2b7dfb7018c25b74f7c2835eaeba001f02e3759ddd677add182de4"
+          }
+        },
+        "dataset": "synthetic-language-v1",
+        "device": {
+          "device": "cpu",
+          "threads": 1,
+          "torch": "2.7.1+cpu"
+        },
+        "device_policy": {
+          "reason": "GPU not owner-admitted; CPU fallback",
+          "requested": "auto",
+          "selected": "cpu"
+        },
+        "total_steps": 96
+      },
+      "qualified": true,
+      "step": 96
+    },
+    "cancel_inflight": true,
+    "causal_future_control": true,
+    "checkpoint_corruption_denied": true,
+    "concurrent_claim_single_commit": true,
+    "continuous_ticks": 15,
+    "crash_resume": {
+      "checkpoint_before": "2d35f5f035a6b7c1ef9578d9e7c34abf5b43f142fc6e395d594f71b86e327bf3",
+      "checkpoint_bytes": 349207,
+      "checkpoint_bytes_exact": true,
+      "committed_before": 32,
+      "continuous_claims": 15,
+      "exit": 91,
+      "metric_exact": true,
+      "model_digest": "72366ef413e49057a8096a20132f06f31764a7941b597f10030d5462610df9be",
+      "model_optimizer_digest": "5ce361887321b1f99046cedf883773b51525781fb50c6134e6a6801810248794",
+      "resume_claims": 16
+    },
+    "expired_deadline": true,
+    "expired_lease_reclaim": true,
+    "stale_owner_steer": {
+      "final_epoch": 4,
+      "new_target": 24,
+      "qualified": true,
+      "stale_chunk_rejected": true
+    },
+    "strict_cuda_denied_without_owner": true,
+    "typed_policy_and_duplicate": 10
+  },
+  "max_child_rss_kib": 299964,
+  "max_parent_rss_kib": 298072,
+  "passed_groups": 12,
+  "scope": "actual synthetic causal Transformer CPU only; no physical GPU test, no general intelligence",
+  "wall_seconds": 49.79696350600011
+}

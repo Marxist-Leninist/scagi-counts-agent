@@ -124,6 +124,9 @@ def route_and_solve(
 
 def main() -> int:
     # Additive isolated durable mode; legacy parser and routes remain untouched.
+    if sys.argv[1:2] == ["--durable-train"]:
+        from sgca_training_agent import main as train_main
+        return train_main(sys.argv[2:])
     if sys.argv[1:2] == ["--durable"]:
         from sgca_always_on import main as durable_main
         return durable_main(sys.argv[2:])
