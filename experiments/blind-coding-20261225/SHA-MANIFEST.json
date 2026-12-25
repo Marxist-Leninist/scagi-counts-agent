@@ -1,0 +1,34 @@
+{
+  "experiments/blind-coding-20261225/README.md": {
+    "bytes": 3090,
+    "sha256": "3704caabf30576fed4315b36f960ccad6325888897ea3fe2dd5df7a99626e845"
+  },
+  "experiments/blind-coding-20261225/blind-receipt.json": {
+    "bytes": 6785,
+    "sha256": "89b8df9d5f6e3877b8dfd747cdc86e17a906845d91ac7835c0c57c1da74b0bd3"
+  },
+  "experiments/blind-coding-20261225/cli_ast_only.py": {
+    "bytes": 1093,
+    "sha256": "6953891a8d093baa7a4008b939ca0b4c9e0fa03366c460ecc9e53000f4193d15"
+  },
+  "experiments/blind-coding-20261225/frozen-panel.json": {
+    "bytes": 2257,
+    "sha256": "5de8db72282157d5e2a3a221fec47f1ef82a55126b33daabaf1fc8031b53ed0b"
+  },
+  "experiments/blind-coding-20261225/initial-evaluator-receipt.json": {
+    "bytes": 6671,
+    "sha256": "0bb35613b6fa8078ba8de95287cca91b4007194f734f3cad46b986bb66bfcee4"
+  },
+  "experiments/blind-coding-20261225/initial-evaluator.py": {
+    "bytes": 6703,
+    "sha256": "a5293635e09e9c35f08f98aef44c6d00ed54ddecc6abd81d8e34a36598a3f25b"
+  },
+  "experiments/blind-coding-20261225/rescore.py": {
+    "bytes": 1745,
+    "sha256": "c549ba67cb370fee50368e7023016be846bd2d05d6c5f9d0c953309b6adf1f0e"
+  },
+  "experiments/blind-coding-20261225/run_blind.py": {
+    "bytes": 7252,
+    "sha256": "0a28b9f3daa9bf6c7671ca103f49f2c26d7f79316d683e6363b95797dc22998d"
+  }
+}

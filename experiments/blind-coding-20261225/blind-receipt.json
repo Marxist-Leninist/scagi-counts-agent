@@ -1,0 +1,207 @@
+{
+  "evaluator_correction": "Initial evaluator falsely rejected supported return annotation int and tuple assignment; added only inert annotation acceptance and local tuple destructuring to bounded AST interpreter. Same frozen cases, same generated code, no agent rerun or repair.",
+  "panel_sha256": "5de8db72282157d5e2a3a221fec47f1ef82a55126b33daabaf1fc8031b53ed0b",
+  "rows": [
+    {
+      "blocked": false,
+      "code": "def locate_sorted(arr, target) -> int:\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        if arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n",
+      "code_sha256": "3f19b56b35442c51b65f629fdec8129ade417adf7c487a82dcec927856ba1016",
+      "exit": 0,
+      "hidden": [
+        {
+          "actual": -1,
+          "expected": -1,
+          "pass": true
+        },
+        {
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "actual": -1,
+          "expected": -1,
+          "pass": true
+        },
+        {
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "actual": 4,
+          "expected": 4,
+          "pass": true
+        },
+        {
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "actual": -1,
+          "expected": -1,
+          "pass": true
+        },
+        {
+          "actual": 5,
+          "expected": 5,
+          "pass": true
+        },
+        {
+          "actual": -1,
+          "expected": -1,
+          "pass": true
+        }
+      ],
+      "id": "supported-binary",
+      "passed": 9,
+      "reported_ok": true,
+      "route": "sgca_py_synth_bsearch",
+      "stderr": "",
+      "stdout": "AST_SYNTAX_ONLY_NO_EXECUTION",
+      "strategy_hits": [
+        {
+          "skill_id": "py_synth_bsearch",
+          "strategy_tag": "py_synth_bsearch",
+          "total_score": 8844
+        },
+        {
+          "skill_id": "py_synth_intervals",
+          "strategy_tag": "py_synth_intervals",
+          "total_score": 4192
+        },
+        {
+          "skill_id": "py_synth_toposort",
+          "strategy_tag": "py_synth_toposort",
+          "total_score": 3804
+        }
+      ],
+      "total": 9
+    },
+    {
+      "blocked": false,
+      "code": "def count_lis(arr, target) -> int:\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        if arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n",
+      "code_sha256": "2cb8bf7a16d79c7fe69e94323fd54bfb127ea909fdde057b79f13831d757c300",
+      "exit": 0,
+      "hidden": [
+        {
+          "error": "function signature",
+          "expected": 0,
+          "pass": false
+        },
+        {
+          "error": "function signature",
+          "expected": 1,
+          "pass": false
+        },
+        {
+          "error": "function signature",
+          "expected": 2,
+          "pass": false
+        },
+        {
+          "error": "function signature",
+          "expected": 5,
+          "pass": false
+        },
+        {
+          "error": "function signature",
+          "expected": 1,
+          "pass": false
+        },
+        {
+          "error": "function signature",
+          "expected": 3,
+          "pass": false
+        },
+        {
+          "error": "function signature",
+          "expected": 3,
+          "pass": false
+        },
+        {
+          "error": "function signature",
+          "expected": 1,
+          "pass": false
+        }
+      ],
+      "id": "unseen-subsequence",
+      "passed": 0,
+      "reported_ok": true,
+      "route": "sgca_py_synth_bsearch",
+      "stderr": "",
+      "stdout": "AST_SYNTAX_ONLY_NO_EXECUTION",
+      "strategy_hits": [
+        {
+          "skill_id": "py_synth_bsearch",
+          "strategy_tag": "py_synth_bsearch",
+          "total_score": 5066
+        },
+        {
+          "skill_id": "py_synth_bfs",
+          "strategy_tag": "py_synth_bfs",
+          "total_score": 3934
+        },
+        {
+          "skill_id": "py_synth_matrix",
+          "strategy_tag": "py_synth_matrix",
+          "total_score": 3410
+        }
+      ],
+      "total": 8
+    },
+    {
+      "blocked": false,
+      "code": "def train_tiny(intervals):\n    if not intervals:\n        return []\n    pts = sorted((int(a), int(b)) for a, b in intervals)\n    merged = [[pts[0][0], pts[0][1]]]\n    for start, end in pts[1:]:\n        if start <= merged[-1][1]:\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n    return [tuple(x) if isinstance(intervals[0], tuple) else x for x in merged]\n",
+      "code_sha256": "0c2d105e12f003317b5373596c99840b604e77d255b690d0eec0f90823c3c05b",
+      "dynamic": "not executed: structural prerequisite failed",
+      "exit": 0,
+      "function_present": true,
+      "id": "unseen-transformer",
+      "passed": 0,
+      "reported_ok": true,
+      "route": "sgca_py_synth_intervals",
+      "stderr": "",
+      "stdout": "AST_SYNTAX_ONLY_NO_EXECUTION",
+      "strategy_hits": [
+        {
+          "skill_id": "py_synth_intervals",
+          "strategy_tag": "py_synth_intervals",
+          "total_score": 4174
+        },
+        {
+          "skill_id": "log_topk_freq",
+          "strategy_tag": "cli_log_topk",
+          "total_score": 4158
+        },
+        {
+          "skill_id": "py_synth_primes",
+          "strategy_tag": "py_synth_primes",
+          "total_score": 3596
+        }
+      ],
+      "structural": {
+        "AdamW": false,
+        "CPU/CUDA selection": false,
+        "actual embedding": false,
+        "backward call": false,
+        "causal mask": false,
+        "checkpoint save": false,
+        "cross-entropy": false,
+        "held-out evaluation": false,
+        "optimizer step": false,
+        "self-attention": false,
+        "torch import": false
+      },
+      "total": 11
+    }
+  ],
+  "scope": "CLI synthesis unchanged; syntax-only sandbox interception; no generated code executed; hidden pure cases independently AST-interpreted; no trainer solution or hidden tests supplied. One attempt each. Fresh workspaces. Not benchmark of open-ended task success.",
+  "source_hashes": {
+    "sgca_agent_cli.py": "219ef70b003fd2caf5d45a215c71f88779a30095c98026d8c6fde378f58c1418",
+    "sgca_counts_memory.py": "68c08fb10306401335bbeccec43c243c95ccc0ef8573e9bccf0e26b46289b489",
+    "sgca_policy.py": "c3ed7d54d457f831b4c2bd42e1309418201126bfaec080624e6e1a8d116dd9e5",
+    "sgca_python_agent.py": "b4e78358d92b068aad99de3d0451e4c6cfce91c0230d9906374dffd8ab236e45"
+  }
+}
