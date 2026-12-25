@@ -1,0 +1,29 @@
+{
+  "actual_cli": {
+    "attempts": 291,
+    "code": "def aggregate(nums):\n    return sum([x for x in nums if x > 0])\n",
+    "cost": 3,
+    "elapsed_ms": 2.6895209999793224,
+    "reason": null,
+    "retained": 112,
+    "status": "candidate",
+    "term": [
+      "sum",
+      [
+        "positive",
+        [
+          "input"
+        ]
+      ]
+    ]
+  },
+  "malformed": {
+    "reason": "malformed example input",
+    "status": "abstain"
+  },
+  "no_examples": {
+    "reason": "unsupported name/example schema",
+    "status": "abstain"
+  },
+  "source_exact": true
+}

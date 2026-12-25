@@ -1,0 +1,2224 @@
+{
+  "child_maxrss_kib": 14976,
+  "frozen_sha256": "3acea8e7913fd9678b40a6683a5117470bd44adae9b66835a5d5c07926865cd1",
+  "parent_maxrss_kib": 14976,
+  "rows": [
+    {
+      "id": "sum-positive-even",
+      "original": {
+        "elapsed_ms": 203.6551470000063,
+        "raw_code": "def sum_even_above_zero(a, b):\n    if not a or not b:\n        return []\n    rows, cols, inner = len(a), len(b[0]), len(b)\n    if len(a[0]) != inner:\n        raise ValueError(\"Incompatible matrix dimensions\")\n    return [[sum(a[i][k] * b[k][j] for k in range(inner)) for j in range(cols)] for i in range(rows)]\n",
+        "reported_ok": true,
+        "route": "sgca_py_synth_matrix",
+        "score": {
+          "details": [
+            {
+              "error": "signature",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 14,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 10,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 22,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 16,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 4,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 14,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 8,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 10,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 16,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 26,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 2,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 18,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 10,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 8,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 28,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 2,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 6,
+              "pass": false
+            }
+          ],
+          "pass": 0,
+          "status": "tested by closed AST interpreter",
+          "total": 32,
+          "unsupported": 32,
+          "wrong": 0
+        }
+      },
+      "search": {
+        "attempts": 1738,
+        "code": "def sum_even_above_zero(nums):\n    return sum([x for x in [x for x in nums if x > 0] if x % 2 == 0])\n",
+        "cost": 4,
+        "elapsed_ms": 12.560905999976058,
+        "reason": null,
+        "retained": 562,
+        "score": {
+          "details": [
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 14,
+              "expected": 14,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 10,
+              "expected": 10,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 22,
+              "expected": 22,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 16,
+              "expected": 16,
+              "pass": true
+            },
+            {
+              "actual": 4,
+              "expected": 4,
+              "pass": true
+            },
+            {
+              "actual": 6,
+              "expected": 6,
+              "pass": true
+            },
+            {
+              "actual": 14,
+              "expected": 14,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 8,
+              "expected": 8,
+              "pass": true
+            },
+            {
+              "actual": 10,
+              "expected": 10,
+              "pass": true
+            },
+            {
+              "actual": 6,
+              "expected": 6,
+              "pass": true
+            },
+            {
+              "actual": 16,
+              "expected": 16,
+              "pass": true
+            },
+            {
+              "actual": 26,
+              "expected": 26,
+              "pass": true
+            },
+            {
+              "actual": 2,
+              "expected": 2,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 6,
+              "expected": 6,
+              "pass": true
+            },
+            {
+              "actual": 18,
+              "expected": 18,
+              "pass": true
+            },
+            {
+              "actual": 10,
+              "expected": 10,
+              "pass": true
+            },
+            {
+              "actual": 6,
+              "expected": 6,
+              "pass": true
+            },
+            {
+              "actual": 8,
+              "expected": 8,
+              "pass": true
+            },
+            {
+              "actual": 28,
+              "expected": 28,
+              "pass": true
+            },
+            {
+              "actual": 2,
+              "expected": 2,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 6,
+              "expected": 6,
+              "pass": true
+            }
+          ],
+          "pass": 32,
+          "status": "tested by closed AST interpreter",
+          "total": 32,
+          "unsupported": 0,
+          "wrong": 0
+        },
+        "status": "candidate",
+        "term": [
+          "sum",
+          [
+            "even",
+            [
+              "positive",
+              [
+                "input"
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "rise-count",
+      "original": {
+        "elapsed_ms": 125.78537100000631,
+        "raw_code": "def count_upward_edges(text: str):\n    out = {}\n    section = None\n    for raw in (text or \"\").splitlines():\n        line = raw.strip()\n        if not line or line.startswith((\"#\", \";\")):\n            continue\n        if line.startswith(\"[\") and line.endswith(\"]\"):\n            section = line[1:-1].strip()\n            out.setdefault(section, {})\n            continue\n        if \"=\" in line:\n            k, v = line.split(\"=\", 1)\n            k, v = k.strip(), v.strip()\n            if v.lower() in (\"true\", \"false\"):\n                val = v.lower() == \"true\"\n            elif v.lstrip(\"-\").isdigit():\n                val = int(v)\n            else:\n                try:\n                    val = float(v)\n                except ValueError:\n                    val = v.strip('\"').strip(\"'\")\n            if section is not None:\n                out[section][k] = val\n            else:\n                out[k] = val\n    return out\n",
+        "reported_ok": true,
+        "route": "sgca_py_synth_parser",
+        "score": {
+          "details": [
+            {
+              "error": "unsupported expression Call",
+              "expected": 3,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 2,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 2,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 3,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 3,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 2,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 4,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 2,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 5,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 3,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 2,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 3,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 2,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 2,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 2,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 3,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 3,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 3,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 4,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 4,
+              "pass": false
+            },
+            {
+              "error": "unsupported expression Call",
+              "expected": 1,
+              "pass": false
+            }
+          ],
+          "pass": 0,
+          "status": "tested by closed AST interpreter",
+          "total": 32,
+          "unsupported": 32,
+          "wrong": 0
+        }
+      },
+      "search": {
+        "attempts": 1823,
+        "code": "def count_upward_edges(nums):\n    return len([x for x in [b - a for a, b in zip(nums, (nums)[1:])] if x > 0])\n",
+        "cost": 4,
+        "elapsed_ms": 13.287830000024314,
+        "reason": null,
+        "retained": 593,
+        "score": {
+          "details": [
+            {
+              "actual": 3,
+              "expected": 3,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 2,
+              "expected": 2,
+              "pass": true
+            },
+            {
+              "actual": 2,
+              "expected": 2,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 3,
+              "expected": 3,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 3,
+              "expected": 3,
+              "pass": true
+            },
+            {
+              "actual": 2,
+              "expected": 2,
+              "pass": true
+            },
+            {
+              "actual": 4,
+              "expected": 4,
+              "pass": true
+            },
+            {
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "actual": 2,
+              "expected": 2,
+              "pass": true
+            },
+            {
+              "actual": 5,
+              "expected": 5,
+              "pass": true
+            },
+            {
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "actual": 3,
+              "expected": 3,
+              "pass": true
+            },
+            {
+              "actual": 2,
+              "expected": 2,
+              "pass": true
+            },
+            {
+              "actual": 3,
+              "expected": 3,
+              "pass": true
+            },
+            {
+              "actual": 2,
+              "expected": 2,
+              "pass": true
+            },
+            {
+              "actual": 2,
+              "expected": 2,
+              "pass": true
+            },
+            {
+              "actual": 2,
+              "expected": 2,
+              "pass": true
+            },
+            {
+              "actual": 3,
+              "expected": 3,
+              "pass": true
+            },
+            {
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "actual": 3,
+              "expected": 3,
+              "pass": true
+            },
+            {
+              "actual": 3,
+              "expected": 3,
+              "pass": true
+            },
+            {
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 4,
+              "expected": 4,
+              "pass": true
+            },
+            {
+              "actual": 4,
+              "expected": 4,
+              "pass": true
+            },
+            {
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            }
+          ],
+          "pass": 32,
+          "status": "tested by closed AST interpreter",
+          "total": 32,
+          "unsupported": 0,
+          "wrong": 0
+        },
+        "status": "candidate",
+        "term": [
+          "length",
+          [
+            "positive",
+            [
+              "diff",
+              [
+                "input"
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "absolute-gap",
+      "original": {
+        "elapsed_ms": 141.14815499999622,
+        "raw_code": "from collections import deque\n\ndef maximum_adjacent_gap(graph, start, goal):\n    if start == goal:\n        return [start]\n    q = deque([(start, [start])])\n    seen = {start}\n    while q:\n        u, path = q.popleft()\n        for v in graph.get(u, []):\n            if v == goal:\n                return path + [v]\n            if v not in seen:\n                seen.add(v)\n                q.append((v, path + [v]))\n    return None\n",
+        "reported_ok": true,
+        "route": "sgca_py_synth_bfs",
+        "score": {
+          "details": [
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 8,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 17,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 12,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 16,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 13,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 14,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 11,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 14,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 17,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 11,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 7,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 7,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 7,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 15,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 18,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 15,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 7,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 11,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 14,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 18,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 13,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 9,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 12,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 13,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level ImportFrom",
+              "expected": 19,
+              "pass": false
+            }
+          ],
+          "pass": 0,
+          "status": "tested by closed AST interpreter",
+          "total": 32,
+          "unsupported": 32,
+          "wrong": 0
+        }
+      },
+      "search": {
+        "attempts": 1653,
+        "code": "def maximum_adjacent_gap(nums):\n    return sum([b - a for a, b in zip(sorted(nums), (sorted(nums))[1:])])\n",
+        "cost": 4,
+        "elapsed_ms": 9.673472000002903,
+        "reason": null,
+        "retained": 551,
+        "score": {
+          "details": [
+            {
+              "actual": 15,
+              "expected": 8,
+              "pass": false
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 17,
+              "expected": 17,
+              "pass": true
+            },
+            {
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "actual": 16,
+              "expected": 12,
+              "pass": false
+            },
+            {
+              "actual": 16,
+              "expected": 16,
+              "pass": true
+            },
+            {
+              "actual": 13,
+              "expected": 13,
+              "pass": true
+            },
+            {
+              "actual": 20,
+              "expected": 14,
+              "pass": false
+            },
+            {
+              "actual": 11,
+              "expected": 11,
+              "pass": true
+            },
+            {
+              "actual": 14,
+              "expected": 14,
+              "pass": true
+            },
+            {
+              "actual": 17,
+              "expected": 17,
+              "pass": true
+            },
+            {
+              "actual": 11,
+              "expected": 11,
+              "pass": true
+            },
+            {
+              "actual": 8,
+              "expected": 7,
+              "pass": false
+            },
+            {
+              "actual": 7,
+              "expected": 7,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 7,
+              "expected": 7,
+              "pass": true
+            },
+            {
+              "actual": 15,
+              "expected": 15,
+              "pass": true
+            },
+            {
+              "actual": 18,
+              "expected": 18,
+              "pass": true
+            },
+            {
+              "actual": 15,
+              "expected": 15,
+              "pass": true
+            },
+            {
+              "actual": 11,
+              "expected": 7,
+              "pass": false
+            },
+            {
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "actual": 13,
+              "expected": 11,
+              "pass": false
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 14,
+              "expected": 14,
+              "pass": true
+            },
+            {
+              "actual": 18,
+              "expected": 18,
+              "pass": true
+            },
+            {
+              "actual": 17,
+              "expected": 13,
+              "pass": false
+            },
+            {
+              "actual": 9,
+              "expected": 9,
+              "pass": true
+            },
+            {
+              "actual": 12,
+              "expected": 12,
+              "pass": true
+            },
+            {
+              "actual": 13,
+              "expected": 13,
+              "pass": true
+            },
+            {
+              "actual": 19,
+              "expected": 19,
+              "pass": true
+            }
+          ],
+          "pass": 25,
+          "status": "tested by closed AST interpreter",
+          "total": 32,
+          "unsupported": 0,
+          "wrong": 7
+        },
+        "status": "candidate",
+        "term": [
+          "sum",
+          [
+            "diff",
+            [
+              "sort",
+              [
+                "input"
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "distinct-nonzero",
+      "original": {
+        "elapsed_ms": 129.73332199999277,
+        "raw_code": "import argparse, json\n\ndef unique_nonzero_count(text: str):\n    lines = text.splitlines()\n    words = text.split()\n    return {\"lines\": len(lines), \"words\": len(words), \"chars\": len(text)}\n\nif __name__ == \"__main__\":\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--input\", required=True)\n    ap.add_argument(\"--output\", default=None)\n    args = ap.parse_args()\n    res = unique_nonzero_count(open(args.input, encoding=\"utf-8\").read())\n    s = json.dumps(res, sort_keys=True)\n    if args.output:\n        open(args.output, \"w\", encoding=\"utf-8\").write(s + \"\\n\")\n    print(s)\n",
+        "reported_ok": true,
+        "route": "sgca_py_synth_cli_tool",
+        "score": {
+          "details": [
+            {
+              "error": "unsupported top-level Import",
+              "expected": 3,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 4,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 7,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 4,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 8,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 4,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 7,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 5,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 4,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 5,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 8,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 4,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 5,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 10,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 5,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 3,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 3,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 4,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 2,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 2,
+              "pass": false
+            }
+          ],
+          "pass": 0,
+          "status": "tested by closed AST interpreter",
+          "total": 32,
+          "unsupported": 32,
+          "wrong": 0
+        }
+      },
+      "search": {
+        "attempts": 1774,
+        "code": "def unique_nonzero_count(nums):\n    return len([x for x in list(dict.fromkeys(nums)) if x != 0])\n",
+        "cost": 4,
+        "elapsed_ms": 9.030980999995109,
+        "reason": null,
+        "retained": 518,
+        "score": {
+          "details": [
+            {
+              "actual": 3,
+              "expected": 3,
+              "pass": true
+            },
+            {
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "actual": 4,
+              "expected": 4,
+              "pass": true
+            },
+            {
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "actual": 7,
+              "expected": 7,
+              "pass": true
+            },
+            {
+              "actual": 4,
+              "expected": 4,
+              "pass": true
+            },
+            {
+              "actual": 6,
+              "expected": 6,
+              "pass": true
+            },
+            {
+              "actual": 8,
+              "expected": 8,
+              "pass": true
+            },
+            {
+              "actual": 4,
+              "expected": 4,
+              "pass": true
+            },
+            {
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "actual": 7,
+              "expected": 7,
+              "pass": true
+            },
+            {
+              "actual": 5,
+              "expected": 5,
+              "pass": true
+            },
+            {
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "actual": 4,
+              "expected": 4,
+              "pass": true
+            },
+            {
+              "actual": 5,
+              "expected": 5,
+              "pass": true
+            },
+            {
+              "actual": 8,
+              "expected": 8,
+              "pass": true
+            },
+            {
+              "actual": 6,
+              "expected": 6,
+              "pass": true
+            },
+            {
+              "actual": 6,
+              "expected": 6,
+              "pass": true
+            },
+            {
+              "actual": 4,
+              "expected": 4,
+              "pass": true
+            },
+            {
+              "actual": 5,
+              "expected": 5,
+              "pass": true
+            },
+            {
+              "actual": 10,
+              "expected": 10,
+              "pass": true
+            },
+            {
+              "actual": 6,
+              "expected": 6,
+              "pass": true
+            },
+            {
+              "actual": 6,
+              "expected": 6,
+              "pass": true
+            },
+            {
+              "actual": 5,
+              "expected": 5,
+              "pass": true
+            },
+            {
+              "actual": 3,
+              "expected": 3,
+              "pass": true
+            },
+            {
+              "actual": 3,
+              "expected": 3,
+              "pass": true
+            },
+            {
+              "actual": 4,
+              "expected": 4,
+              "pass": true
+            },
+            {
+              "actual": 6,
+              "expected": 6,
+              "pass": true
+            },
+            {
+              "actual": 2,
+              "expected": 2,
+              "pass": true
+            },
+            {
+              "actual": 2,
+              "expected": 2,
+              "pass": true
+            }
+          ],
+          "pass": 32,
+          "status": "tested by closed AST interpreter",
+          "total": 32,
+          "unsupported": 0,
+          "wrong": 0
+        },
+        "status": "candidate",
+        "term": [
+          "length",
+          [
+            "nonzero",
+            [
+              "unique",
+              [
+                "input"
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "negative-odd-squares",
+      "original": {
+        "elapsed_ms": 125.1705839999886,
+        "raw_code": "import argparse, json\n\ndef sum_square_of_negative_odd(text: str):\n    lines = text.splitlines()\n    words = text.split()\n    return {\"lines\": len(lines), \"words\": len(words), \"chars\": len(text)}\n\nif __name__ == \"__main__\":\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--input\", required=True)\n    ap.add_argument(\"--output\", default=None)\n    args = ap.parse_args()\n    res = sum_square_of_negative_odd(open(args.input, encoding=\"utf-8\").read())\n    s = json.dumps(res, sort_keys=True)\n    if args.output:\n        open(args.output, \"w\", encoding=\"utf-8\").write(s + \"\\n\")\n    print(s)\n",
+        "reported_ok": true,
+        "route": "sgca_py_synth_cli_tool",
+        "score": {
+          "details": [
+            {
+              "error": "unsupported top-level Import",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 3,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 130,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 49,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 131,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 49,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 25,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 115,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 34,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 74,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 93,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 9,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 10,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 10,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 9,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 74,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 162,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 9,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 18,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 106,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 18,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 9,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 10,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 196,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 0,
+              "pass": false
+            }
+          ],
+          "pass": 0,
+          "status": "tested by closed AST interpreter",
+          "total": 32,
+          "unsupported": 32,
+          "wrong": 0
+        }
+      },
+      "search": {
+        "attempts": 8056,
+        "code": "def sum_square_of_negative_odd(nums):\n    return sum([x for x in [x * x for x in [x for x in nums if x < 0]] if x % 2 != 0])\n",
+        "cost": 5,
+        "elapsed_ms": 45.84407999999485,
+        "reason": null,
+        "retained": 2089,
+        "score": {
+          "details": [
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 3,
+              "expected": 3,
+              "pass": true
+            },
+            {
+              "actual": 130,
+              "expected": 130,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 49,
+              "expected": 49,
+              "pass": true
+            },
+            {
+              "actual": 131,
+              "expected": 131,
+              "pass": true
+            },
+            {
+              "actual": 49,
+              "expected": 49,
+              "pass": true
+            },
+            {
+              "actual": 25,
+              "expected": 25,
+              "pass": true
+            },
+            {
+              "actual": 115,
+              "expected": 115,
+              "pass": true
+            },
+            {
+              "actual": 34,
+              "expected": 34,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 74,
+              "expected": 74,
+              "pass": true
+            },
+            {
+              "actual": 93,
+              "expected": 93,
+              "pass": true
+            },
+            {
+              "actual": 9,
+              "expected": 9,
+              "pass": true
+            },
+            {
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "actual": 10,
+              "expected": 10,
+              "pass": true
+            },
+            {
+              "actual": 10,
+              "expected": 10,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 9,
+              "expected": 9,
+              "pass": true
+            },
+            {
+              "actual": 74,
+              "expected": 74,
+              "pass": true
+            },
+            {
+              "actual": 162,
+              "expected": 162,
+              "pass": true
+            },
+            {
+              "actual": 9,
+              "expected": 9,
+              "pass": true
+            },
+            {
+              "actual": 18,
+              "expected": 18,
+              "pass": true
+            },
+            {
+              "actual": 106,
+              "expected": 106,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 18,
+              "expected": 18,
+              "pass": true
+            },
+            {
+              "actual": 9,
+              "expected": 9,
+              "pass": true
+            },
+            {
+              "actual": 10,
+              "expected": 10,
+              "pass": true
+            },
+            {
+              "actual": 196,
+              "expected": 196,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            }
+          ],
+          "pass": 32,
+          "status": "tested by closed AST interpreter",
+          "total": 32,
+          "unsupported": 0,
+          "wrong": 0
+        },
+        "status": "candidate",
+        "term": [
+          "sum",
+          [
+            "odd",
+            [
+              "map_square",
+              [
+                "negative",
+                [
+                  "input"
+                ]
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "balanced-hard",
+      "original": {
+        "elapsed_ms": 132.90887799999496,
+        "raw_code": "import argparse, json\n\ndef longest_equal_zero_one(text: str):\n    lines = text.splitlines()\n    words = text.split()\n    return {\"lines\": len(lines), \"words\": len(words), \"chars\": len(text)}\n\nif __name__ == \"__main__\":\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--input\", required=True)\n    ap.add_argument(\"--output\", default=None)\n    args = ap.parse_args()\n    res = longest_equal_zero_one(open(args.input, encoding=\"utf-8\").read())\n    s = json.dumps(res, sort_keys=True)\n    if args.output:\n        open(args.output, \"w\", encoding=\"utf-8\").write(s + \"\\n\")\n    print(s)\n",
+        "reported_ok": true,
+        "route": "sgca_py_synth_cli_tool",
+        "score": {
+          "details": [
+            {
+              "error": "unsupported top-level Import",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 8,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 4,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 8,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 4,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 8,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 8,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 2,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 2,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 8,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 4,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 2,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 2,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 4,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 2,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 4,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 8,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 4,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 10,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 4,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 6,
+              "pass": false
+            },
+            {
+              "error": "unsupported top-level Import",
+              "expected": 8,
+              "pass": false
+            }
+          ],
+          "pass": 0,
+          "status": "tested by closed AST interpreter",
+          "total": 32,
+          "unsupported": 32,
+          "wrong": 0
+        }
+      },
+      "search": {
+        "attempts": 6786,
+        "elapsed_ms": 35.52427200000352,
+        "reason": "no program in fixed grammar/budget",
+        "retained": 946,
+        "score": {
+          "pass": 0,
+          "status": "abstain",
+          "total": 32
+        },
+        "status": "abstain"
+      }
+    },
+    {
+      "id": "known-binary",
+      "original": {
+        "elapsed_ms": 138.26663899999403,
+        "raw_code": "def locate_sorted(arr, target) -> int:\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        if arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n",
+        "reported_ok": true,
+        "route": "sgca_py_synth_bsearch",
+        "score": {
+          "details": [
+            {
+              "actual": -1,
+              "expected": -1,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": -1,
+              "expected": -1,
+              "pass": true
+            },
+            {
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "actual": 4,
+              "expected": 4,
+              "pass": true
+            },
+            {
+              "actual": 2,
+              "expected": 2,
+              "pass": true
+            },
+            {
+              "actual": -1,
+              "expected": -1,
+              "pass": true
+            },
+            {
+              "actual": 5,
+              "expected": 5,
+              "pass": true
+            },
+            {
+              "actual": -1,
+              "expected": -1,
+              "pass": true
+            }
+          ],
+          "pass": 9,
+          "status": "tested by closed AST interpreter",
+          "total": 9,
+          "unsupported": 0,
+          "wrong": 0
+        }
+      },
+      "search": {
+        "reason": "unsupported name/example schema",
+        "score": {
+          "pass": 0,
+          "status": "abstain",
+          "total": 9
+        },
+        "status": "abstain"
+      }
+    },
+    {
+      "id": "old-lis",
+      "original": {
+        "elapsed_ms": 114.69439699999384,
+        "raw_code": "def count_lis(arr, target) -> int:\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        if arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n",
+        "reported_ok": true,
+        "route": "sgca_py_synth_bsearch",
+        "score": {
+          "details": [
+            {
+              "error": "signature",
+              "expected": 0,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 2,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 5,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 1,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 3,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 3,
+              "pass": false
+            },
+            {
+              "error": "signature",
+              "expected": 1,
+              "pass": false
+            }
+          ],
+          "pass": 0,
+          "status": "tested by closed AST interpreter",
+          "total": 8,
+          "unsupported": 8,
+          "wrong": 0
+        }
+      },
+      "search": {
+        "reason": "unsupported name/example schema",
+        "score": {
+          "pass": 0,
+          "status": "abstain",
+          "total": 8
+        },
+        "status": "abstain"
+      }
+    },
+    {
+      "id": "trainer-new-name",
+      "original": {
+        "elapsed_ms": 134.79053899999371,
+        "raw_code": "def fit_byte_lm(s: str) -> bool:\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    opens = set(pairs.values())\n    st = []\n    for ch in s:\n        if ch in opens:\n            st.append(ch)\n        elif ch in pairs:\n            if not st or st[-1] != pairs[ch]:\n                return False\n            st.pop()\n    return len(st) == 0\n",
+        "reported_ok": true,
+        "route": "sgca_py_synth_brackets",
+        "score": {
+          "checks": {
+            "AdamW": false,
+            "backward": false,
+            "causal mask": false,
+            "checkpoint": false,
+            "cross entropy": false,
+            "device selection": false,
+            "embedding": false,
+            "heldout evaluation": false,
+            "optimizer step": false,
+            "self-attention": false,
+            "torch import": false
+          },
+          "pass": 0,
+          "status": "structural diagnostic only",
+          "total": 11
+        }
+      },
+      "search": {
+        "reason": "unsupported name/example schema",
+        "score": {
+          "pass": 0,
+          "status": "abstain",
+          "total": 11
+        },
+        "status": "abstain"
+      }
+    }
+  ],
+  "scope": "examples-driven bounded vector grammar vs original template agent, not broad coding or neural model; no generated code execution",
+  "source_hashes": {
+    "sgca_agent_cli.py": "219ef70b003fd2caf5d45a215c71f88779a30095c98026d8c6fde378f58c1418",
+    "sgca_cli_agent.py": "944f324536a33346afe28b7d07fcedccd30915755e214a143d2f49d86acfd486",
+    "sgca_counts_memory.py": "68c08fb10306401335bbeccec43c243c95ccc0ef8573e9bccf0e26b46289b489",
+    "sgca_policy.py": "c3ed7d54d457f831b4c2bd42e1309418201126bfaec080624e6e1a8d116dd9e5",
+    "sgca_python_agent.py": "b4e78358d92b068aad99de3d0451e4c6cfce91c0230d9906374dffd8ab236e45"
+  },
+  "wall_s": 1.504444516999996
+}

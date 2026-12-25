@@ -124,6 +124,20 @@ def route_and_solve(
 
 def main() -> int:
     # Additive isolated durable mode; legacy parser and routes remain untouched.
+    if sys.argv[1:2] == ["--synth-examples"]:
+        from sgca_compositional import synthesize
+        if len(sys.argv) != 4 or len(sys.argv[3].encode("utf-8")) > 65536:
+            print(json.dumps({"status":"abstain","reason":"usage: --synth-examples NAME JSON_EXAMPLES; input bound"}))
+            return 2
+        try:
+            e = json.loads(sys.argv[3])
+            if type(e) is not list or any(type(row) is not list or len(row)!=2 for row in e):
+                raise ValueError("examples must be [input, output] pairs")
+            result = synthesize(sys.argv[2], e)
+        except (ValueError, TypeError, RecursionError) as exc:
+            result = {"status":"abstain","reason":"malformed example input"}
+        print(json.dumps(result, sort_keys=True))
+        return 0
     if sys.argv[1:2] == ["--durable-train"]:
         from sgca_training_agent import main as train_main
         return train_main(sys.argv[2:])

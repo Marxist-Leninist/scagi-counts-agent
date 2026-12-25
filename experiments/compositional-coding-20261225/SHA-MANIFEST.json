@@ -1,0 +1,54 @@
+{
+  "experiments/compositional-coding-20261225/CLI-INTEGRATION.json": {
+    "bytes": 565,
+    "sha256": "88c3ef603cf913ba4ac35607c768cdf769f4fe955905b738240307eff80e1277"
+  },
+  "experiments/compositional-coding-20261225/FROZEN.json": {
+    "bytes": 36982,
+    "sha256": "3acea8e7913fd9678b40a6683a5117470bd44adae9b66835a5d5c07926865cd1"
+  },
+  "experiments/compositional-coding-20261225/README.md": {
+    "bytes": 5965,
+    "sha256": "168f40bfb059c78925a8f401cfed00aa222b7fddd283f5770fe52c9785121ee3"
+  },
+  "experiments/compositional-coding-20261225/RECEIPT.json": {
+    "bytes": 60843,
+    "sha256": "537fe274347dd790f83c01ddf342519a23f5a3c8c792f7e30a2acb9d4a8a2031"
+  },
+  "experiments/compositional-coding-20261225/VERIFICATION.json": {
+    "bytes": 1682,
+    "sha256": "5d8ab31bfa8a84fee864bd1217b1b5e6cfe7877f831691eeea00efb812e0c1c1"
+  },
+  "experiments/compositional-coding-20261225/ast_safe.py": {
+    "bytes": 7601,
+    "sha256": "e94260c6faeeb5da67339192565aa768460144b6945a5cb8a02e5d0ff06df85d"
+  },
+  "experiments/compositional-coding-20261225/cli_ast_only.py": {
+    "bytes": 550,
+    "sha256": "7f412847cdee492ff48bb794fb342827fc5a076bc8eefa3382b20c15f652f8ee"
+  },
+  "experiments/compositional-coding-20261225/freeze.py": {
+    "bytes": 5119,
+    "sha256": "7dcd24321fdb9d3d84d1baab7e6340d98e554ed33aa7c39e4eab262ad2319a9d"
+  },
+  "experiments/compositional-coding-20261225/run.py": {
+    "bytes": 3976,
+    "sha256": "c19462d1b0d356c1cf231870b42fc0b35de789006886a0cf606e885c13f17fcf"
+  },
+  "experiments/compositional-coding-20261225/synth.py": {
+    "bytes": 4713,
+    "sha256": "c4c2728ff2063a333e3453b01ee41f8d324f2fcaf489f661307cfba0941bb1d2"
+  },
+  "experiments/compositional-coding-20261225/verify.py": {
+    "bytes": 3981,
+    "sha256": "4cb8d715e1d3e57fc7472e0d717c40fe67de3aa29a13a0b4d9abde3d5ab588a5"
+  },
+  "src/sgca_agent_cli.py": {
+    "bytes": 10011,
+    "sha256": "fb698fbd81414475bc136f4b9e4e71305ddef2be0fb233f36f8dc53e41bce44e"
+  },
+  "src/sgca_compositional.py": {
+    "bytes": 4713,
+    "sha256": "c4c2728ff2063a333e3453b01ee41f8d324f2fcaf489f661307cfba0941bb1d2"
+  }
+}
