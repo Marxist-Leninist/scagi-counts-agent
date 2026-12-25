@@ -123,6 +123,10 @@ def route_and_solve(
 
 
 def main() -> int:
+    # Additive isolated durable mode; legacy parser and routes remain untouched.
+    if sys.argv[1:2] == ["--durable"]:
+        from sgca_always_on import main as durable_main
+        return durable_main(sys.argv[2:])
     ap = argparse.ArgumentParser(description="ScAGI Counts-Agent (SGC-Agent v1.0) — Open-Ended CLI & Python Agent")
     ap.add_argument("--task", type=str, default=None, help="Open-ended CLI or Python coding/debugging prompt")
     ap.add_argument("--workdir", type=str, default=".", help="Sandboxed workspace directory")

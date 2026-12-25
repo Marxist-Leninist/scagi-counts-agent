@@ -1,0 +1,465 @@
+{
+  "scope": "Actual local subprocess CLI and SQLite pure typed task tests; no outside actions, live daemon, arbitrary shell sandbox proof, or open-world AGI claim. Bench synthetic explicit operations only.",
+  "checks": [
+    {
+      "name": "existing_cli_entrypoint",
+      "pass": true,
+      "elapsed_ms": 870.746,
+      "details": {
+        "result": [
+          "a",
+          "z"
+        ],
+        "spent": 3,
+        "actual_entrypoint": "src/sgca_agent_cli.py --durable",
+        "counts_hints": [
+          {
+            "admitted_hint": true,
+            "score": 10184,
+            "skill": "log_dedup_sort"
+          },
+          {
+            "admitted_hint": false,
+            "score": 2810,
+            "skill": "py_synth_cli_tool"
+          },
+          {
+            "admitted_hint": false,
+            "score": 2607,
+            "skill": "json_extract_transform"
+          },
+          {
+            "admitted_hint": false,
+            "score": 1772,
+            "skill": "log_topk_freq"
+          },
+          {
+            "admitted_hint": false,
+            "score": 1388,
+            "skill": "log_filter_count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "single_shot_vs_durable",
+      "pass": true,
+      "elapsed_ms": 158.895,
+      "details": {
+        "aggregate": {
+          "single": {
+            "valid_success": 8,
+            "valid_total": 12,
+            "invalid_rejected": 1,
+            "spent": 39
+          },
+          "durable": {
+            "valid_success": 12,
+            "valid_total": 12,
+            "invalid_rejected": 1,
+            "spent": 51
+          }
+        },
+        "cases": [
+          {
+            "mode": "single",
+            "case": "sort1",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "single",
+            "case": "sort2",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "single",
+            "case": "counts1",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "single",
+            "case": "counts2",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "single",
+            "case": "json1",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "single",
+            "case": "json2",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 0,
+            "spent": 4,
+            "counts_admitted": true
+          },
+          {
+            "mode": "single",
+            "case": "hash1",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "single",
+            "case": "sum_exact",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "single",
+            "case": "sum_big",
+            "expected_valid": true,
+            "correct": false,
+            "state": "failed",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "single",
+            "case": "sum_decimal",
+            "expected_valid": false,
+            "correct": true,
+            "state": "failed",
+            "retries": 0,
+            "spent": 2,
+            "counts_admitted": true
+          },
+          {
+            "mode": "single",
+            "case": "sum_round",
+            "expected_valid": true,
+            "correct": false,
+            "state": "failed",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "single",
+            "case": "sum_cancel",
+            "expected_valid": true,
+            "correct": false,
+            "state": "failed",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "single",
+            "case": "sum_mixed",
+            "expected_valid": true,
+            "correct": false,
+            "state": "failed",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "durable",
+            "case": "sort1",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "durable",
+            "case": "sort2",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "durable",
+            "case": "counts1",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "durable",
+            "case": "counts2",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "durable",
+            "case": "json1",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "durable",
+            "case": "json2",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 0,
+            "spent": 4,
+            "counts_admitted": true
+          },
+          {
+            "mode": "durable",
+            "case": "hash1",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "durable",
+            "case": "sum_exact",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 0,
+            "spent": 3,
+            "counts_admitted": true
+          },
+          {
+            "mode": "durable",
+            "case": "sum_big",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 1,
+            "spent": 6,
+            "counts_admitted": true
+          },
+          {
+            "mode": "durable",
+            "case": "sum_decimal",
+            "expected_valid": false,
+            "correct": true,
+            "state": "failed",
+            "retries": 0,
+            "spent": 2,
+            "counts_admitted": true
+          },
+          {
+            "mode": "durable",
+            "case": "sum_round",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 1,
+            "spent": 6,
+            "counts_admitted": true
+          },
+          {
+            "mode": "durable",
+            "case": "sum_cancel",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 1,
+            "spent": 6,
+            "counts_admitted": true
+          },
+          {
+            "mode": "durable",
+            "case": "sum_mixed",
+            "expected_valid": true,
+            "correct": true,
+            "state": "done",
+            "retries": 1,
+            "spent": 6,
+            "counts_admitted": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "real_process_crash_restart",
+      "pass": true,
+      "elapsed_ms": 1509.246,
+      "details": {
+        "crash_exit": 91,
+        "reclaimed": true,
+        "spent": 4,
+        "verified_events": 1
+      }
+    },
+    {
+      "name": "owner_epoch_controls",
+      "pass": true,
+      "elapsed_ms": 46.411,
+      "details": {
+        "pause_resume_epoch": 3,
+        "steer_epoch": 2,
+        "old_completions_rejected": 3,
+        "cancel_terminal": true
+      }
+    },
+    {
+      "name": "lease_expiry_duplicate_finish",
+      "pass": true,
+      "elapsed_ms": 172.488,
+      "details": {
+        "old_token_rejected": true,
+        "duplicate_completion_rejected": true,
+        "spent": 4
+      }
+    },
+    {
+      "name": "source_version_change",
+      "pass": true,
+      "elapsed_ms": 23.023,
+      "details": {
+        "stale_source_replanned": true,
+        "artifact": [
+          "b"
+        ]
+      }
+    },
+    {
+      "name": "false_worker_verification",
+      "pass": true,
+      "elapsed_ms": 35.483,
+      "details": {
+        "forged_verified_rejected": true,
+        "retried_exact": 1
+      }
+    },
+    {
+      "name": "budget_deadline_clock",
+      "pass": true,
+      "elapsed_ms": 1157.665,
+      "details": {
+        "step_bound_spent": 2,
+        "deadline_denied": true,
+        "clock_rollback_denied": true
+      }
+    },
+    {
+      "name": "dependency_autonomy",
+      "pass": true,
+      "elapsed_ms": 253.876,
+      "details": {
+        "dependent_results": 2,
+        "waiting_consumes_zero": true,
+        "failed_dependency_closed": true
+      }
+    },
+    {
+      "name": "fail_closed_typed_policy",
+      "pass": true,
+      "elapsed_ms": 16.133,
+      "details": {
+        "unknown_tool_denials": 5,
+        "bad_data_denials": 5,
+        "literal_data_no_execution": true,
+        "object_integrity_denied": true
+      }
+    },
+    {
+      "name": "concurrent_processes",
+      "pass": true,
+      "elapsed_ms": 1350.513,
+      "details": {
+        "processes": 2,
+        "claims": 3,
+        "commits": 1,
+        "artifact": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "name": "actual_continuous_owner_control",
+      "pass": true,
+      "elapsed_ms": 4404.366,
+      "details": {
+        "same_worker_autonomous_completion": true,
+        "owner_epoch": 4,
+        "ticks": 193,
+        "idle_ticks": 190,
+        "artifact": [
+          "b",
+          "c"
+        ],
+        "bounded_runner_returned": true
+      }
+    },
+    {
+      "name": "real_worker_timeout_restart",
+      "pass": true,
+      "elapsed_ms": 1235.08,
+      "details": {
+        "timed_out_child_terminated_by_harness": true,
+        "lease_reclaim": true,
+        "spent": 4
+      }
+    },
+    {
+      "name": "dependency_cycle_guard",
+      "pass": true,
+      "elapsed_ms": 146.965,
+      "details": {
+        "submit_cycle_rejected": true,
+        "steer_cycle_rejected": true,
+        "valid_dependency_recovered": true
+      }
+    }
+  ],
+  "passed": 14,
+  "failed": 0,
+  "source_sha256": "31ed2fe9f1e62a6e49324f1f26d411457386fe19cb51dddea2ed0ef8cac11158",
+  "entrypoint_sha256": "219ef70b003fd2caf5d45a215c71f88779a30095c98026d8c6fde378f58c1418"
+}

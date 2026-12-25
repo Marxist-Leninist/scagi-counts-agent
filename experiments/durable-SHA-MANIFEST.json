@@ -1,0 +1,50 @@
+{
+  "src/sgca_always_on.py": {
+    "bytes": 25789,
+    "sha256": "31ed2fe9f1e62a6e49324f1f26d411457386fe19cb51dddea2ed0ef8cac11158"
+  },
+  "src/sgca_agent_cli.py": {
+    "bytes": 9079,
+    "sha256": "219ef70b003fd2caf5d45a215c71f88779a30095c98026d8c6fde378f58c1418"
+  },
+  "rattle/sgca_durable_commit_contract.rt": {
+    "bytes": 2157,
+    "sha256": "e98e114efe4a18f63162a385a3c0f8df0c381430f7e79662e76d438596c27484"
+  },
+  "rattle/sgca_durable_commit_bad_epoch.rt": {
+    "bytes": 2110,
+    "sha256": "759a1960ef019b70fd2d41290330f281564f466c9ac8cc48726bf26a848d1dad"
+  },
+  "rattle/sgca_durable_commit_bad_source.rt": {
+    "bytes": 2124,
+    "sha256": "d04e6f4b858544f64d7d0b6b9f5f1a6ee419c45f09f2636a62bc70534c6f85e0"
+  },
+  "experiments/test_durable.py": {
+    "bytes": 17266,
+    "sha256": "e83882b4a421a69c41f58de8bd0abec8dcadd52ba1056cad6c6dab4ca4029504"
+  },
+  "experiments/commit_oracle.py": {
+    "bytes": 1699,
+    "sha256": "82ab283863c417ec8e510daf38234e7ec431f9fecf396742fce3a05f933f3832"
+  },
+  "experiments/test-receipt.json": {
+    "bytes": 11849,
+    "sha256": "763e0f47f8c34dd29c4b1eef64f67b058ec3f32cbe5c7ed56379dd001b54fee6"
+  },
+  "experiments/commit-oracle-receipt.json": {
+    "bytes": 813,
+    "sha256": "cb03572b01378386079bf55670aeb4ac7409ea2c379955224c39a8a70fac3ad1"
+  },
+  "experiments/pre-contract-test-receipt.json": {
+    "bytes": 10992,
+    "sha256": "747c49aecea8af3ac081817290eb92230a7a2d5bb9d57cd1d424c2b87e7fe724"
+  },
+  "experiments/pre-runner-test-receipt.json": {
+    "bytes": 10994,
+    "sha256": "d6725f89d8e4f033b3d448d5435e010cfa2e334a28658ca1e559e2f65fdd5958"
+  },
+  "experiments/README-durable-always-on.md": {
+    "bytes": 7442,
+    "sha256": "b2829c2f6fddaf57697ca17d086d8afe5dee08363ccac1eceb8d98e4e96327c0"
+  }
+}

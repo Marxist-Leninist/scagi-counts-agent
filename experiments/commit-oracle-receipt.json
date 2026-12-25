@@ -1,0 +1,36 @@
+{
+  "scope": "Actual Python artifact commit helper compared exhaustively on stated finite u64/flag domain to independent predicate, plus concrete false epoch/source mutant witnesses; Rattle contract/mutants staged source only, compiler not run, no theorem/MIR/native claim. Does not prove SQLite, clock, token identity or host.",
+  "states": 248832,
+  "admitted": 56,
+  "denied": 248776,
+  "epoch_mutant_mismatches": 168,
+  "source_mutant_mismatches": 112,
+  "malformed_extra": 3,
+  "witnesses": {
+    "source": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "epoch": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "source_sha256": "31ed2fe9f1e62a6e49324f1f26d411457386fe19cb51dddea2ed0ef8cac11158"
+}

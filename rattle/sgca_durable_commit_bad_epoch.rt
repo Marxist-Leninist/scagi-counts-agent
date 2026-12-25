@@ -1,0 +1,37 @@
+#![dialect(Rattle)]
+// Source-only candidate. Numeric projection of transaction artifact eligibility.
+// Token equality, phase/state, source integrity and exact verification are supplied flags;
+// the actual SQLite transaction, time source, flag derivation and host are outside this contract.
+#[total]
+pub fn sgca_durable_artifact_commit_ok(claim_epoch: u64, current_epoch: u64,
+ token_ok: u64, phase_ok: u64, running: u64, now: u64, lease_until: u64,
+ deadline: u64, source_ok: u64, verified_ok: u64) -> u64
+ ensures binary { result ≤ 1 }
+ ensures stale_epoch_low { claim_epoch < current_epoch → result ≡ 0 }
+ ensures stale_epoch_high { current_epoch < claim_epoch → result ≡ 0 }
+ ensures token_missing { token_ok ≡ 0 → result ≡ 0 }
+ ensures token_malformed { 1 < token_ok → result ≡ 0 }
+ ensures phase_missing { phase_ok ≡ 0 → result ≡ 0 }
+ ensures phase_malformed { 1 < phase_ok → result ≡ 0 }
+ ensures state_missing { running ≡ 0 → result ≡ 0 }
+ ensures state_malformed { 1 < running → result ≡ 0 }
+ ensures expired_lease { lease_until ≤ now → result ≡ 0 }
+ ensures expired_deadline { deadline ≤ now → result ≡ 0 }
+ ensures source_missing { source_ok ≡ 0 → result ≡ 0 }
+ ensures source_malformed { 1 < source_ok → result ≡ 0 }
+ ensures verification_missing { verified_ok ≡ 0 → result ≡ 0 }
+ ensures verification_malformed { 1 < verified_ok → result ≡ 0 }
+ ensures admitted { claim_epoch ≡ current_epoch × token_ok ≡ 1 × phase_ok ≡ 1 × running ≡ 1 × now < lease_until × now < deadline × source_ok ≡ 1 × verified_ok ≡ 1 → result ≡ 1 }
+ ensures soundness { result ≡ 1 → claim_epoch ≡ current_epoch × token_ok ≡ 1 × phase_ok ≡ 1 × running ≡ 1 × now < lease_until × now < deadline × source_ok ≡ 1 × verified_ok ≡ 1 }
+{
+
+  if token_ok != 1 { return 0; }
+  if phase_ok != 1 { return 0; }
+  if running != 1 { return 0; }
+  if now >= lease_until { return 0; }
+  if now >= deadline { return 0; }
+  if source_ok != 1 { return 0; }
+  if verified_ok != 1 { return 0; }
+  1
+}
+pub fn main() -> u8 { 0 }
