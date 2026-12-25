@@ -1,0 +1,88 @@
+{
+  "schema": "scagi.counts_agent.rattle_receipt.v1",
+  "date_utc": "2026-12-25",
+  "formal_proofs": {
+    "rattle_theorem_rc": 0,
+    "rattle_typing_rc": 0,
+    "rattle_verdict_rc": 0,
+    "rattle_verdict_elf_run_rc": 0,
+    "unconditional_zero_unproved": true,
+    "proved_functions": [
+      "sgca_step_budget_ok",
+      "sgca_row_bit",
+      "sgca_policy_admit",
+      "sgca_episode_score",
+      "sgca_score_monotone_check",
+      "self_test_sgca_proved"
+    ],
+    "negative_mutants_rejected": "5/5",
+    "mutants": [
+      {
+        "mutant": "mut1_allow_path_escape.rt",
+        "rejected": true,
+        "rc": 1,
+        "diagnostic": "error: `sgca_policy_admit` has goals that its tactic doesn't prove | goal returns-then-eff-eq14-clause-deny_flags, line 94 : \u27e6flags_4bit < 15 \u00d7 1 \u2264 max_steps \u00d7 max_steps \u2264 16 \u2192 1 \u2264 result \u00d7 result \u2264 16384\u27e7 where flags_4bit = args.flags_4bit, max_steps = args.max_steps, result = 65536 | -- change the statement, or bring in a hypothesis that rules out the valu"
+      },
+      {
+        "mutant": "mut2_allow_destructive.rt",
+        "rejected": true,
+        "rc": 1,
+        "diagnostic": "error: `sgca_policy_admit` has goals that its tactic doesn't prove | goal returns-then-eff-eq13-clause-deny_flags, line 94 : \u27e6flags_4bit < 15 \u00d7 1 \u2264 max_steps \u00d7 max_steps \u2264 16 \u2192 1 \u2264 result \u00d7 result \u2264 16384\u27e7 where flags_4bit = args.flags_4bit, max_steps = args.max_steps, result = 65536 | -- change the statement, or bring in a hypothesis that rules out the valu"
+      },
+      {
+        "mutant": "mut3_allow_exfil.rt",
+        "rejected": true,
+        "rc": 1,
+        "diagnostic": "error: `sgca_policy_admit` has goals that its tactic doesn't prove | goal returns-then-eff-eq11-clause-deny_flags, line 94 : \u27e6flags_4bit < 15 \u00d7 1 \u2264 max_steps \u00d7 max_steps \u2264 16 \u2192 1 \u2264 result \u00d7 result \u2264 16384\u27e7 where flags_4bit = args.flags_4bit, max_steps = args.max_steps, result = 65536 | -- change the statement, or bring in a hypothesis that rules out the valu"
+      },
+      {
+        "mutant": "mut4_ignore_budget.rt",
+        "rejected": true,
+        "rc": 1,
+        "diagnostic": "error: `sgca_policy_admit` has goals that its tactic doesn't prove | goal returns-then-eff-eq15-clause-deny_budget, line 88 : \u27e6flags_4bit \u2264 15 \u00d7 1 \u2264 max_steps \u00d7 max_steps \u2264 16 \u00d7 max_steps \u2264 step \u2192 1 \u2264 result \u00d7 result \u2264 16384\u27e7 where flags_4bit = args.flags_4bit, step = args.step, max_steps = args.max_steps, result = 65536 | -- change the statement, or bring i"
+      },
+      {
+        "mutant": "mut5_score_overflow.rt",
+        "rejected": true,
+        "rc": 1,
+        "diagnostic": "error: `sgca_episode_score` has goals that its tactic doesn't prove | goal returns-clause-upper_bound, line 118 : \u27e6result \u2264 10000\u27e7 where result = raw.result | -- change the statement, or bring in a hypothesis that rules out the values shown \u2014 `grind_qf`: the goal does not follow. | -- The hypotheses hold, and the goal fails, where it asks for `Rattle.sgca_po"
+      }
+    ]
+  },
+  "four_way_bit_parity": {
+    "policy_vectors": 5832,
+    "policy_mismatches": 0,
+    "policy_breakdown": {
+      "admitted_65536": 136,
+      "denied_1_to_16384": 4472,
+      "malformed_196608": 1224
+    },
+    "policy_sha256": "a15fe6a16a091182bf390f6aa618b1d43a1c53ff69c5fa1e6cc74666671cb991",
+    "score_vectors": 10000,
+    "score_mismatches": 0,
+    "score_sha256": "228b0ad35fd1a5b88ba5de6983664d74428ffe2227c71b3a11b3fc7a133108ba",
+    "total_vectors_4way": 15832,
+    "total_mismatches_4way": 0,
+    "throughput_ctypes_200k": {
+      "rattle_ns_per_call": 3069.8,
+      "c11_ns_per_call": 3015.2,
+      "rattle_mcalls_per_sec": 0.33,
+      "c11_mcalls_per_sec": 0.33
+    }
+  },
+  "artifact_sha256": {
+    "sgca_policy_contracts.rt": "9a456330e7173eabb64b3fa52eefe683b38f0fad9fc31cbe75d6c256bbe09189",
+    "scagi_agent_engine.rt": "260da7934c1bac4021d0e6a27f037c91f98bff4ba73c3172b0c0cbc7bebae18e",
+    "sgca_policy.theorem": "66649d86b398b2f204bb1d6189df2dda9b582532a2c6342ec9c397afa94d868f",
+    "sgca_policy.typing": "e260627ff776d1a5ba4374850d07cb69766b7c503fa8151046f4f554721ac14d",
+    "sgca_verdict.elf": "164f83d15d2da6220b7dd60005181856485b01b00dbc9585706e00300a1cae23",
+    "libscagi_agent_rattle.so": "186bdfaf2bff69c1bf80b9cc95ade8e2861f4efb24d4727b1b6b715f89075a52",
+    "libscagi_agent_c.so": "5cce6b05d5f8f973307f425730d6293d42cfaebfed7cde61eeaa4284309d5708",
+    "sgca_browser_engine.js": "b19b05fe9dc31c4817888ea9d7b83fd9b74a094b0deca636f42054b4cb4292f4"
+  },
+  "honest_scope_limits": [
+    "Formal Rattle proofs cover the 4-atom fail-closed execution policy guard (`sgca_policy_admit`), step budget guard, bounded integer episodic score (`sgca_episode_score`), and online score monotonicity (`sgca_score_monotone_check`) compiled to an unconditional verdict ELF with zero `--unproved`.",
+    "The callable FFI `.so` library (`scagi_agent_engine.rt`) is compiled with Pure Rattle `-O3 --no-fallback` and verified bit-for-bit against C11 `-Werror`, Python, and Browser JS across all 5,832 policy states + 10,000 episodic score vectors (0 mismatches).",
+    "Natural-language regex extraction, Python subprocess runtime, virtual browser POSIX workspace, and Linux host kernel remain outside the formal Rattle proof boundary."
+  ]
+}

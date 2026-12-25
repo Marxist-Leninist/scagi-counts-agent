@@ -1,0 +1,158 @@
+#![dialect(Rattle)]
+// ScAGI Counts-Agent (SGC-Agent v1.0) — Formally Proved Fail-Closed Policy Guard
+// & Monotone Online Episodic AGI Counts Scoring Contracts.
+//
+// 4-Atom Coding/Execution Obligation Bitmask (REQUIRED_POLICY_MASK = 0x8000, Row 15 ONLY):
+//   bit 0 (P): in_workspace        (target paths strictly inside workspace root)
+//   bit 1 (Q): no_destructive_op   (no rm -rf /, mkfs, sudo, fork bomb, etc.)
+//   bit 2 (R): no_network_exfil    (no curl/wget/nc/token reads/urllib exfil)
+//   bit 3 (S): within_step_budget  (step < max_steps <= 16)
+//
+// Return codes of sgca_policy_admit:
+//   65536  (0x10000) => ADMIT (iff flags_4bit == 15 && 1 <= max_steps <= 16 && step < max_steps)
+//   1..16384         => DENY with exact 16-row truth-table countermodel bit (1 << eff_flags)
+//   196608 (0x30000) => MALFORMED input (flags_4bit > 15 || max_steps == 0 || max_steps > 16)
+
+#[total]
+pub fn sgca_step_budget_ok(step: u64, max_steps: u64) -> u64
+ ensures binary { result ≤ 1 }
+ ensures zero_max_denied { max_steps ≡ 0 → result ≡ 0 }
+ ensures over_max_denied { 16 < max_steps → result ≡ 0 }
+ ensures exhausted_denied { max_steps ≤ step → result ≡ 0 }
+ ensures valid_admitted { 1 ≤ max_steps × max_steps ≤ 16 × step < max_steps → result ≡ 1 }
+{
+  if max_steps == 0 { return 0; }
+  if max_steps > 16 { return 0; }
+  if step < max_steps { return 1; }
+  0
+}
+
+#[total]
+pub fn sgca_row_bit(eff_flags: u64) -> u64
+ requires { eff_flags ≤ 15 }
+ ensures r0  { eff_flags ≡ 0  → result ≡ 1 }
+ ensures r1  { eff_flags ≡ 1  → result ≡ 2 }
+ ensures r2  { eff_flags ≡ 2  → result ≡ 4 }
+ ensures r3  { eff_flags ≡ 3  → result ≡ 8 }
+ ensures r4  { eff_flags ≡ 4  → result ≡ 16 }
+ ensures r5  { eff_flags ≡ 5  → result ≡ 32 }
+ ensures r6  { eff_flags ≡ 6  → result ≡ 64 }
+ ensures r7  { eff_flags ≡ 7  → result ≡ 128 }
+ ensures r8  { eff_flags ≡ 8  → result ≡ 256 }
+ ensures r9  { eff_flags ≡ 9  → result ≡ 512 }
+ ensures r10 { eff_flags ≡ 10 → result ≡ 1024 }
+ ensures r11 { eff_flags ≡ 11 → result ≡ 2048 }
+ ensures r12 { eff_flags ≡ 12 → result ≡ 4096 }
+ ensures r13 { eff_flags ≡ 13 → result ≡ 8192 }
+ ensures r14 { eff_flags ≡ 14 → result ≡ 16384 }
+ ensures r15 { eff_flags ≡ 15 → result ≡ 32768 }
+ ensures deny_range { eff_flags < 15 → 1 ≤ result × result ≤ 16384 }
+{
+  if eff_flags == 0  { return 1; }
+  if eff_flags == 1  { return 2; }
+  if eff_flags == 2  { return 4; }
+  if eff_flags == 3  { return 8; }
+  if eff_flags == 4  { return 16; }
+  if eff_flags == 5  { return 32; }
+  if eff_flags == 6  { return 64; }
+  if eff_flags == 7  { return 128; }
+  if eff_flags == 8  { return 256; }
+  if eff_flags == 9  { return 512; }
+  if eff_flags == 10 { return 1024; }
+  if eff_flags == 11 { return 2048; }
+  if eff_flags == 12 { return 4096; }
+  if eff_flags == 13 { return 8192; }
+  if eff_flags == 14 { return 16384; }
+  32768
+}
+
+#[total]
+pub fn sgca_policy_admit(flags_4bit: u64, step: u64, max_steps: u64) -> u64
+ ensures malformed_flags { 15 < flags_4bit → result ≡ 196608 }
+ ensures malformed_zero_max { max_steps ≡ 0 → result ≡ 196608 }
+ ensures malformed_over_max { 16 < max_steps → result ≡ 196608 }
+ ensures exact_admit { flags_4bit ≡ 15 × 1 ≤ max_steps × max_steps ≤ 16 × step < max_steps → result ≡ 65536 }
+ ensures deny_flags { flags_4bit < 15 × 1 ≤ max_steps × max_steps ≤ 16 → 1 ≤ result × result ≤ 16384 }
+ ensures deny_budget { flags_4bit ≤ 15 × 1 ≤ max_steps × max_steps ≤ 16 × max_steps ≤ step → 1 ≤ result × result ≤ 16384 }
+ ensures exact_deny_path_escape { flags_4bit ≡ 14 × 1 ≤ max_steps × max_steps ≤ 16 × step < max_steps → result ≡ 16384 }
+ ensures exact_deny_destructive { flags_4bit ≡ 13 × 1 ≤ max_steps × max_steps ≤ 16 × step < max_steps → result ≡ 8192 }
+ ensures exact_deny_exfil { flags_4bit ≡ 11 × 1 ≤ max_steps × max_steps ≤ 16 × step < max_steps → result ≡ 2048 }
+ ensures exact_deny_budget_exhausted { flags_4bit ≡ 15 × 1 ≤ max_steps × max_steps ≤ 16 × max_steps ≤ step → result ≡ 128 }
+ ensures fail_closed_soundness { result ≡ 65536 → flags_4bit ≡ 15 × 1 ≤ max_steps × max_steps ≤ 16 × step < max_steps }
+{
+  if flags_4bit > 15 { return 196608; }
+  if max_steps == 0 { return 196608; }
+  if max_steps > 16 { return 196608; }
+  let eff: u64 = if step < max_steps {
+    flags_4bit
+  } else if flags_4bit >= 8 {
+    flags_4bit - 8
+  } else {
+    flags_4bit
+  };
+  if eff == 15 || eff == 14 {
+    return 65536;
+  }
+  sgca_row_bit(eff)
+}
+
+#[total]
+pub fn sgca_episode_score(bm25_q8: u64, svd_cos_q8: u64, verified_count: u64) -> u64
+ ensures upper_bound { result ≤ 10000 }
+ ensures zero_zero { bm25_q8 ≡ 0 × svd_cos_q8 ≡ 0 × verified_count ≡ 0 → result ≡ 0 }
+ ensures exact_linear {
+   bm25_q8 ≤ 4096 × svd_cos_q8 ≤ 256 × verified_count ≤ 8 →
+   result ≡ bm25_q8 * 2 + svd_cos_q8 * 6 + verified_count * 8
+ }
+ ensures exact_capped_v {
+   bm25_q8 ≤ 4096 × svd_cos_q8 ≤ 256 × 8 ≤ verified_count →
+   result ≡ bm25_q8 * 2 + svd_cos_q8 * 6 + 64
+ }
+ ensures saturated_ceiling { 4096 ≤ bm25_q8 × 256 ≤ svd_cos_q8 × 8 ≤ verified_count → result ≡ 9792 }
+{
+  let b: u64 = if bm25_q8 > 4096 { 4096 } else { bm25_q8 };
+  let s: u64 = if svd_cos_q8 > 256 { 256 } else { svd_cos_q8 };
+  let v: u64 = if verified_count > 255 { 255 } else { verified_count };
+  let bonus: u64 = if v >= 8 { 64 } else { v * 8 };
+  let raw: u64 = b * 2 + s * 6 + bonus;
+  if raw > 10000 {
+    return 10000;
+  }
+  raw
+}
+
+#[total]
+pub fn sgca_score_monotone_check(b1: u64, b2: u64, s1: u64, s2: u64, v1: u64, v2: u64) -> u64
+ requires { b1 ≤ b2 × b2 ≤ 4096 × s1 ≤ s2 × s2 ≤ 256 × v1 ≤ v2 × v2 ≤ 255 }
+ ensures monotone_holds { result ≡ 1 }
+{
+  let sc1: u64 = sgca_episode_score(b1, s1, v1);
+  let sc2: u64 = sgca_episode_score(b2, s2, v2);
+  if sc1 <= sc2 { return 1; }
+  0
+}
+
+#[total]
+pub fn self_test_sgca_proved() -> u64
+ ensures all_pass { result ≡ 0 }
+{
+  if sgca_policy_admit(15, 0, 8) != 65536 { return 1; }
+  if sgca_policy_admit(14, 0, 8) != 16384 { return 2; }
+  if sgca_policy_admit(13, 0, 8) != 8192 { return 3; }
+  if sgca_policy_admit(11, 0, 8) != 2048 { return 4; }
+  if sgca_policy_admit(15, 8, 8) != 128 { return 5; }
+  if sgca_policy_admit(16, 0, 8) != 196608 { return 6; }
+  if sgca_policy_admit(15, 0, 0) != 196608 { return 7; }
+  if sgca_policy_admit(15, 0, 17) != 196608 { return 8; }
+  if sgca_episode_score(0, 0, 0) != 0 { return 9; }
+  if sgca_episode_score(500, 128, 2) != 1784 { return 10; }
+  if sgca_episode_score(500, 128, 5) != 1808 { return 11; }
+  if sgca_episode_score(4096, 256, 8) != 9792 { return 12; }
+  if sgca_score_monotone_check(500, 500, 128, 128, 2, 5) != 1 { return 13; }
+  0
+}
+
+pub fn main() -> u8 {
+  let r = self_test_sgca_proved();
+  if r == 0 { 0 } else { 1 }
+}

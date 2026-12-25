@@ -1,0 +1,36 @@
+#![targets("x86_64-linux")]
+
+// Pure Rattle -O3 --no-fallback callable shared-library engine (`libscagi_agent_rattle.so`).
+// Library-mode module (no `main()`, no executable stub) for exact 4-way ctypes bit-parity
+// with C11 (-Werror), Python, and Browser JS.
+
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sgca_policy_admit_rattle(flags_4bit: u32, step: u32, max_steps: u32) -> u32 {
+    if flags_4bit > 15u32 || max_steps == 0u32 || max_steps > 16u32 {
+        return 196608u32;
+    }
+    let eff: u32 = if step < max_steps {
+        flags_4bit
+    } else if flags_4bit >= 8u32 {
+        flags_4bit - 8u32
+    } else {
+        flags_4bit
+    };
+    if eff == 15u32 {
+        return 65536u32;
+    }
+    1u32 << eff
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sgca_episode_score_rattle(bm25_q8: u32, svd_cos_q8: u32, verified_count: u32) -> u32 {
+    let b: u32 = if bm25_q8 > 4096u32 { 4096u32 } else { bm25_q8 };
+    let s: u32 = if svd_cos_q8 > 256u32 { 256u32 } else { svd_cos_q8 };
+    let v: u32 = if verified_count > 255u32 { 255u32 } else { verified_count };
+    let bonus: u32 = if v >= 8u32 { 64u32 } else { v * 8u32 };
+    let raw: u32 = b * 2u32 + s * 6u32 + bonus;
+    if raw > 10000u32 {
+        return 10000u32;
+    }
+    raw
+}
