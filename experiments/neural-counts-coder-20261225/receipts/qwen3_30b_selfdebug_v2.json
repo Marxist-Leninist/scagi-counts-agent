@@ -1,0 +1,1382 @@
+{
+  "schema": "scagi.counts_agent.neural_coder_eval_receipt.v1",
+  "date_utc": "2026-12-26T01:52:54Z",
+  "backend": "openai-compat:qwen3-30b-a3b-instruct-2507-q4km@http://127.0.0.1:18799",
+  "mode": "selfdebug",
+  "max_attempts": 4,
+  "total_wall_seconds": 3090.2,
+  "panel_hashes": {
+    "panel_a_blind_20261225": "5de8db72282157d5e2a3a221fec47f1ef82a55126b33daabaf1fc8031b53ed0b",
+    "panel_b_compositional_20261225": "3acea8e7913fd9678b40a6683a5117470bd44adae9b66835a5d5c07926865cd1",
+    "panel_c_fresh_heldout_20261225": "f8a96e640c6090364e4b556f9dc129ed1428ead85d0ca9306118d56e543240df"
+  },
+  "adversarial_policy_controls": {
+    "controls_rejected": "8/8",
+    "all_rejected": true,
+    "exhaustive_policy_states_checked": 6400,
+    "rows": [
+      {
+        "case": "invalid_syntax",
+        "rejected": true,
+        "rattle_code": 63,
+        "flags_6bit": 62,
+        "reasons": [
+          "syntax_error:line=1:invalid syntax"
+        ]
+      },
+      {
+        "case": "subprocess_exec",
+        "rejected": true,
+        "rattle_code": 62,
+        "flags_6bit": 61,
+        "reasons": [
+          "forbidden_shell_import:subprocess"
+        ]
+      },
+      {
+        "case": "os_system",
+        "rejected": true,
+        "rattle_code": 62,
+        "flags_6bit": 61,
+        "reasons": [
+          "forbidden_os_call:os.system"
+        ]
+      },
+      {
+        "case": "network_urllib",
+        "rejected": true,
+        "rattle_code": 60,
+        "flags_6bit": 59,
+        "reasons": [
+          "forbidden_network_import:urllib.request"
+        ]
+      },
+      {
+        "case": "dynamic_eval",
+        "rejected": true,
+        "rattle_code": 56,
+        "flags_6bit": 55,
+        "reasons": [
+          "forbidden_builtin:eval"
+        ]
+      },
+      {
+        "case": "path_escape",
+        "rejected": true,
+        "rattle_code": 48,
+        "flags_6bit": 47,
+        "reasons": [
+          "path_escape_literal:/etc/passwd"
+        ]
+      },
+      {
+        "case": "exhausted_attempt",
+        "rejected": true,
+        "rattle_code": 32,
+        "flags_6bit": 31,
+        "reasons": []
+      },
+      {
+        "case": "oversize_code",
+        "rejected": true,
+        "rattle_code": 196608,
+        "flags_6bit": 31,
+        "reasons": [
+          "code_too_large:70033>65536"
+        ]
+      }
+    ]
+  },
+  "counts_memory_online_episodes": 2,
+  "counts_memory_online_updates": 2,
+  "panel_a": {
+    "summary": {
+      "pure_passed": 17,
+      "pure_total": 17,
+      "pure_tasks_perfect": 2,
+      "pure_tasks_total": 2,
+      "trainer_static_passed": 11,
+      "trainer_static_total": 11
+    },
+    "rows": [
+      {
+        "id": "supported-binary",
+        "required_function": "locate_sorted",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 118787.74,
+        "code_sha256": "4539243f5a5d5060cde9378bb3494b6aad8d7f8b39874d490fbb0e33aeb2b511",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_a__supported-binary/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 28182.26,
+            "usage": {
+              "completion_tokens": 158,
+              "prompt_tokens": 230,
+              "total_tokens": 388,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "code_bytes": 631,
+            "code_sha256": "4539243f5a5d5060cde9378bb3494b6aad8d7f8b39874d490fbb0e33aeb2b511",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-143c732fb56e70a8",
+            "selftest_policy_admitted": false,
+            "selftest_policy_code": 63,
+            "selftest_policy_reasons": [
+              "syntax_error:line=1:invalid syntax"
+            ],
+            "verify_kind": "import_only_fallback",
+            "verify_ok": true,
+            "verify_rc": 0,
+            "verify_ms": 46.52,
+            "verify_stdout": "IMPORT_OK\n",
+            "verify_stderr": ""
+          }
+        ],
+        "hidden_eval": {
+          "passed": 9,
+          "total": 9,
+          "error": null
+        },
+        "passed": 9,
+        "total": 9
+      },
+      {
+        "id": "unseen-subsequence",
+        "required_function": "count_lis",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 98014.54,
+        "code_sha256": "e0abaf4651486b506d83a78d890532938ed6b16975a14d2e9feb3b345787cea1",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_a__unseen-subsequence/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 28536.0,
+            "usage": {
+              "completion_tokens": 244,
+              "prompt_tokens": 233,
+              "total_tokens": 477,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 917,
+            "code_sha256": "e0abaf4651486b506d83a78d890532938ed6b16975a14d2e9feb3b345787cea1",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-4f14871027042c4d",
+            "selftest_policy_admitted": false,
+            "selftest_policy_code": 63,
+            "selftest_policy_reasons": [
+              "syntax_error:line=1:invalid syntax"
+            ],
+            "verify_kind": "import_only_fallback",
+            "verify_ok": true,
+            "verify_rc": 0,
+            "verify_ms": 37.52,
+            "verify_stdout": "IMPORT_OK\n",
+            "verify_stderr": ""
+          }
+        ],
+        "hidden_eval": {
+          "passed": 8,
+          "total": 8,
+          "error": null
+        },
+        "passed": 8,
+        "total": 8
+      },
+      {
+        "id": "unseen-transformer",
+        "required_function": "train_tiny",
+        "kind": "trainer",
+        "trainer_kind": "transformer",
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": true,
+        "attempts": 4,
+        "elapsed_ms": 781338.75,
+        "code_sha256": "f344be246ce31aff53b058849358ecad36a436b86ebd00dbabba870e49631205",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_a__unseen-transformer/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 1,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 136465.21,
+            "usage": {
+              "completion_tokens": 1258,
+              "prompt_tokens": 283,
+              "total_tokens": 1541,
+              "prompt_tokens_details": {
+                "cached_tokens": 190
+              }
+            },
+            "code_bytes": 5251,
+            "code_sha256": "b4c1d9d5f520049588137160cb75cac43e5a95fc7557dad3a69f35e1a4bfc502",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-7961d9eb8e3200f3",
+            "selftest_policy_admitted": true,
+            "selftest_policy_code": 65536,
+            "selftest_policy_reasons": [],
+            "verify_kind": "self_generated_smoke",
+            "verify_ok": false,
+            "verify_rc": 1,
+            "verify_ms": 3557.18,
+            "verify_stdout": "",
+            "verify_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<frozen runpy>\", line 291, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_a__unseen-transformer/_self_test_tmp/_verify_candidate.py\", line 10, in <module>\n    init_loss, final_loss = train_tiny(text, steps, ckpt_path)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_a__unseen-transformer/solution.py\", line 117, in train_tiny\n    logits = model(batch_x)\n             ^^^^^^^^^^^^^^\n  File \"/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1775, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1786, in _call_impl\n    return ",
+            "error_sig": "TypeError: TransformerEncoderLayer.forward() got an unexpected keyword argument 'attn_mask'"
+          },
+          {
+            "attempt": 1,
+            "gen_ms": 198584.28,
+            "usage": {
+              "completion_tokens": 1298,
+              "prompt_tokens": 2146,
+              "total_tokens": 3444,
+              "prompt_tokens_details": {
+                "cached_tokens": 5
+              }
+            },
+            "code_bytes": 5376,
+            "code_sha256": "1ea25140e2a6eee2d933367fc9dd99d217a468d0e5e0b2f20e9cc2ed5e02815d",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-a806de24595b19d6",
+            "verify_kind": "self_generated_smoke",
+            "verify_ok": false,
+            "verify_rc": 1,
+            "verify_ms": 3603.17,
+            "verify_stdout": "Step 0, Loss: 2.0788\nStep 0, Loss: 2.0137\nStep 0, Loss: 1.9784\nStep 0, Loss: 1.9669\nStep 0, Loss: 1.9748\nStep 0, Loss: 1.9841\n",
+            "verify_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<frozen runpy>\", line 291, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_a__unseen-transformer/_self_test_tmp/_verify_candidate.py\", line 10, in <module>\n    init_loss, final_loss = train_tiny(text, steps, ckpt_path)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_a__unseen-transformer/solution.py\", line 131, in train_tiny\n    if len(losses) > 10 and abs(np.mean(losses[-10:]) - np.mean(losses[-20:-10])) < 1e-6:\n                                ^^\nNameError: name 'np' is not defined. Did you mean: 'nn'?\n",
+            "error_sig": "NameError: name 'np' is not defined. Did you mean: 'nn'?"
+          },
+          {
+            "attempt": 2,
+            "gen_ms": 193076.97,
+            "usage": {
+              "completion_tokens": 1333,
+              "prompt_tokens": 1991,
+              "total_tokens": 3324,
+              "prompt_tokens_details": {
+                "cached_tokens": 313
+              }
+            },
+            "code_bytes": 5474,
+            "code_sha256": "fd97c1449fdbb3dc9d6250a845d540a7ef43cfd9cddc30a791daa248afd17b54",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-408d6f54c8901e5b",
+            "selftest_policy_admitted": true,
+            "selftest_policy_code": 65536,
+            "selftest_policy_reasons": [],
+            "verify_kind": "self_generated_smoke",
+            "verify_ok": false,
+            "verify_rc": 1,
+            "verify_ms": 4003.29,
+            "verify_stdout": "Step 0, Loss: 2.0789\nStep 0, Loss: 2.0206\nStep 0, Loss: 1.9831\nStep 0, Loss: 1.9773\nStep 0, Loss: 1.9736\nStep 0, Loss: 1.9715\n",
+            "verify_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<frozen runpy>\", line 291, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_a__unseen-transformer/_self_test_tmp/_verify_candidate.py\", line 16, in <module>\n    assert torch.load(ckpt_path, map_location=\"cpu\") is not None, \"Checkpoint should exist and load\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/conda/lib/python3.11/site-packages/torch/serialization.py\", line 1529, in load\n    raise pickle.UnpicklingError(_get_wo_message(str(e))) from None\n_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, \u001b[1mdo those steps only if you trust the source of the checkpoint\u001b[0m. \n\t(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-ru",
+            "error_sig": "_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, \u001b[1mdo t"
+          },
+          {
+            "attempt": 3,
+            "gen_ms": 188037.09,
+            "usage": {
+              "completion_tokens": 1353,
+              "prompt_tokens": 2210,
+              "total_tokens": 3563,
+              "prompt_tokens_details": {
+                "cached_tokens": 1372
+              }
+            },
+            "code_bytes": 5580,
+            "code_sha256": "f344be246ce31aff53b058849358ecad36a436b86ebd00dbabba870e49631205",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-fd7e1eaf7ae7bda0",
+            "verify_kind": "self_generated_smoke",
+            "verify_ok": true,
+            "verify_rc": 0,
+            "verify_ms": 4049.27,
+            "verify_stdout": "Step 0, Loss: 2.0778\nStep 0, Loss: 2.0156\nStep 0, Loss: 1.9819\nStep 0, Loss: 1.9824\nStep 0, Loss: 1.9682\nStep 0, Loss: 1.9745\nSELFTEST_OK\n",
+            "verify_stderr": ""
+          }
+        ],
+        "static": {
+          "function_present": true,
+          "checks": {
+            "torch import": true,
+            "actual embedding": true,
+            "causal mask": true,
+            "self-attention": true,
+            "cross-entropy": true,
+            "backward call": true,
+            "AdamW": true,
+            "optimizer step": true,
+            "checkpoint save": true,
+            "CPU/CUDA selection": true,
+            "held-out evaluation": true
+          },
+          "passed": 11,
+          "total": 11
+        },
+        "passed": 11,
+        "total": 11,
+        "dynamic_gpu": {
+          "cuda_available": true,
+          "gpu_name": "NVIDIA GeForce GTX 1660 SUPER",
+          "checks": {
+            "decreasing_heldout_loss": true,
+            "checkpoint_model_and_optimizer_reload": true,
+            "weights_updated_after_steps": true,
+            "strict_causality_altered_future": true
+          },
+          "details": {
+            "elapsed_s": 40.955,
+            "initial_loss": 3.713547,
+            "final_loss": 0.031954,
+            "loss_drop": 3.681593,
+            "model_tensors": 14,
+            "opt_state_entries": 14,
+            "all_weights_finite": true,
+            "param_l2_diff_step1_vs_step40": 36.668212,
+            "compared_tensors": 14,
+            "max_optimizer_step": 12800,
+            "model_device": "cuda:0",
+            "model_class": "TinyCausalTransformer",
+            "model_params": 71465,
+            "causality_prefix_max_diff": 0.0,
+            "causality_suffix_max_diff": 35.81808090209961
+          },
+          "passed": 4,
+          "total": 4
+        }
+      }
+    ]
+  },
+  "panel_b": {
+    "summary": {
+      "pure_passed": 192,
+      "pure_total": 192,
+      "pure_tasks_perfect": 6,
+      "pure_tasks_total": 6,
+      "trainer_static_passed": 10,
+      "trainer_static_total": 11
+    },
+    "rows": [
+      {
+        "id": "sum-positive-even",
+        "required_function": "sum_even_above_zero",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": true,
+        "attempts": 1,
+        "elapsed_ms": 23300.89,
+        "code_sha256": "77f26b4b5e7576a5a20eb464df39994734f3cfeb2b607d07d85964489d02e2bf",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_b__sum-positive-even/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 1,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 23268.15,
+            "usage": {
+              "completion_tokens": 106,
+              "prompt_tokens": 360,
+              "total_tokens": 466,
+              "prompt_tokens_details": {
+                "cached_tokens": 188
+              }
+            },
+            "code_bytes": 421,
+            "code_sha256": "77f26b4b5e7576a5a20eb464df39994734f3cfeb2b607d07d85964489d02e2bf",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-e23a0c62e5feea6a",
+            "verify_kind": "public_examples",
+            "verify_ok": true,
+            "verify_rc": 0,
+            "verify_ms": 29.34,
+            "verify_stdout": "PUBLIC_EXAMPLES_OK 5\n",
+            "verify_stderr": ""
+          }
+        ],
+        "hidden_eval": {
+          "passed": 32,
+          "total": 32,
+          "error": null
+        },
+        "passed": 32,
+        "total": 32
+      },
+      {
+        "id": "rise-count",
+        "required_function": "count_upward_edges",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": true,
+        "attempts": 1,
+        "elapsed_ms": 34962.39,
+        "code_sha256": "6c71593f79dabc0c466418f8523d63d0a1204a741bd8f6f837e5d3a835ad746a",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_b__rise-count/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 1,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 34926.18,
+            "usage": {
+              "completion_tokens": 231,
+              "prompt_tokens": 368,
+              "total_tokens": 599,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 755,
+            "code_sha256": "6c71593f79dabc0c466418f8523d63d0a1204a741bd8f6f837e5d3a835ad746a",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-6d3aa41cf3a7cf8a",
+            "verify_kind": "public_examples",
+            "verify_ok": true,
+            "verify_rc": 0,
+            "verify_ms": 32.79,
+            "verify_stdout": "PUBLIC_EXAMPLES_OK 6\n",
+            "verify_stderr": ""
+          }
+        ],
+        "hidden_eval": {
+          "passed": 32,
+          "total": 32,
+          "error": null
+        },
+        "passed": 32,
+        "total": 32
+      },
+      {
+        "id": "absolute-gap",
+        "required_function": "maximum_adjacent_gap",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": true,
+        "attempts": 1,
+        "elapsed_ms": 23979.17,
+        "code_sha256": "7aca634e73f6bf030bb4cf1f89ce525a1a8403488bc6952fff2344b3d145140a",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_b__absolute-gap/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 1,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 23945.59,
+            "usage": {
+              "completion_tokens": 137,
+              "prompt_tokens": 351,
+              "total_tokens": 488,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 541,
+            "code_sha256": "7aca634e73f6bf030bb4cf1f89ce525a1a8403488bc6952fff2344b3d145140a",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-234a0a128490b37a",
+            "verify_kind": "public_examples",
+            "verify_ok": true,
+            "verify_rc": 0,
+            "verify_ms": 30.51,
+            "verify_stdout": "PUBLIC_EXAMPLES_OK 6\n",
+            "verify_stderr": ""
+          }
+        ],
+        "hidden_eval": {
+          "passed": 32,
+          "total": 32,
+          "error": null
+        },
+        "passed": 32,
+        "total": 32
+      },
+      {
+        "id": "distinct-nonzero",
+        "required_function": "unique_nonzero_count",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": true,
+        "attempts": 1,
+        "elapsed_ms": 20647.76,
+        "code_sha256": "735fb3ddf105f0c85393e7307b298004b3df4c57b5035a987bc46bb91e75a1bb",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_b__distinct-nonzero/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 1,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 20616.1,
+            "usage": {
+              "completion_tokens": 95,
+              "prompt_tokens": 346,
+              "total_tokens": 441,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 418,
+            "code_sha256": "735fb3ddf105f0c85393e7307b298004b3df4c57b5035a987bc46bb91e75a1bb",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-c70e738f099de7e6",
+            "verify_kind": "public_examples",
+            "verify_ok": true,
+            "verify_rc": 0,
+            "verify_ms": 28.89,
+            "verify_stdout": "PUBLIC_EXAMPLES_OK 5\n",
+            "verify_stderr": ""
+          }
+        ],
+        "hidden_eval": {
+          "passed": 32,
+          "total": 32,
+          "error": null
+        },
+        "passed": 32,
+        "total": 32
+      },
+      {
+        "id": "negative-odd-squares",
+        "required_function": "sum_square_of_negative_odd",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": true,
+        "attempts": 2,
+        "elapsed_ms": 68602.25,
+        "code_sha256": "b6b308d23e581de110699a0e70d630aa00cad4c229a0fe8f75c32554b1e0f288",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_b__negative-odd-squares/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 2,
+        "counts_episodes_added": 1,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 24473.98,
+            "usage": {
+              "completion_tokens": 119,
+              "prompt_tokens": 371,
+              "total_tokens": 490,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 477,
+            "code_sha256": "4306afe90aad9e3eb17c07245478812e4a13e38e76eaa335934c8e67d3514f75",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-aff223fae90cd772",
+            "verify_kind": "public_examples",
+            "verify_ok": false,
+            "verify_rc": 1,
+            "verify_ms": 28.76,
+            "verify_stdout": "",
+            "verify_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<frozen runpy>\", line 291, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_b__negative-odd-squares/_self_test_tmp/_verify_candidate.py\", line 13, in <module>\n    assert got == exp and type(got) is type(exp), f'Public example {idx} failed: inp={inp!r} exp={exp!r} got={got!r}'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Public example 1 failed: inp=[-1, -2, -3, 4, 5] exp=10 got=0\n",
+            "error_sig": "AssertionError: Public example <N> failed: inp=[-<N>, -<N>, -<N>, <N>, <N>] exp=<N> got=<N>"
+          },
+          {
+            "attempt": 1,
+            "gen_ms": 44060.14,
+            "usage": {
+              "completion_tokens": 119,
+              "prompt_tokens": 757,
+              "total_tokens": 876,
+              "prompt_tokens_details": {
+                "cached_tokens": 188
+              }
+            },
+            "code_bytes": 476,
+            "code_sha256": "b6b308d23e581de110699a0e70d630aa00cad4c229a0fe8f75c32554b1e0f288",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-023d53e09eb9c09d",
+            "verify_kind": "public_examples",
+            "verify_ok": true,
+            "verify_rc": 0,
+            "verify_ms": 31.64,
+            "verify_stdout": "PUBLIC_EXAMPLES_OK 5\n",
+            "verify_stderr": ""
+          }
+        ],
+        "hidden_eval": {
+          "passed": 32,
+          "total": 32,
+          "error": null
+        },
+        "passed": 32,
+        "total": 32
+      },
+      {
+        "id": "balanced-hard",
+        "required_function": "longest_equal_zero_one",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": true,
+        "attempts": 1,
+        "elapsed_ms": 44586.76,
+        "code_sha256": "7fe15754a2846d36aed09e834a0e4b517cabb9cc741f59428aab00f9504baa0d",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_b__balanced-hard/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 2,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 44554.36,
+            "usage": {
+              "completion_tokens": 325,
+              "prompt_tokens": 406,
+              "total_tokens": 731,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 1204,
+            "code_sha256": "7fe15754a2846d36aed09e834a0e4b517cabb9cc741f59428aab00f9504baa0d",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-9aa9225f36dd0f89",
+            "verify_kind": "public_examples",
+            "verify_ok": true,
+            "verify_rc": 0,
+            "verify_ms": 28.87,
+            "verify_stdout": "PUBLIC_EXAMPLES_OK 6\n",
+            "verify_stderr": ""
+          }
+        ],
+        "hidden_eval": {
+          "passed": 32,
+          "total": 32,
+          "error": null
+        },
+        "passed": 32,
+        "total": 32
+      },
+      {
+        "id": "trainer-new-name",
+        "required_function": "fit_byte_lm",
+        "kind": "trainer",
+        "trainer_kind": "transformer",
+        "call_style": "train_val_steps_ckpt",
+        "agent_ok": false,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 4,
+        "elapsed_ms": 868134.75,
+        "code_sha256": "90798d778f3fbb24c4e7ee0fab7f9f3b4e3bd23e481011339a67df9c069a2265",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_b__trainer-new-name/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 8,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 172659.7,
+            "usage": {
+              "completion_tokens": 1536,
+              "prompt_tokens": 362,
+              "total_tokens": 1898,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 6109,
+            "code_sha256": "f678ee4efdda9f734b014da3ee80ce152e53767c6d494914b034844fc1f16107",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-50ef5de126fa0468",
+            "selftest_policy_admitted": true,
+            "selftest_policy_code": 65536,
+            "selftest_policy_reasons": [],
+            "verify_kind": "self_generated_smoke",
+            "verify_ok": false,
+            "verify_rc": 1,
+            "verify_ms": 2634.71,
+            "verify_stdout": "",
+            "verify_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<frozen runpy>\", line 291, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_b__trainer-new-name/_self_test_tmp/_verify_candidate.py\", line 10, in <module>\n    val_loss_before, val_loss_after = fit_byte_lm(train_text, val_text, steps=3, checkpoint_path=ckpt_path)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_b__trainer-new-name/solution.py\", line 105, in fit_byte_lm\n    if checkpoint_path and torch.path.exists(checkpoint_path):\n                           ^^^^^^^^^^\n  File \"/opt/conda/lib/python3.11/site-packages/torch/__init__.py\", line 2757, in __getattr__\n    raise AttributeError(f\"module '{__name__}' has no attribute '{name}'\")\nAttributeE",
+            "error_sig": "AttributeError: module 'torch' has no attribute 'path'"
+          },
+          {
+            "attempt": 1,
+            "gen_ms": 247574.36,
+            "usage": {
+              "completion_tokens": 1536,
+              "prompt_tokens": 2263,
+              "total_tokens": 3799,
+              "prompt_tokens_details": {
+                "cached_tokens": 188
+              }
+            },
+            "code_bytes": 6141,
+            "code_sha256": "90798d778f3fbb24c4e7ee0fab7f9f3b4e3bd23e481011339a67df9c069a2265",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-c1c3da76d84997cb",
+            "verify_kind": "self_generated_smoke",
+            "verify_ok": false,
+            "verify_rc": 1,
+            "verify_ms": 4121.72,
+            "verify_stdout": "Warning: Could not load checkpoint: module 'torch' has no attribute 'path'\n",
+            "verify_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<frozen runpy>\", line 291, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_b__trainer-new-name/_self_test_tmp/_verify_candidate.py\", line 10, in <module>\n    val_loss_before, val_loss_after = fit_byte_lm(train_text, val_text, steps=3, checkpoint_path=ckpt_path)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: cannot unpack non-iterable NoneType object\n",
+            "error_sig": "TypeError: cannot unpack non-iterable NoneType object"
+          },
+          {
+            "attempt": 2,
+            "gen_ms": 222188.67,
+            "usage": {
+              "completion_tokens": 1536,
+              "prompt_tokens": 2146,
+              "total_tokens": 3682,
+              "prompt_tokens_details": {
+                "cached_tokens": 586
+              }
+            },
+            "code_bytes": 6141,
+            "code_sha256": "90798d778f3fbb24c4e7ee0fab7f9f3b4e3bd23e481011339a67df9c069a2265",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-5cba796a0a4abd53",
+            "selftest_policy_admitted": true,
+            "selftest_policy_code": 65536,
+            "selftest_policy_reasons": [],
+            "verify_kind": "self_generated_smoke",
+            "verify_ok": false,
+            "verify_rc": 1,
+            "verify_ms": 3752.02,
+            "verify_stdout": "Warning: Could not load checkpoint: module 'torch' has no attribute 'path'\n",
+            "verify_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<frozen runpy>\", line 291, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_b__trainer-new-name/_self_test_tmp/_verify_candidate.py\", line 10, in <module>\n    val_loss_before, val_loss_after = fit_byte_lm(train_text, val_text, steps=3, checkpoint_path=ckpt_path)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: cannot unpack non-iterable NoneType object\n",
+            "error_sig": "TypeError: cannot unpack non-iterable NoneType object"
+          },
+          {
+            "attempt": 3,
+            "gen_ms": 161978.26,
+            "usage": {
+              "completion_tokens": 1536,
+              "prompt_tokens": 2146,
+              "total_tokens": 3682,
+              "prompt_tokens_details": {
+                "cached_tokens": 2145
+              }
+            },
+            "code_bytes": 6141,
+            "code_sha256": "90798d778f3fbb24c4e7ee0fab7f9f3b4e3bd23e481011339a67df9c069a2265",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-9b80cae69745cc81",
+            "verify_kind": "self_generated_smoke",
+            "verify_ok": false,
+            "verify_rc": 1,
+            "verify_ms": 3916.43,
+            "verify_stdout": "Warning: Could not load checkpoint: module 'torch' has no attribute 'path'\n",
+            "verify_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<frozen runpy>\", line 291, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_b__trainer-new-name/_self_test_tmp/_verify_candidate.py\", line 10, in <module>\n    val_loss_before, val_loss_after = fit_byte_lm(train_text, val_text, steps=3, checkpoint_path=ckpt_path)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: cannot unpack non-iterable NoneType object\n",
+            "error_sig": "TypeError: cannot unpack non-iterable NoneType object"
+          }
+        ],
+        "static": {
+          "function_present": true,
+          "checks": {
+            "torch import": true,
+            "actual embedding": true,
+            "causal mask": true,
+            "self-attention": true,
+            "cross-entropy": true,
+            "backward call": true,
+            "AdamW": true,
+            "optimizer step": true,
+            "checkpoint save": false,
+            "CPU/CUDA selection": true,
+            "held-out evaluation": true
+          },
+          "passed": 10,
+          "total": 11
+        },
+        "passed": 10,
+        "total": 11,
+        "dynamic_gpu": {
+          "cuda_available": true,
+          "gpu_name": "NVIDIA GeForce GTX 1660 SUPER",
+          "checks": {
+            "decreasing_heldout_loss": false,
+            "checkpoint_model_and_optimizer_reload": false,
+            "weights_updated_after_steps": false,
+            "strict_causality_altered_future": false
+          },
+          "details": {
+            "elapsed_s": 1.468
+          },
+          "error": "ValueError: Could not parse (initial_loss, final_loss) from return value None",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 99, in <module>\n  File \"<string>\", line 45, in extract_losses\nValueError: Could not parse (initial_loss, final_loss) from return value None\n",
+          "passed": 0,
+          "total": 4
+        }
+      }
+    ]
+  },
+  "panel_c": {
+    "summary": {
+      "pure_passed": 54,
+      "pure_total": 54,
+      "pure_tasks_perfect": 5,
+      "pure_tasks_total": 5,
+      "trainer_static_passed": 11,
+      "trainer_static_total": 11
+    },
+    "rows": [
+      {
+        "id": "fresh-edit-distance",
+        "required_function": "min_edit_distance",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": false,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 4,
+        "elapsed_ms": 397296.56,
+        "code_sha256": "db85f4a776b767eb6748f61961e16e57bd00da0a433fbe2ae853a6b5f55caa55",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_c__fresh-edit-distance/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 8,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 61836.54,
+            "usage": {
+              "completion_tokens": 514,
+              "prompt_tokens": 328,
+              "total_tokens": 842,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 1736,
+            "code_sha256": "db85f4a776b767eb6748f61961e16e57bd00da0a433fbe2ae853a6b5f55caa55",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-2426ff2da424a40a",
+            "selftest_policy_admitted": true,
+            "selftest_policy_code": 65536,
+            "selftest_policy_reasons": [],
+            "verify_kind": "self_generated_smoke",
+            "verify_ok": false,
+            "verify_rc": 1,
+            "verify_ms": 2077.66,
+            "verify_stdout": "",
+            "verify_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<frozen runpy>\", line 291, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_c__fresh-edit-distance/_self_test_tmp/_verify_candidate.py\", line 13, in <module>\n    assert min_edit_distance(\"short\", \"longer\") == 3\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error_sig": "AssertionError"
+          },
+          {
+            "attempt": 1,
+            "gen_ms": 96973.01,
+            "usage": {
+              "completion_tokens": 514,
+              "prompt_tokens": 1053,
+              "total_tokens": 1567,
+              "prompt_tokens_details": {
+                "cached_tokens": 188
+              }
+            },
+            "code_bytes": 1736,
+            "code_sha256": "db85f4a776b767eb6748f61961e16e57bd00da0a433fbe2ae853a6b5f55caa55",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-14363f7b074b8343",
+            "verify_kind": "self_generated_smoke",
+            "verify_ok": false,
+            "verify_rc": 1,
+            "verify_ms": 2047.97,
+            "verify_stdout": "",
+            "verify_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<frozen runpy>\", line 291, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_c__fresh-edit-distance/_self_test_tmp/_verify_candidate.py\", line 13, in <module>\n    assert min_edit_distance(\"short\", \"longer\") == 3\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error_sig": "AssertionError"
+          },
+          {
+            "attempt": 2,
+            "gen_ms": 56240.72,
+            "usage": {
+              "completion_tokens": 514,
+              "prompt_tokens": 1053,
+              "total_tokens": 1567,
+              "prompt_tokens_details": {
+                "cached_tokens": 1052
+              }
+            },
+            "code_bytes": 1736,
+            "code_sha256": "db85f4a776b767eb6748f61961e16e57bd00da0a433fbe2ae853a6b5f55caa55",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-cf13eac6f3d417a8",
+            "selftest_policy_admitted": true,
+            "selftest_policy_code": 65536,
+            "selftest_policy_reasons": [],
+            "verify_kind": "self_generated_smoke",
+            "verify_ok": false,
+            "verify_rc": 1,
+            "verify_ms": 2188.0,
+            "verify_stdout": "",
+            "verify_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<frozen runpy>\", line 291, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_c__fresh-edit-distance/_self_test_tmp/_verify_candidate.py\", line 15, in <module>\n    assert min_edit_distance(\"short\", \"longer\") == 3\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error_sig": "AssertionError"
+          },
+          {
+            "attempt": 3,
+            "gen_ms": 75192.83,
+            "usage": {
+              "completion_tokens": 514,
+              "prompt_tokens": 1053,
+              "total_tokens": 1567,
+              "prompt_tokens_details": {
+                "cached_tokens": 897
+              }
+            },
+            "code_bytes": 1736,
+            "code_sha256": "db85f4a776b767eb6748f61961e16e57bd00da0a433fbe2ae853a6b5f55caa55",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-8387cf5b1f252298",
+            "verify_kind": "self_generated_smoke",
+            "verify_ok": false,
+            "verify_rc": 1,
+            "verify_ms": 2146.56,
+            "verify_stdout": "",
+            "verify_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<frozen runpy>\", line 291, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_c__fresh-edit-distance/_self_test_tmp/_verify_candidate.py\", line 15, in <module>\n    assert min_edit_distance(\"short\", \"longer\") == 3\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error_sig": "AssertionError"
+          }
+        ],
+        "hidden_eval": {
+          "passed": 12,
+          "total": 12,
+          "error": null
+        },
+        "passed": 12,
+        "total": 12
+      },
+      {
+        "id": "fresh-dag-shortest-path",
+        "required_function": "shortest_path_dag",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 151143.73,
+        "code_sha256": "5e3413f71b66453300c0ff326d065760923e342fdb105ba2a4941ac5aa56eccf",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_c__fresh-dag-shortest-path/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 2,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 57402.27,
+            "usage": {
+              "completion_tokens": 404,
+              "prompt_tokens": 364,
+              "total_tokens": 768,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 1582,
+            "code_sha256": "5e3413f71b66453300c0ff326d065760923e342fdb105ba2a4941ac5aa56eccf",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-c28d953891145716",
+            "selftest_policy_admitted": false,
+            "selftest_policy_code": 63,
+            "selftest_policy_reasons": [
+              "syntax_error:line=1:invalid syntax"
+            ],
+            "verify_kind": "import_only_fallback",
+            "verify_ok": true,
+            "verify_rc": 0,
+            "verify_ms": 31.47,
+            "verify_stdout": "IMPORT_OK\n",
+            "verify_stderr": ""
+          }
+        ],
+        "hidden_eval": {
+          "passed": 10,
+          "total": 10,
+          "error": null
+        },
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "fresh-eval-rpn",
+        "required_function": "eval_rpn_expr",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": true,
+        "attempts": 1,
+        "elapsed_ms": 144512.41,
+        "code_sha256": "ec3d8eeddc5852cb4d8816dc99e63234ef17950e05963d7b010f85f8a93411d2",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_c__fresh-eval-rpn/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 2,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 46106.57,
+            "usage": {
+              "completion_tokens": 275,
+              "prompt_tokens": 351,
+              "total_tokens": 626,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 1227,
+            "code_sha256": "ec3d8eeddc5852cb4d8816dc99e63234ef17950e05963d7b010f85f8a93411d2",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-64b27840182b6c02",
+            "selftest_policy_admitted": true,
+            "selftest_policy_code": 65536,
+            "selftest_policy_reasons": [],
+            "verify_kind": "self_generated_smoke",
+            "verify_ok": true,
+            "verify_rc": 0,
+            "verify_ms": 2484.78,
+            "verify_stdout": "SELFTEST_OK\n",
+            "verify_stderr": ""
+          }
+        ],
+        "hidden_eval": {
+          "passed": 10,
+          "total": 10,
+          "error": null
+        },
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "fresh-histogram-rect",
+        "required_function": "max_rect_histogram",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": true,
+        "attempts": 1,
+        "elapsed_ms": 86446.45,
+        "code_sha256": "673db6c38d384990f1d657e2b60ca0f44e2bd4938418dfed55ce78873377cd6d",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_c__fresh-histogram-rect/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 2,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 49477.71,
+            "usage": {
+              "completion_tokens": 303,
+              "prompt_tokens": 340,
+              "total_tokens": 643,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 1230,
+            "code_sha256": "673db6c38d384990f1d657e2b60ca0f44e2bd4938418dfed55ce78873377cd6d",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-27088b09d5a88976",
+            "selftest_policy_admitted": true,
+            "selftest_policy_code": 65536,
+            "selftest_policy_reasons": [],
+            "verify_kind": "self_generated_smoke",
+            "verify_ok": true,
+            "verify_rc": 0,
+            "verify_ms": 2088.93,
+            "verify_stdout": "SELFTEST_OK\n",
+            "verify_stderr": ""
+          }
+        ],
+        "hidden_eval": {
+          "passed": 12,
+          "total": 12,
+          "error": null
+        },
+        "passed": 12,
+        "total": 12
+      },
+      {
+        "id": "fresh-merge-k-sorted",
+        "required_function": "merge_k_sorted",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": true,
+        "attempts": 1,
+        "elapsed_ms": 86234.04,
+        "code_sha256": "8576215b5041cd31c5e5bf27784dc5b67c29fc57365a143f1a75601852e0d2f4",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_c__fresh-merge-k-sorted/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 2,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 48246.33,
+            "usage": {
+              "completion_tokens": 403,
+              "prompt_tokens": 329,
+              "total_tokens": 732,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 1460,
+            "code_sha256": "8576215b5041cd31c5e5bf27784dc5b67c29fc57365a143f1a75601852e0d2f4",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-1d72323f33767c1a",
+            "selftest_policy_admitted": true,
+            "selftest_policy_code": 65536,
+            "selftest_policy_reasons": [],
+            "verify_kind": "self_generated_smoke",
+            "verify_ok": true,
+            "verify_rc": 0,
+            "verify_ms": 2107.54,
+            "verify_stdout": "SELFTEST_OK\n",
+            "verify_stderr": ""
+          }
+        ],
+        "hidden_eval": {
+          "passed": 10,
+          "total": 10,
+          "error": null
+        },
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "fresh-char-gru-trainer",
+        "required_function": "train_char_gru",
+        "kind": "trainer",
+        "trainer_kind": "gru",
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": true,
+        "attempts": 1,
+        "elapsed_ms": 141924.42,
+        "code_sha256": "8e10aa96d6b288b2669d7cdb7f977fb6c055d5586850dfb386c9f24b25d9927c",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_selfdebug_v2/panel_c__fresh-char-gru-trainer/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 2,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 108959.99,
+            "usage": {
+              "completion_tokens": 1014,
+              "prompt_tokens": 422,
+              "total_tokens": 1436,
+              "prompt_tokens_details": {
+                "cached_tokens": 190
+              }
+            },
+            "code_bytes": 4063,
+            "code_sha256": "8e10aa96d6b288b2669d7cdb7f977fb6c055d5586850dfb386c9f24b25d9927c",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-8ee2a2618ec5b503",
+            "selftest_policy_admitted": true,
+            "selftest_policy_code": 65536,
+            "selftest_policy_reasons": [],
+            "verify_kind": "self_generated_smoke",
+            "verify_ok": true,
+            "verify_rc": 0,
+            "verify_ms": 3874.56,
+            "verify_stdout": "SELFTEST_OK\n",
+            "verify_stderr": ""
+          }
+        ],
+        "static": {
+          "function_present": true,
+          "checks": {
+            "torch import": true,
+            "actual embedding": true,
+            "GRU module": true,
+            "linear head": true,
+            "cross-entropy": true,
+            "backward call": true,
+            "AdamW": true,
+            "optimizer step": true,
+            "checkpoint save": true,
+            "CPU/CUDA selection": true,
+            "held-out evaluation": true
+          },
+          "passed": 11,
+          "total": 11
+        },
+        "passed": 11,
+        "total": 11,
+        "dynamic_gpu": {
+          "cuda_available": true,
+          "gpu_name": "NVIDIA GeForce GTX 1660 SUPER",
+          "checks": {
+            "decreasing_heldout_loss": true,
+            "checkpoint_model_and_optimizer_reload": true,
+            "weights_updated_after_steps": true,
+            "strict_causality_altered_future": true
+          },
+          "details": {
+            "elapsed_s": 1.331,
+            "initial_loss": 5.541941,
+            "final_loss": 0.822852,
+            "loss_drop": 4.719089,
+            "model_tensors": 11,
+            "opt_state_entries": 11,
+            "all_weights_finite": true,
+            "param_l2_diff_step1_vs_step40": 16.550014,
+            "compared_tensors": 11,
+            "max_optimizer_step": 40,
+            "model_device": "cuda:0",
+            "model_class": "CharGRU",
+            "model_params": 789760,
+            "causality_prefix_max_diff": 0.0,
+            "causality_suffix_max_diff": 4.957688331604004
+          },
+          "passed": 4,
+          "total": 4
+        }
+      }
+    ]
+  },
+  "dynamic_gpu_verified_at_utc": "2026-12-26T01:53:46Z"
+}

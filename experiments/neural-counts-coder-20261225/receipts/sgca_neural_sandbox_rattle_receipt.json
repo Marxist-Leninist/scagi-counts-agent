@@ -1,0 +1,80 @@
+{
+  "schema": "scagi.counts_agent.neural_sandbox_rattle_receipt.v1",
+  "date_utc": "2026-12-26T00:12:48Z",
+  "contract_file": "rattle/sgca_neural_sandbox_contracts.rt",
+  "contract_sha256": "fe36b1178db80e66b6abc8c2d46178482f363845a3d5798a1a1f8b80a813baf7",
+  "rattle_compiler": "/opt/sg-private/rattle-toolchain-20261219/compiler",
+  "unconditional_zero_unproved": true,
+  "formal_proofs": {
+    "rattle_theorem_rc": 0,
+    "rattle_theorem_seconds": 3.949,
+    "rattle_typing_rc": 0,
+    "rattle_typing_seconds": 1.559,
+    "rattle_verdict_rc": 0,
+    "rattle_verdict_seconds": 36.917,
+    "verdict_elf_run_rc": 0,
+    "verdict_elf_sha256": "ab628c77366845a4364a7601b9e45c3221bd0ecf0569daacd973660d549a5699",
+    "verdict_elf_bytes": 79056,
+    "proved_functions": [
+      "sgca_neural_budget_ok",
+      "sgca_neural_sandbox_admit",
+      "sgca_repair_priority_score",
+      "sgca_repair_score_monotone",
+      "self_test_neural_sandbox",
+      "main"
+    ],
+    "negative_mutants_rejected": "7/7",
+    "mutants": [
+      {
+        "mutant": "mut1_allow_invalid_ast.rt",
+        "sha256": "a3fdcc0da9a285701483dc80098f093dde681c2c78315e4e018f8552c0cf233c",
+        "rejected": true,
+        "rc": 1,
+        "diagnostic": " = `62`, `known.args.code_bytes` = `1`, `known.args.max_attempts` = `1`, `known.args.attempt` = `0`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs \u2983this_target : ThisTarget\u2984 where\n      from Rattle.sgca_neural_sandbox.c"
+      },
+      {
+        "mutant": "mut2_allow_shell_exec.rt",
+        "sha256": "7592ea76c5812b16f8d04bc2a40e5d9470a5cc82c66bbe7e761d4b88f0d38714",
+        "rejected": true,
+        "rc": 1,
+        "diagnostic": " = `61`, `known.args.code_bytes` = `1`, `known.args.max_attempts` = `1`, `known.args.attempt` = `0`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs \u2983this_target : ThisTarget\u2984 where\n      from Rattle.sgca_neural_sandbox.c"
+      },
+      {
+        "mutant": "mut3_allow_network.rt",
+        "sha256": "d112f498fed5bd1dda39e5366ba0d6758aa06a653499c256139db6b035184e1e",
+        "rejected": true,
+        "rc": 1,
+        "diagnostic": " = `59`, `known.args.code_bytes` = `1`, `known.args.max_attempts` = `1`, `known.args.attempt` = `0`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs \u2983this_target : ThisTarget\u2984 where\n      from Rattle.sgca_neural_sandbox.c"
+      },
+      {
+        "mutant": "mut4_allow_dynamic_eval.rt",
+        "sha256": "2614a5feedc235188ca4d973425b2cff570acda78aa91487f4602eff0821ce51",
+        "rejected": true,
+        "rc": 1,
+        "diagnostic": " = `55`, `known.args.code_bytes` = `1`, `known.args.max_attempts` = `1`, `known.args.attempt` = `0`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs \u2983this_target : ThisTarget\u2984 where\n      from Rattle.sgca_neural_sandbox.c"
+      },
+      {
+        "mutant": "mut5_allow_path_escape.rt",
+        "sha256": "f87503b070a40c88afc2772e116d15c71dfea866dd77bbd8a225226acf835f33",
+        "rejected": true,
+        "rc": 1,
+        "diagnostic": " = `47`, `known.args.code_bytes` = `1`, `known.args.max_attempts` = `1`, `known.args.attempt` = `0`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs \u2983this_target : ThisTarget\u2984 where\n      from Rattle.sgca_neural_sandbox.c"
+      },
+      {
+        "mutant": "mut6_ignore_attempt_cap.rt",
+        "sha256": "236034650bf4124da63684db7a9f71d4ee2ff452ee1a92a2af3cae364f2a0359",
+        "rejected": true,
+        "rc": 1,
+        "diagnostic": "args.max_attempts` = `1`, `known.args.attempt` = `1`, `known.args.code_bytes` = `1`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs \u2983this_target : ThisTarget\u2984 where\n      from Rattle.sgca_neural_sandbox.crate.needs use s"
+      },
+      {
+        "mutant": "mut7_ignore_code_size_cap.rt",
+        "sha256": "c791c14fce720c5445b01cab7afbbfc18a9ddddcac084170b69a86cb71ef44bf",
+        "rejected": true,
+        "rc": 1,
+        "diagnostic": " `1`, `known.args.flags_6bit` = `0`, `known.args.attempt` = `0`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs \u2983this_target : ThisTarget\u2984 where\n      from Rattle.sgca_neural_sandbox.crate.needs use sgca_neural_sandbox_a"
+      }
+    ]
+  },
+  "scope": "Real Rattle theorem + typing + standalone verdict ELF (ZERO --unproved) for the 6-atom fail-closed neural-code sandbox policy gate and monotone repair-priority scorer, plus 7/7 negative soundness mutants rejected. Compiler, Linux kernel, and Python AST parser remain external trust boundaries."
+}

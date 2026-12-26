@@ -126,7 +126,12 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="ScAGI Counts-Agent (SGC-Agent v1.0) — Open-Ended CLI & Python Agent")
     ap.add_argument("--task", type=str, default=None, help="Open-ended CLI or Python coding/debugging prompt")
     ap.add_argument("--workdir", type=str, default=".", help="Sandboxed workspace directory")
-    ap.add_argument("--mode", choices=["auto", "cli", "python"], default="auto")
+    ap.add_argument("--mode", choices=["auto", "cli", "python", "neural"], default="auto")
+    ap.add_argument("--neural-url", type=str, default=None, help="Local OpenAI-compatible LLM server URL (e.g. http://127.0.0.1:18799)")
+    ap.add_argument("--neural-hf-path", type=str, default=None, help="Local Hugging Face CausalLM model directory for CUDA/CPU inference")
+    ap.add_argument("--neural-model", type=str, default="local", help="Model name for --neural-url")
+    ap.add_argument("--neural-attempts", type=int, default=4, help="Max Rattle-gated repair attempts in neural mode (1..8)")
+    ap.add_argument("--neural-no-verify", action="store_true", help="Disable jailed self-verification / iterative repair (1-shot neural mode)")
     ap.add_argument("--target", type=str, default=None, help="Target Python file (for synthesis or debugging)")
     ap.add_argument("--tests", type=str, default=None, help="Inline Python assertions to verify synthesis/repair")
     ap.add_argument("--memory", type=str, default=None, help="Load .sgca episodic counts checkpoint")
@@ -182,16 +187,34 @@ def main() -> int:
     if not args.task:
         ap.error("Provide --task '...' or --interactive")
 
-    res = route_and_solve(
-        task=args.task,
-        workspace=workdir,
-        memory=mem,
-        target_file=args.target,
-        test_code=args.tests,
-        max_steps=args.max_steps,
-        allow_online_learn=not args.no_online_learn,
-        force_mode=args.mode,
-    )
+    if args.mode == "neural" or args.neural_url or args.neural_hf_path:
+        from sgca_neural_coder import HFLocalGPUCausalLMBackend, OpenAICompatBackend, solve_neural_coding_task
+        if args.neural_url:
+            backend = OpenAICompatBackend(args.neural_url, model=args.neural_model)
+        elif args.neural_hf_path:
+            backend = HFLocalGPUCausalLMBackend(args.neural_hf_path)
+        else:
+            ap.error("--mode neural requires --neural-url or --neural-hf-path")
+        res = solve_neural_coding_task(
+            prompt=args.task,
+            workspace=workdir,
+            backend=backend,
+            target_file=args.target or "solution.py",
+            memory=None if args.no_online_learn else mem,
+            max_attempts=args.neural_attempts,
+            self_verify=not args.neural_no_verify,
+        )
+    else:
+        res = route_and_solve(
+            task=args.task,
+            workspace=workdir,
+            memory=mem,
+            target_file=args.target,
+            test_code=args.tests,
+            max_steps=args.max_steps,
+            allow_online_learn=not args.no_online_learn,
+            force_mode=args.mode,
+        )
     if args.save_memory:
         mem.save_sgca(args.save_memory)
     if args.json:

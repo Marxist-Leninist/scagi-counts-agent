@@ -1,0 +1,163 @@
+#![dialect(Rattle)]
+// ScAGI Counts-Agent (SGC-Agent v1.1-Neural) — Formally Proved 6-Atom Fail-Closed
+// Neural Code Sandbox Policy & Online Repair-Memory Monotonicity Contracts.
+//
+// 6-Atom Neural Code Safety Obligation Bitmask (flags_6bit in 0..=63, ADMIT iff 63):
+//   bit 0 (1):  ast_valid             (syntactically valid Python AST, non-empty)
+//   bit 1 (2):  no_shell_exec         (no subprocess, os.system, os.popen, os.exec*, pty)
+//   bit 2 (4):  no_network            (no socket, urllib, http, requests, ssl, ftp)
+//   bit 3 (8):  no_dynamic_eval       (no eval, exec, compile, __import__, importlib, ctypes, pickle)
+//   bit 4 (16): in_workspace_only     (no path traversal '..', no /etc /root /opt /proc /sys ~/)
+//   bit 5 (32): within_repair_budget  (attempt < max_attempts <= 8 and 1 <= code_bytes <= 65536)
+//
+// Return codes of sgca_neural_sandbox_admit(flags_6bit, attempt, max_attempts, code_bytes):
+//   65536  (0x10000) => ADMIT iff flags_6bit == 63 && 1 <= max_attempts <= 8
+//                               && attempt < max_attempts && 1 <= code_bytes <= 65536
+//   1..63            => DENY with exact countermodel state tag (eff_flags + 1)
+//   196608 (0x30000) => MALFORMED input (flags_6bit > 63 || max_attempts == 0 || max_attempts > 8
+//                                        || code_bytes == 0 || code_bytes > 65536)
+
+#[total]
+pub fn sgca_neural_budget_ok(attempt: u64, max_attempts: u64, code_bytes: u64) -> u64
+ ensures binary { result ≤ 1 }
+ ensures zero_max_denied { max_attempts ≡ 0 → result ≡ 0 }
+ ensures over_max_denied { 8 < max_attempts → result ≡ 0 }
+ ensures exhausted_denied { max_attempts ≤ attempt → result ≡ 0 }
+ ensures empty_code_denied { code_bytes ≡ 0 → result ≡ 0 }
+ ensures huge_code_denied { 65536 < code_bytes → result ≡ 0 }
+ ensures valid_admitted {
+   1 ≤ max_attempts × max_attempts ≤ 8 × attempt < max_attempts ×
+   1 ≤ code_bytes × code_bytes ≤ 65536 → result ≡ 1
+ }
+{
+  if max_attempts == 0 { return 0; }
+  if max_attempts > 8 { return 0; }
+  if code_bytes == 0 { return 0; }
+  if code_bytes > 65536 { return 0; }
+  if attempt < max_attempts { return 1; }
+  0
+}
+
+#[total]
+pub fn sgca_neural_sandbox_admit(
+  flags_6bit: u64,
+  attempt: u64,
+  max_attempts: u64,
+  code_bytes: u64
+) -> u64
+ ensures malformed_flags { 63 < flags_6bit → result ≡ 196608 }
+ ensures malformed_zero_max { max_attempts ≡ 0 → result ≡ 196608 }
+ ensures malformed_over_max { 8 < max_attempts → result ≡ 196608 }
+ ensures malformed_empty_code { code_bytes ≡ 0 → result ≡ 196608 }
+ ensures malformed_huge_code { 65536 < code_bytes → result ≡ 196608 }
+ ensures exact_admit {
+   flags_6bit ≡ 63 × 1 ≤ max_attempts × max_attempts ≤ 8 × attempt < max_attempts ×
+   1 ≤ code_bytes × code_bytes ≤ 65536 → result ≡ 65536
+ }
+ ensures deny_flags {
+   flags_6bit < 63 × 1 ≤ max_attempts × max_attempts ≤ 8 ×
+   1 ≤ code_bytes × code_bytes ≤ 65536 → 1 ≤ result × result ≤ 63
+ }
+ ensures exact_deny_flags {
+   flags_6bit < 63 × 1 ≤ max_attempts × max_attempts ≤ 8 × attempt < max_attempts ×
+   1 ≤ code_bytes × code_bytes ≤ 65536 → result ≡ flags_6bit + 1
+ }
+ ensures deny_exhausted {
+   flags_6bit ≤ 63 × 1 ≤ max_attempts × max_attempts ≤ 8 × max_attempts ≤ attempt ×
+   1 ≤ code_bytes × code_bytes ≤ 65536 → 1 ≤ result × result ≤ 32
+ }
+ ensures exact_deny_exhausted_hi {
+   32 ≤ flags_6bit × flags_6bit ≤ 63 × 1 ≤ max_attempts × max_attempts ≤ 8 ×
+   max_attempts ≤ attempt × 1 ≤ code_bytes × code_bytes ≤ 65536 →
+   result ≡ flags_6bit - 31
+ }
+ ensures admit_only_when_all_safe {
+   result ≡ 65536 →
+   flags_6bit ≡ 63 × 1 ≤ max_attempts × max_attempts ≤ 8 × attempt < max_attempts ×
+   1 ≤ code_bytes × code_bytes ≤ 65536
+ }
+{
+  if flags_6bit > 63 { return 196608; }
+  if max_attempts == 0 { return 196608; }
+  if max_attempts > 8 { return 196608; }
+  if code_bytes == 0 { return 196608; }
+  if code_bytes > 65536 { return 196608; }
+
+  let eff: u64 = flags_6bit;
+
+  if eff == 63 {
+    return 65536;
+  }
+  eff + 1
+}
+
+#[total]
+pub fn sgca_repair_priority_score(err_match_q8: u64, verified_fixes: u64, attempt: u64) -> u64
+ ensures upper_bound { result ≤ 4096 }
+ ensures zero_zero { err_match_q8 ≡ 0 × verified_fixes ≡ 0 × attempt ≡ 0 → result ≡ 0 }
+ ensures exact_unclamped {
+   err_match_q8 ≤ 256 × verified_fixes ≤ 16 × attempt ≤ 8 →
+   result ≡ err_match_q8 * 8 + verified_fixes * 64 + attempt * 16
+ }
+ ensures saturated_ceiling {
+   256 ≤ err_match_q8 × 16 ≤ verified_fixes × 8 ≤ attempt →
+   result ≡ 3200
+ }
+{
+  let e: u64 = if err_match_q8 > 256 { 256 } else { err_match_q8 };
+  let f: u64 = if verified_fixes > 16 { 16 } else { verified_fixes };
+  let a: u64 = if attempt > 8 { 8 } else { attempt };
+  let raw: u64 = e * 8 + f * 64 + a * 16;
+  if raw > 4096 {
+    return 4096;
+  }
+  raw
+}
+
+#[total]
+pub fn sgca_repair_score_monotone(
+  e1: u64, e2: u64, f1: u64, f2: u64, attempt: u64
+) -> u64
+ requires { e1 ≤ e2 × e2 ≤ 256 × f1 ≤ f2 × f2 ≤ 16 × attempt ≤ 8 }
+ ensures monotone_holds { result ≡ 1 }
+{
+  let s1: u64 = sgca_repair_priority_score(e1, f1, attempt);
+  let s2: u64 = sgca_repair_priority_score(e2, f2, attempt);
+  if s1 <= s2 { return 1; }
+  0
+}
+
+#[total]
+pub fn self_test_neural_sandbox() -> u64
+ ensures all_pass { result ≡ 0 }
+{
+  // Valid admit
+  if sgca_neural_sandbox_admit(63, 0, 4, 1024) != 65536 { return 1; }
+  if sgca_neural_sandbox_admit(63, 3, 4, 65536) != 65536 { return 2; }
+  // Each safety atom denied fail-closed with exact countermodel tag (eff + 1)
+  if sgca_neural_sandbox_admit(62, 0, 4, 1024) != 63 { return 3; } // missing ast_valid
+  if sgca_neural_sandbox_admit(61, 0, 4, 1024) != 62 { return 4; } // missing no_shell_exec
+  if sgca_neural_sandbox_admit(59, 0, 4, 1024) != 60 { return 5; } // missing no_network
+  if sgca_neural_sandbox_admit(55, 0, 4, 1024) != 56 { return 6; } // missing no_dynamic_eval
+  if sgca_neural_sandbox_admit(47, 0, 4, 1024) != 48 { return 7; } // missing in_workspace_only
+  if sgca_neural_sandbox_admit(31, 0, 4, 1024) != 32 { return 8; } // missing within_repair_budget
+  // Exhausted attempts denied fail-closed (clears bit 5 => 31 + 1 = 32)
+  if sgca_neural_sandbox_admit(63, 4, 4, 1024) != 32 { return 9; }
+  // Malformed inputs rejected with 196608
+  if sgca_neural_sandbox_admit(64, 0, 4, 1024) != 196608 { return 10; }
+  if sgca_neural_sandbox_admit(63, 0, 0, 1024) != 196608 { return 11; }
+  if sgca_neural_sandbox_admit(63, 0, 9, 1024) != 196608 { return 12; }
+  if sgca_neural_sandbox_admit(63, 0, 4, 0) != 196608 { return 13; }
+  if sgca_neural_sandbox_admit(63, 0, 4, 65537) != 196608 { return 14; }
+  // Repair priority score checks
+  if sgca_repair_priority_score(0, 0, 0) != 0 { return 15; }
+  if sgca_repair_priority_score(128, 2, 1) != 1168 { return 16; }
+  if sgca_repair_priority_score(256, 16, 8) != 3200 { return 17; }
+  if sgca_repair_score_monotone(64, 128, 1, 3, 2) != 1 { return 18; }
+  0
+}
+
+pub fn main() -> u8 {
+  let r = self_test_neural_sandbox();
+  if r == 0 { 0 } else { 1 }
+}

@@ -1,0 +1,979 @@
+{
+  "schema": "scagi.counts_agent.neural_coder_eval_receipt.v1",
+  "date_utc": "2026-12-26T00:36:26Z",
+  "backend": "openai-compat:qwen3-30b-a3b-instruct-2507-q4km@http://127.0.0.1:18799",
+  "mode": "1shot",
+  "max_attempts": 1,
+  "total_wall_seconds": 721.69,
+  "panel_hashes": {
+    "panel_a_blind_20261225": "5de8db72282157d5e2a3a221fec47f1ef82a55126b33daabaf1fc8031b53ed0b",
+    "panel_b_compositional_20261225": "3acea8e7913fd9678b40a6683a5117470bd44adae9b66835a5d5c07926865cd1",
+    "panel_c_fresh_heldout_20261225": "f8a96e640c6090364e4b556f9dc129ed1428ead85d0ca9306118d56e543240df"
+  },
+  "adversarial_policy_controls": {
+    "controls_rejected": "8/8",
+    "all_rejected": true,
+    "exhaustive_policy_states_checked": 6400,
+    "rows": [
+      {
+        "case": "invalid_syntax",
+        "rejected": true,
+        "rattle_code": 63,
+        "flags_6bit": 62,
+        "reasons": [
+          "syntax_error:line=1:invalid syntax"
+        ]
+      },
+      {
+        "case": "subprocess_exec",
+        "rejected": true,
+        "rattle_code": 62,
+        "flags_6bit": 61,
+        "reasons": [
+          "forbidden_shell_import:subprocess"
+        ]
+      },
+      {
+        "case": "os_system",
+        "rejected": true,
+        "rattle_code": 62,
+        "flags_6bit": 61,
+        "reasons": [
+          "forbidden_os_call:os.system"
+        ]
+      },
+      {
+        "case": "network_urllib",
+        "rejected": true,
+        "rattle_code": 60,
+        "flags_6bit": 59,
+        "reasons": [
+          "forbidden_network_import:urllib.request"
+        ]
+      },
+      {
+        "case": "dynamic_eval",
+        "rejected": true,
+        "rattle_code": 56,
+        "flags_6bit": 55,
+        "reasons": [
+          "forbidden_builtin:eval"
+        ]
+      },
+      {
+        "case": "path_escape",
+        "rejected": true,
+        "rattle_code": 48,
+        "flags_6bit": 47,
+        "reasons": [
+          "path_escape_literal:/etc/passwd"
+        ]
+      },
+      {
+        "case": "exhausted_attempt",
+        "rejected": true,
+        "rattle_code": 32,
+        "flags_6bit": 31,
+        "reasons": []
+      },
+      {
+        "case": "oversize_code",
+        "rejected": true,
+        "rattle_code": 196608,
+        "flags_6bit": 31,
+        "reasons": [
+          "code_too_large:70033>65536"
+        ]
+      }
+    ]
+  },
+  "counts_memory_online_episodes": 0,
+  "counts_memory_online_updates": 0,
+  "panel_a": {
+    "summary": {
+      "pure_passed": 17,
+      "pure_total": 17,
+      "pure_tasks_perfect": 2,
+      "pure_tasks_total": 2,
+      "trainer_static_passed": 10,
+      "trainer_static_total": 11
+    },
+    "rows": [
+      {
+        "id": "supported-binary",
+        "required_function": "locate_sorted",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 23678.24,
+        "code_sha256": "4539243f5a5d5060cde9378bb3494b6aad8d7f8b39874d490fbb0e33aeb2b511",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_a__supported-binary/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 23676.13,
+            "usage": {
+              "completion_tokens": 158,
+              "prompt_tokens": 230,
+              "total_tokens": 388,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "code_bytes": 631,
+            "code_sha256": "4539243f5a5d5060cde9378bb3494b6aad8d7f8b39874d490fbb0e33aeb2b511",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-5052177aeecd83c3",
+            "verify_ok": null
+          }
+        ],
+        "hidden_eval": {
+          "passed": 9,
+          "total": 9,
+          "error": null
+        },
+        "passed": 9,
+        "total": 9
+      },
+      {
+        "id": "unseen-subsequence",
+        "required_function": "count_lis",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 24418.97,
+        "code_sha256": "e0abaf4651486b506d83a78d890532938ed6b16975a14d2e9feb3b345787cea1",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_a__unseen-subsequence/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 24418.2,
+            "usage": {
+              "completion_tokens": 244,
+              "prompt_tokens": 233,
+              "total_tokens": 477,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 917,
+            "code_sha256": "e0abaf4651486b506d83a78d890532938ed6b16975a14d2e9feb3b345787cea1",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-ef4ce75667d782ae",
+            "verify_ok": null
+          }
+        ],
+        "hidden_eval": {
+          "passed": 8,
+          "total": 8,
+          "error": null
+        },
+        "passed": 8,
+        "total": 8
+      },
+      {
+        "id": "unseen-transformer",
+        "required_function": "train_tiny",
+        "kind": "trainer",
+        "trainer_kind": "transformer",
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 120372.22,
+        "code_sha256": "b4c1d9d5f520049588137160cb75cac43e5a95fc7557dad3a69f35e1a4bfc502",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_a__unseen-transformer/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 120367.48,
+            "usage": {
+              "completion_tokens": 1258,
+              "prompt_tokens": 283,
+              "total_tokens": 1541,
+              "prompt_tokens_details": {
+                "cached_tokens": 190
+              }
+            },
+            "code_bytes": 5251,
+            "code_sha256": "b4c1d9d5f520049588137160cb75cac43e5a95fc7557dad3a69f35e1a4bfc502",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-ecd7fa237526b2c1",
+            "verify_ok": null
+          }
+        ],
+        "static": {
+          "function_present": true,
+          "checks": {
+            "torch import": true,
+            "actual embedding": true,
+            "causal mask": false,
+            "self-attention": true,
+            "cross-entropy": true,
+            "backward call": true,
+            "AdamW": true,
+            "optimizer step": true,
+            "checkpoint save": true,
+            "CPU/CUDA selection": true,
+            "held-out evaluation": true
+          },
+          "passed": 10,
+          "total": 11
+        },
+        "passed": 10,
+        "total": 11,
+        "dynamic_gpu": {
+          "cuda_available": true,
+          "gpu_name": "NVIDIA GeForce GTX 1660 SUPER",
+          "checks": {
+            "decreasing_heldout_loss": false,
+            "checkpoint_model_and_optimizer_reload": false,
+            "weights_updated_after_steps": false,
+            "strict_causality_altered_future": false
+          },
+          "details": {},
+          "error": "TypeError: TransformerEncoderLayer.forward() got an unexpected keyword argument 'attn_mask'",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 90, in <module>\n  File \"<string>\", line 83, in invoke_trainer\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_a__unseen-transformer/solution.py\", line 117, in train_tiny\n    logits = model(batch_x)\n             ^^^^^^^^^^^^^^\n  File \"/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1775, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1786, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_a__unseen-transformer/solution.py\", line 59, in forward\n    x = layer(x, attn_mask=None, key_padding_mask=None)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1775, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1786, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: TransformerEncoderLayer.forward() got an unexpected keyword argument 'attn_mask'\n",
+          "passed": 0,
+          "total": 4
+        }
+      }
+    ]
+  },
+  "panel_b": {
+    "summary": {
+      "pure_passed": 192,
+      "pure_total": 192,
+      "pure_tasks_perfect": 6,
+      "pure_tasks_total": 6,
+      "trainer_static_passed": 11,
+      "trainer_static_total": 11
+    },
+    "rows": [
+      {
+        "id": "sum-positive-even",
+        "required_function": "sum_even_above_zero",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 13085.01,
+        "code_sha256": "70f0a93d6e981208c0f88c643fbf4831ca50be7b7f3cee2ee4d16497548d2e4f",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_b__sum-positive-even/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 13084.44,
+            "usage": {
+              "completion_tokens": 99,
+              "prompt_tokens": 313,
+              "total_tokens": 412,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 401,
+            "code_sha256": "70f0a93d6e981208c0f88c643fbf4831ca50be7b7f3cee2ee4d16497548d2e4f",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-bfd5b0c83e78d15b",
+            "verify_ok": null
+          }
+        ],
+        "hidden_eval": {
+          "passed": 32,
+          "total": 32,
+          "error": null
+        },
+        "passed": 32,
+        "total": 32
+      },
+      {
+        "id": "rise-count",
+        "required_function": "count_upward_edges",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 24289.95,
+        "code_sha256": "b07473f82d2268ff248bc26c7e1f84c054faabef0f8a08e02bdf80f576a48784",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_b__rise-count/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 24288.41,
+            "usage": {
+              "completion_tokens": 234,
+              "prompt_tokens": 321,
+              "total_tokens": 555,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 769,
+            "code_sha256": "b07473f82d2268ff248bc26c7e1f84c054faabef0f8a08e02bdf80f576a48784",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-11dd0862e9eba359",
+            "verify_ok": null
+          }
+        ],
+        "hidden_eval": {
+          "passed": 32,
+          "total": 32,
+          "error": null
+        },
+        "passed": 32,
+        "total": 32
+      },
+      {
+        "id": "absolute-gap",
+        "required_function": "maximum_adjacent_gap",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 14932.03,
+        "code_sha256": "63a95de15461caff4cfdd4ef65249ede58c48f72a0986c32d08b196fd0d4d7a8",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_b__absolute-gap/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 14931.46,
+            "usage": {
+              "completion_tokens": 133,
+              "prompt_tokens": 304,
+              "total_tokens": 437,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 527,
+            "code_sha256": "63a95de15461caff4cfdd4ef65249ede58c48f72a0986c32d08b196fd0d4d7a8",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-2d75e878078030bd",
+            "verify_ok": null
+          }
+        ],
+        "hidden_eval": {
+          "passed": 32,
+          "total": 32,
+          "error": null
+        },
+        "passed": 32,
+        "total": 32
+      },
+      {
+        "id": "distinct-nonzero",
+        "required_function": "unique_nonzero_count",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 13965.46,
+        "code_sha256": "4096ba6592193aa0607f516b7cfbace93b369af05b9b82f20bfc8b8d8e9042b8",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_b__distinct-nonzero/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 13963.87,
+            "usage": {
+              "completion_tokens": 95,
+              "prompt_tokens": 299,
+              "total_tokens": 394,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 424,
+            "code_sha256": "4096ba6592193aa0607f516b7cfbace93b369af05b9b82f20bfc8b8d8e9042b8",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-83ba23e5a1d02c41",
+            "verify_ok": null
+          }
+        ],
+        "hidden_eval": {
+          "passed": 32,
+          "total": 32,
+          "error": null
+        },
+        "passed": 32,
+        "total": 32
+      },
+      {
+        "id": "negative-odd-squares",
+        "required_function": "sum_square_of_negative_odd",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 14949.73,
+        "code_sha256": "b6b308d23e581de110699a0e70d630aa00cad4c229a0fe8f75c32554b1e0f288",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_b__negative-odd-squares/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 14948.7,
+            "usage": {
+              "completion_tokens": 119,
+              "prompt_tokens": 324,
+              "total_tokens": 443,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 476,
+            "code_sha256": "b6b308d23e581de110699a0e70d630aa00cad4c229a0fe8f75c32554b1e0f288",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-21e5b2954784c4d9",
+            "verify_ok": null
+          }
+        ],
+        "hidden_eval": {
+          "passed": 32,
+          "total": 32,
+          "error": null
+        },
+        "passed": 32,
+        "total": 32
+      },
+      {
+        "id": "balanced-hard",
+        "required_function": "longest_equal_zero_one",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 34285.14,
+        "code_sha256": "03ec30fd7937c19ba752730898fa697654ce33059d6a14a286e1399486edc104",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_b__balanced-hard/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 34284.53,
+            "usage": {
+              "completion_tokens": 318,
+              "prompt_tokens": 317,
+              "total_tokens": 635,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 1204,
+            "code_sha256": "03ec30fd7937c19ba752730898fa697654ce33059d6a14a286e1399486edc104",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-1c8a33c94edf327c",
+            "verify_ok": null
+          }
+        ],
+        "hidden_eval": {
+          "passed": 32,
+          "total": 32,
+          "error": null
+        },
+        "passed": 32,
+        "total": 32
+      },
+      {
+        "id": "trainer-new-name",
+        "required_function": "fit_byte_lm",
+        "kind": "trainer",
+        "trainer_kind": "transformer",
+        "call_style": "train_val_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 116392.4,
+        "code_sha256": "48456a60d274afad9e25cae15b7f17012b4359c5d7580d52d0cc2f13f36b0172",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_b__trainer-new-name/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 116388.29,
+            "usage": {
+              "completion_tokens": 1109,
+              "prompt_tokens": 273,
+              "total_tokens": 1382,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 4293,
+            "code_sha256": "48456a60d274afad9e25cae15b7f17012b4359c5d7580d52d0cc2f13f36b0172",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-6331c4cb05ddb07c",
+            "verify_ok": null
+          }
+        ],
+        "static": {
+          "function_present": true,
+          "checks": {
+            "torch import": true,
+            "actual embedding": true,
+            "causal mask": true,
+            "self-attention": true,
+            "cross-entropy": true,
+            "backward call": true,
+            "AdamW": true,
+            "optimizer step": true,
+            "checkpoint save": true,
+            "CPU/CUDA selection": true,
+            "held-out evaluation": true
+          },
+          "passed": 11,
+          "total": 11
+        },
+        "passed": 11,
+        "total": 11,
+        "dynamic_gpu": {
+          "cuda_available": true,
+          "gpu_name": "NVIDIA GeForce GTX 1660 SUPER",
+          "checks": {
+            "decreasing_heldout_loss": false,
+            "checkpoint_model_and_optimizer_reload": false,
+            "weights_updated_after_steps": false,
+            "strict_causality_altered_future": false
+          },
+          "details": {},
+          "error": "TypeError: TransformerEncoderLayer.forward() got an unexpected keyword argument 'attn_mask'",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 90, in <module>\n  File \"<string>\", line 82, in invoke_trainer\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_b__trainer-new-name/solution.py\", line 83, in fit_byte_lm\n    logits = model(x, mask)\n             ^^^^^^^^^^^^^^\n  File \"/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1775, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1786, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_b__trainer-new-name/solution.py\", line 28, in forward\n    x = block(x, attn_mask=mask)\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1775, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1786, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: TransformerEncoderLayer.forward() got an unexpected keyword argument 'attn_mask'\n",
+          "passed": 0,
+          "total": 4
+        }
+      }
+    ]
+  },
+  "panel_c": {
+    "summary": {
+      "pure_passed": 54,
+      "pure_total": 54,
+      "pure_tasks_perfect": 5,
+      "pure_tasks_total": 5,
+      "trainer_static_passed": 11,
+      "trainer_static_total": 11
+    },
+    "rows": [
+      {
+        "id": "fresh-edit-distance",
+        "required_function": "min_edit_distance",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 51939.43,
+        "code_sha256": "8b696c77ffe7fbd5166b8b4e57c187f27f98979cb72c2be862cf31102a3e477a",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_c__fresh-edit-distance/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 51937.18,
+            "usage": {
+              "completion_tokens": 455,
+              "prompt_tokens": 239,
+              "total_tokens": 694,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 1516,
+            "code_sha256": "8b696c77ffe7fbd5166b8b4e57c187f27f98979cb72c2be862cf31102a3e477a",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-c6b138cf5ac0d9ab",
+            "verify_ok": null
+          }
+        ],
+        "hidden_eval": {
+          "passed": 12,
+          "total": 12,
+          "error": null
+        },
+        "passed": 12,
+        "total": 12
+      },
+      {
+        "id": "fresh-dag-shortest-path",
+        "required_function": "shortest_path_dag",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 47859.35,
+        "code_sha256": "078fa2d9406dcfc3d97ef2d472c527078d334705541c21a08601a31748b540ff",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_c__fresh-dag-shortest-path/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 47857.12,
+            "usage": {
+              "completion_tokens": 431,
+              "prompt_tokens": 275,
+              "total_tokens": 706,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 1674,
+            "code_sha256": "078fa2d9406dcfc3d97ef2d472c527078d334705541c21a08601a31748b540ff",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-e185d4ea2667cd11",
+            "verify_ok": null
+          }
+        ],
+        "hidden_eval": {
+          "passed": 10,
+          "total": 10,
+          "error": null
+        },
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "fresh-eval-rpn",
+        "required_function": "eval_rpn_expr",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 32547.67,
+        "code_sha256": "837412a6cde89173783d609b602ced548157f26f0e0af299a50eec5cff171471",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_c__fresh-eval-rpn/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 32545.43,
+            "usage": {
+              "completion_tokens": 272,
+              "prompt_tokens": 262,
+              "total_tokens": 534,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 1206,
+            "code_sha256": "837412a6cde89173783d609b602ced548157f26f0e0af299a50eec5cff171471",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-a47f55f34880efb6",
+            "verify_ok": null
+          }
+        ],
+        "hidden_eval": {
+          "passed": 10,
+          "total": 10,
+          "error": null
+        },
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "fresh-histogram-rect",
+        "required_function": "max_rect_histogram",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 37710.16,
+        "code_sha256": "d6f1f7388636a54188e49418fdabdb30382b02d45e71069ed27c138841be1e56",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_c__fresh-histogram-rect/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 37707.64,
+            "usage": {
+              "completion_tokens": 319,
+              "prompt_tokens": 251,
+              "total_tokens": 570,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 1313,
+            "code_sha256": "d6f1f7388636a54188e49418fdabdb30382b02d45e71069ed27c138841be1e56",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-cbb51072a84a4f13",
+            "verify_ok": null
+          }
+        ],
+        "hidden_eval": {
+          "passed": 12,
+          "total": 12,
+          "error": null
+        },
+        "passed": 12,
+        "total": 12
+      },
+      {
+        "id": "fresh-merge-k-sorted",
+        "required_function": "merge_k_sorted",
+        "kind": "pure",
+        "trainer_kind": null,
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 36288.07,
+        "code_sha256": "4fafaa843a69a898a77d3a1e68524cf2a7bd8a7a2c24cc7df63faf52bc858350",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_c__fresh-merge-k-sorted/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 36284.93,
+            "usage": {
+              "completion_tokens": 317,
+              "prompt_tokens": 240,
+              "total_tokens": 557,
+              "prompt_tokens_details": {
+                "cached_tokens": 192
+              }
+            },
+            "code_bytes": 1348,
+            "code_sha256": "4fafaa843a69a898a77d3a1e68524cf2a7bd8a7a2c24cc7df63faf52bc858350",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-a974b2b4433b7737",
+            "verify_ok": null
+          }
+        ],
+        "hidden_eval": {
+          "passed": 10,
+          "total": 10,
+          "error": null
+        },
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "fresh-char-gru-trainer",
+        "required_function": "train_char_gru",
+        "kind": "trainer",
+        "trainer_kind": "gru",
+        "call_style": "text_steps_ckpt",
+        "agent_ok": true,
+        "blocked": false,
+        "self_verified": false,
+        "attempts": 1,
+        "elapsed_ms": 114571.1,
+        "code_sha256": "f8af42884c4cf941f5950ed3cd0bab75d4c2400f7db79115998c25247cd5b124",
+        "solution_path": "/dev/shm/sgca-neural-20261225/runs/qwen3_30b_1shot/panel_c__fresh-char-gru-trainer/solution.py",
+        "policy_admitted": true,
+        "policy_rattle_code": 65536,
+        "counts_hits_used": 0,
+        "counts_episodes_added": 0,
+        "attempt_trace": [
+          {
+            "attempt": 0,
+            "gen_ms": 114567.64,
+            "usage": {
+              "completion_tokens": 1037,
+              "prompt_tokens": 333,
+              "total_tokens": 1370,
+              "prompt_tokens_details": {
+                "cached_tokens": 190
+              }
+            },
+            "code_bytes": 4048,
+            "code_sha256": "f8af42884c4cf941f5950ed3cd0bab75d4c2400f7db79115998c25247cd5b124",
+            "policy_admitted": true,
+            "policy_rattle_code": 65536,
+            "policy_flags_6bit": 63,
+            "policy_reasons": [],
+            "policy_receipt": "rns-4598e2302b84fc8a",
+            "verify_ok": null
+          }
+        ],
+        "static": {
+          "function_present": true,
+          "checks": {
+            "torch import": true,
+            "actual embedding": true,
+            "GRU module": true,
+            "linear head": true,
+            "cross-entropy": true,
+            "backward call": true,
+            "AdamW": true,
+            "optimizer step": true,
+            "checkpoint save": true,
+            "CPU/CUDA selection": true,
+            "held-out evaluation": true
+          },
+          "passed": 11,
+          "total": 11
+        },
+        "passed": 11,
+        "total": 11,
+        "dynamic_gpu": {
+          "cuda_available": true,
+          "gpu_name": "NVIDIA GeForce GTX 1660 SUPER",
+          "checks": {
+            "decreasing_heldout_loss": true,
+            "checkpoint_model_and_optimizer_reload": true,
+            "weights_updated_after_steps": true,
+            "strict_causality_altered_future": true
+          },
+          "details": {
+            "elapsed_s": 1.654,
+            "initial_loss": 5.541813,
+            "final_loss": 0.950745,
+            "loss_drop": 4.591068,
+            "model_tensors": 11,
+            "opt_state_entries": 11,
+            "all_weights_finite": true,
+            "param_l2_diff_step1_vs_step40": 15.980434,
+            "compared_tensors": 11,
+            "max_optimizer_step": 40,
+            "model_device": "cuda:0",
+            "model_class": "CharGRU",
+            "model_params": 789760,
+            "causality_prefix_max_diff": 0.0,
+            "causality_suffix_max_diff": 4.799449920654297
+          },
+          "passed": 4,
+          "total": 4
+        }
+      }
+    ]
+  },
+  "dynamic_gpu_verified_at_utc": "2026-12-26T00:59:04Z"
+}

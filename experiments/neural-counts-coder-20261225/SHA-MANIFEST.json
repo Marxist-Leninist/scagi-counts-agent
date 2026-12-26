@@ -1,0 +1,106 @@
+{
+  "experiments/neural-counts-coder-20261225/README.md": {
+    "bytes": 11183,
+    "sha256": "9deb086e214c042fdb38a8c166e6e5529bec0ce96e75870022b82f4558340a1f"
+  },
+  "experiments/neural-counts-coder-20261225/freeze_fresh_panel.py": {
+    "bytes": 9553,
+    "sha256": "643a26657d82bf78a135d23854cdf8486229af5ef21de5163d4552aed13871c0"
+  },
+  "experiments/neural-counts-coder-20261225/fresh-blind-panel.json": {
+    "bytes": 43932,
+    "sha256": "f8a96e640c6090364e4b556f9dc129ed1428ead85d0ca9306118d56e543240df"
+  },
+  "experiments/neural-counts-coder-20261225/generated_trainers_arm4v2/fit_byte_lm.py": {
+    "bytes": 6141,
+    "sha256": "90798d778f3fbb24c4e7ee0fab7f9f3b4e3bd23e481011339a67df9c069a2265"
+  },
+  "experiments/neural-counts-coder-20261225/generated_trainers_arm4v2/train_char_gru.py": {
+    "bytes": 4063,
+    "sha256": "8e10aa96d6b288b2669d7cdb7f977fb6c055d5586850dfb386c9f24b25d9927c"
+  },
+  "experiments/neural-counts-coder-20261225/generated_trainers_arm4v2/train_tiny.py": {
+    "bytes": 5580,
+    "sha256": "f344be246ce31aff53b058849358ecad36a436b86ebd00dbabba870e49631205"
+  },
+  "experiments/neural-counts-coder-20261225/panel-a-blind.json": {
+    "bytes": 2257,
+    "sha256": "5de8db72282157d5e2a3a221fec47f1ef82a55126b33daabaf1fc8031b53ed0b"
+  },
+  "experiments/neural-counts-coder-20261225/panel-b-compositional.json": {
+    "bytes": 36982,
+    "sha256": "3acea8e7913fd9678b40a6683a5117470bd44adae9b66835a5d5c07926865cd1"
+  },
+  "experiments/neural-counts-coder-20261225/receipts/qwen3_06b_1shot.json": {
+    "bytes": 30252,
+    "sha256": "91599545a063d5b32bec33f8043f257ddf48c17324b1ba2b8f12bc413728ed75"
+  },
+  "experiments/neural-counts-coder-20261225/receipts/qwen3_06b_selfdebug.json": {
+    "bytes": 59190,
+    "sha256": "cf6e76336182198a3e1dbc0df3c3e30732d2f8e84130c552261a9b1e2fbe3c24"
+  },
+  "experiments/neural-counts-coder-20261225/receipts/qwen3_30b_1shot.json": {
+    "bytes": 34373,
+    "sha256": "43d96da91383b035aa2e2559cf8f81ca4c0f4e9c4c007afec43c31b2e06b93dd"
+  },
+  "experiments/neural-counts-coder-20261225/receipts/qwen3_30b_selfdebug_v1_st768.json": {
+    "bytes": 38370,
+    "sha256": "d6cc0e3a9c77fd3d568aeb77b0d79cb598f38e82a676b110f5a02436666fa5e9"
+  },
+  "experiments/neural-counts-coder-20261225/receipts/qwen3_30b_selfdebug_v2.json": {
+    "bytes": 56058,
+    "sha256": "3dacc65d0bd4b5ee26958726dd784e928f89522324146ed612d7e703f2318c80"
+  },
+  "experiments/neural-counts-coder-20261225/receipts/sgca_neural_sandbox_rattle_receipt.json": {
+    "bytes": 5487,
+    "sha256": "aead85775e780042aec2080f507b3707e55c45050314ecaedaaddc64bd5527dc"
+  },
+  "experiments/neural-counts-coder-20261225/run_eval.py": {
+    "bytes": 31737,
+    "sha256": "cc44aeba6dc7f62ca83dbf4df8acc107864e8aa237811537a62cc959d20b9033"
+  },
+  "rattle/mutants_neural_sandbox/mut1_allow_invalid_ast.rt": {
+    "bytes": 7284,
+    "sha256": "a3fdcc0da9a285701483dc80098f093dde681c2c78315e4e018f8552c0cf233c"
+  },
+  "rattle/mutants_neural_sandbox/mut2_allow_shell_exec.rt": {
+    "bytes": 7284,
+    "sha256": "7592ea76c5812b16f8d04bc2a40e5d9470a5cc82c66bbe7e761d4b88f0d38714"
+  },
+  "rattle/mutants_neural_sandbox/mut3_allow_network.rt": {
+    "bytes": 7284,
+    "sha256": "d112f498fed5bd1dda39e5366ba0d6758aa06a653499c256139db6b035184e1e"
+  },
+  "rattle/mutants_neural_sandbox/mut4_allow_dynamic_eval.rt": {
+    "bytes": 7284,
+    "sha256": "2614a5feedc235188ca4d973425b2cff570acda78aa91487f4602eff0821ce51"
+  },
+  "rattle/mutants_neural_sandbox/mut5_allow_path_escape.rt": {
+    "bytes": 7284,
+    "sha256": "f87503b070a40c88afc2772e116d15c71dfea866dd77bbd8a225226acf835f33"
+  },
+  "rattle/mutants_neural_sandbox/mut6_ignore_attempt_cap.rt": {
+    "bytes": 7158,
+    "sha256": "236034650bf4124da63684db7a9f71d4ee2ff452ee1a92a2af3cae364f2a0359"
+  },
+  "rattle/mutants_neural_sandbox/mut7_ignore_code_size_cap.rt": {
+    "bytes": 7272,
+    "sha256": "c791c14fce720c5445b01cab7afbbfc18a9ddddcac084170b69a86cb71ef44bf"
+  },
+  "rattle/prove_neural_sandbox.py": {
+    "bytes": 9871,
+    "sha256": "d56d5a3adb887f5041217ed0b0bdd7f532b9a04fe591324b31e06b61f15fdc99"
+  },
+  "rattle/sgca_neural_sandbox_contracts.rt": {
+    "bytes": 7271,
+    "sha256": "fe36b1178db80e66b6abc8c2d46178482f363845a3d5798a1a1f8b80a813baf7"
+  },
+  "src/sgca_agent_cli.py": {
+    "bytes": 10409,
+    "sha256": "dc7a4b1498c68135117ccf73428ea789723b14a71b3a0121e7fe2373ee41c2a2"
+  },
+  "src/sgca_neural_coder.py": {
+    "bytes": 36411,
+    "sha256": "a7180e48edc4e55be4ddaddda72872ff482d4cf79b311322943d49a60d5be84c"
+  }
+}
