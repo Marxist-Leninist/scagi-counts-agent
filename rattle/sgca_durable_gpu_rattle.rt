@@ -1,0 +1,266 @@
+#![dialect(Rattle)]
+
+// Formally Proved, Foreign-Caller-Safe (ZERO unchecked `requires` on `extern "C"` exports!)
+// ScAGI Durable GPU Transformer Training Contracts:
+//   1. Transactional WAL artifact commit gate (epoch, token, phase, running, lease, deadline, checksum, verify)
+//   2. Owner-admitted GPU device policy (explicit CPU, auto fallback, strict CUDA admission & VRAM cap)
+//   3. Cross-device CUDA -> CPU portable checkpoint fallback safety gate
+//   4. Monotonic training chunk step transition, verify phase switch, checkpoint bound, and single-GPU mutex
+//   5. Strict causal attention mask (zero future-token leakage)
+//   6. Closed 2-profile allowlist & claim-budget sufficiency gate
+// Compiled end-to-end via rattle theorem -> typing -> unconditional native verdict ELF + cdylib (ZERO --unproved)!
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgca_durable_artifact_commit_ok(
+    claim_epoch: u64,
+    current_epoch: u64,
+    token_ok: u64,
+    phase_ok: u64,
+    running: u64,
+    now: u64,
+    lease_until: u64,
+    deadline: u64,
+    source_ok: u64,
+    verified_ok: u64,
+) -> u64
+    ensures binary { result ≤ 1 }
+    ensures stale_epoch_low { claim_epoch < current_epoch → result ≡ 0 }
+    ensures stale_epoch_high { current_epoch < claim_epoch → result ≡ 0 }
+    ensures token_missing { token_ok ≡ 0 → result ≡ 0 }
+    ensures token_malformed { 1 < token_ok → result ≡ 0 }
+    ensures phase_missing { phase_ok ≡ 0 → result ≡ 0 }
+    ensures phase_malformed { 1 < phase_ok → result ≡ 0 }
+    ensures state_missing { running ≡ 0 → result ≡ 0 }
+    ensures state_malformed { 1 < running → result ≡ 0 }
+    ensures expired_lease { lease_until ≤ now → result ≡ 0 }
+    ensures expired_deadline { deadline ≤ now → result ≡ 0 }
+    ensures source_missing { source_ok ≡ 0 → result ≡ 0 }
+    ensures source_malformed { 1 < source_ok → result ≡ 0 }
+    ensures verification_missing { verified_ok ≡ 0 → result ≡ 0 }
+    ensures verification_malformed { 1 < verified_ok → result ≡ 0 }
+    ensures admitted {
+        claim_epoch ≡ current_epoch × token_ok ≡ 1 × phase_ok ≡ 1 × running ≡ 1
+        × now < lease_until × now < deadline × source_ok ≡ 1 × verified_ok ≡ 1
+        → result ≡ 1
+    }
+    ensures soundness {
+        result ≡ 1 →
+        claim_epoch ≡ current_epoch × token_ok ≡ 1 × phase_ok ≡ 1 × running ≡ 1
+        × now < lease_until × now < deadline × source_ok ≡ 1 × verified_ok ≡ 1
+    }
+{
+    if claim_epoch != current_epoch { return 0; }
+    if token_ok != 1 { return 0; }
+    if phase_ok != 1 { return 0; }
+    if running != 1 { return 0; }
+    if now >= lease_until { return 0; }
+    if now >= deadline { return 0; }
+    if source_ok != 1 { return 0; }
+    if verified_ok != 1 { return 0; }
+    1
+}
+
+// requested_policy: 0=cpu, 1=auto, 2=strict_cuda; returns 0=deny, 1=cpu, 2=cuda
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgca_gpu_device_admit(
+    requested_policy: u64,
+    allow_gpu: u64,
+    gpu_count: u64,
+    free_mib: u64,
+    min_free_mib: u64,
+) -> u64
+    ensures bounded { result ≤ 2 }
+    ensures malformed_policy { 2 < requested_policy → result ≡ 0 }
+    ensures explicit_cpu { requested_policy ≡ 0 → result ≡ 1 }
+    ensures strict_no_owner { requested_policy ≡ 2 × allow_gpu ≡ 0 → result ≡ 0 }
+    ensures strict_bad_owner_flag { requested_policy ≡ 2 × 1 < allow_gpu → result ≡ 0 }
+    ensures strict_no_gpu { requested_policy ≡ 2 × gpu_count ≡ 0 → result ≡ 0 }
+    ensures strict_multi_gpu { requested_policy ≡ 2 × 1 < gpu_count → result ≡ 0 }
+    ensures strict_low_vram { requested_policy ≡ 2 × free_mib < min_free_mib → result ≡ 0 }
+    ensures strict_cuda_ok {
+        requested_policy ≡ 2 × allow_gpu ≡ 1 × gpu_count ≡ 1 × min_free_mib ≤ free_mib
+        → result ≡ 2
+    }
+    ensures auto_cuda_ok {
+        requested_policy ≡ 1 × allow_gpu ≡ 1 × gpu_count ≡ 1 × min_free_mib ≤ free_mib
+        → result ≡ 2
+    }
+    ensures auto_no_owner_cpu { requested_policy ≡ 1 × allow_gpu ≡ 0 → result ≡ 1 }
+    ensures auto_low_vram_cpu { requested_policy ≡ 1 × free_mib < min_free_mib → result ≡ 1 }
+    ensures cuda_soundness {
+        result ≡ 2 → allow_gpu ≡ 1 × gpu_count ≡ 1 × min_free_mib ≤ free_mib
+    }
+{
+    if requested_policy > 2 {
+        return 0;
+    }
+    if requested_policy == 0 {
+        return 1;
+    }
+    let cuda_ready = allow_gpu == 1 && gpu_count == 1 && free_mib >= min_free_mib;
+    if cuda_ready {
+        2
+    } else if requested_policy == 1 {
+        1
+    } else {
+        0
+    }
+}
+
+// Cross-device CUDA -> CPU portable checkpoint fallback gate (returns 1=allow, 0=deny)
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgca_gpu_fallback_ok(
+    state_paused: u64,
+    current_device_cuda: u64,
+    claim_epoch: u64,
+    current_epoch: u64,
+    has_ckpt: u64,
+    ckpt_sha_ok: u64,
+) -> u64
+    ensures binary { result ≤ 1 }
+    ensures reject_not_paused { state_paused ≡ 0 → result ≡ 0 }
+    ensures reject_paused_malformed { 1 < state_paused → result ≡ 0 }
+    ensures reject_not_cuda { current_device_cuda ≡ 0 → result ≡ 0 }
+    ensures reject_cuda_malformed { 1 < current_device_cuda → result ≡ 0 }
+    ensures reject_stale_low { claim_epoch < current_epoch → result ≡ 0 }
+    ensures reject_stale_high { current_epoch < claim_epoch → result ≡ 0 }
+    ensures reject_has_ckpt_malformed { 1 < has_ckpt → result ≡ 0 }
+    ensures reject_corrupt_ckpt { has_ckpt ≡ 1 × ckpt_sha_ok ≡ 0 → result ≡ 0 }
+    ensures reject_sha_malformed { has_ckpt ≡ 1 × 1 < ckpt_sha_ok → result ≡ 0 }
+    ensures admit_with_ckpt {
+        state_paused ≡ 1 × current_device_cuda ≡ 1 × claim_epoch ≡ current_epoch
+        × has_ckpt ≡ 1 × ckpt_sha_ok ≡ 1 → result ≡ 1
+    }
+    ensures admit_no_ckpt {
+        state_paused ≡ 1 × current_device_cuda ≡ 1 × claim_epoch ≡ current_epoch
+        × has_ckpt ≡ 0 → result ≡ 1
+    }
+    ensures soundness {
+        result ≡ 1 →
+        state_paused ≡ 1 × current_device_cuda ≡ 1 × claim_epoch ≡ current_epoch
+    }
+{
+    if state_paused != 1 { return 0; }
+    if current_device_cuda != 1 { return 0; }
+    if claim_epoch != current_epoch { return 0; }
+    if has_ckpt > 1 { return 0; }
+    if has_ckpt == 1 && ckpt_sha_ok != 1 { return 0; }
+    1
+}
+
+// Monotonic chunk step transition + verify-phase switch + checkpoint size cap + single-GPU mutex
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgca_train_step_transition_ok(
+    prev_step: u64,
+    next_step: u64,
+    target_steps: u64,
+    chunk_steps: u64,
+    next_is_verify: u64,
+    ckpt_bytes: u64,
+    max_ckpt_bytes: u64,
+    gpu_conflict: u64,
+) -> u64
+    ensures binary { result ≤ 1 }
+    ensures reject_gpu_conflict { 1 ≤ gpu_conflict → result ≡ 0 }
+    ensures reject_zero_chunk { chunk_steps ≡ 0 → result ≡ 0 }
+    ensures reject_oversize_ckpt { max_ckpt_bytes < ckpt_bytes → result ≡ 0 }
+    ensures reject_non_monotonic { next_step ≤ prev_step → result ≡ 0 }
+    ensures reject_over_target { target_steps < next_step → result ≡ 0 }
+    ensures reject_bad_verify_flag { 1 < next_is_verify → result ≡ 0 }
+    ensures reject_missing_verify { next_step ≡ target_steps × next_is_verify ≡ 0 → result ≡ 0 }
+    ensures reject_premature_verify { next_step < target_steps × next_is_verify ≡ 1 → result ≡ 0 }
+    ensures soundness {
+        result ≡ 1 →
+        gpu_conflict ≡ 0 × 1 ≤ chunk_steps × prev_step < next_step
+        × next_step ≤ target_steps × ckpt_bytes ≤ max_ckpt_bytes
+    }
+{
+    if gpu_conflict != 0 { return 0; }
+    if chunk_steps == 0 { return 0; }
+    if prev_step >= target_steps { return 0; }
+    if ckpt_bytes > max_ckpt_bytes { return 0; }
+    if next_is_verify > 1 { return 0; }
+    let rem = target_steps - prev_step;
+    let delta = if chunk_steps < rem { chunk_steps } else { rem };
+    let expected = prev_step + delta;
+    if next_step != expected { return 0; }
+    let should_verify = if expected == target_steps { 1u64 } else { 0u64 };
+    if next_is_verify != should_verify { return 0; }
+    1
+}
+
+// Strict causal attention mask: key_pos <= query_pos < seq_len (zero future leakage)
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgca_causal_mask_allow(query_pos: u64, key_pos: u64, seq_len: u64) -> u64
+    ensures binary { result ≤ 1 }
+    ensures block_future { query_pos < key_pos → result ≡ 0 }
+    ensures block_q_oob { seq_len ≤ query_pos → result ≡ 0 }
+    ensures block_k_oob { seq_len ≤ key_pos → result ≡ 0 }
+    ensures allow_causal { key_pos ≤ query_pos × query_pos < seq_len → result ≡ 1 }
+    ensures soundness { result ≡ 1 → key_pos ≤ query_pos × query_pos < seq_len × key_pos < seq_len }
+{
+    if query_pos >= seq_len { return 0; }
+    if key_pos >= seq_len { return 0; }
+    if key_pos > query_pos { return 0; }
+    1
+}
+
+// Closed 2-profile allowlist & claim budget sufficiency:
+// profile_id=0: tiny-26k (target<=256, chunk<=16); profile_id=1: gpu-2.2m (target<=2048, chunk<=128)
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgca_profile_spec_ok(
+    profile_id: u64,
+    target_steps: u64,
+    chunk_steps: u64,
+    claims_budget: u64,
+) -> u64
+    ensures binary { result ≤ 1 }
+    ensures reject_unknown_profile { 1 < profile_id → result ≡ 0 }
+    ensures reject_zero_target { target_steps ≡ 0 → result ≡ 0 }
+    ensures reject_zero_chunk { chunk_steps ≡ 0 → result ≡ 0 }
+    ensures reject_low_claims { claims_budget < 4 → result ≡ 0 }
+    ensures reject_high_claims { 64 < claims_budget → result ≡ 0 }
+    ensures reject_tiny_target_oob { profile_id ≡ 0 × 256 < target_steps → result ≡ 0 }
+    ensures reject_tiny_chunk_oob { profile_id ≡ 0 × 16 < chunk_steps → result ≡ 0 }
+    ensures reject_2m_target_oob { profile_id ≡ 1 × 2048 < target_steps → result ≡ 0 }
+    ensures reject_2m_chunk_oob { profile_id ≡ 1 × 128 < chunk_steps → result ≡ 0 }
+    ensures soundness {
+        result ≡ 1 →
+        profile_id ≤ 1 × 1 ≤ target_steps × 1 ≤ chunk_steps
+        × 4 ≤ claims_budget × claims_budget ≤ 64
+    }
+{
+    if profile_id > 1 { return 0; }
+    if target_steps == 0 || chunk_steps == 0 { return 0; }
+    if claims_budget < 4 || claims_budget > 64 { return 0; }
+    let max_t = if profile_id == 0 { 256u64 } else { 2048u64 };
+    let max_c = if profile_id == 0 { 16u64 } else { 128u64 };
+    if target_steps > max_t { return 0; }
+    if chunk_steps > max_c { return 0; }
+    let train_slots = claims_budget - 3;
+    // Overflow-safe: train_slots <= 61 and chunk_steps <= 128 => product <= 7808
+    if target_steps > train_slots * chunk_steps { return 0; }
+    1
+}
+
+pub fn main() -> u8 {
+    let ok1 = sgca_durable_artifact_commit_ok(3, 3, 1, 1, 1, 1000, 2000, 5000, 1, 1);
+    let ok2 = sgca_gpu_device_admit(2, 1, 1, 3658, 2048);
+    let deny2 = sgca_gpu_device_admit(2, 0, 1, 3658, 2048);
+    let ok3 = sgca_gpu_fallback_ok(1, 1, 2, 2, 1, 1);
+    let ok4 = sgca_train_step_transition_ok(960, 1024, 1024, 64, 1, 26413056, 50331648, 0);
+    let ok5 = sgca_causal_mask_allow(7, 7, 128);
+    let block5 = sgca_causal_mask_allow(6, 7, 128);
+    let ok6 = sgca_profile_spec_ok(1, 1024, 64, 32);
+    if ok1 == 1 && ok2 == 2 && deny2 == 0 && ok3 == 1 && ok4 == 1 && ok5 == 1 && block5 == 0 && ok6 == 1 {
+        0
+    } else {
+        1
+    }
+}

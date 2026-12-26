@@ -19,11 +19,13 @@ def jd(x):return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=Fals
 def sha(b):return hashlib.sha256(b).hexdigest()
 def validate(s):
     reject(type(s) is not dict or set(s)!={'task','dataset','architecture','device','seed','target_steps','chunk_steps'},'exact training spec required')
-    reject(s['task']!='train_transformer' or s['dataset']!=T.DATA or s['architecture']!=T.ARCH,'unknown task/dataset/architecture')
+    reject(s['task']!='train_transformer','unknown task/dataset/architecture')
+    try:prof=T.get_profile(s['architecture'],s['dataset'])
+    except ValueError:raise PolicyError('unknown task/dataset/architecture')
     reject(s['device'] not in ('auto','cpu','cuda'),'device policy')
     reject(type(s['seed']) is not int or not 0<=s['seed']<=2147483647,'seed bound')
-    reject(type(s['target_steps']) is not int or not 1<=s['target_steps']<=256,'training step bound')
-    reject(type(s['chunk_steps']) is not int or not 1<=s['chunk_steps']<=16,'chunk step bound')
+    reject(type(s['target_steps']) is not int or not 1<=s['target_steps']<=prof['max_target_steps'],'training step bound')
+    reject(type(s['chunk_steps']) is not int or not 1<=s['chunk_steps']<=prof['max_chunk_steps'],'chunk step bound')
     return s
 
 class TrainingAgent(Agent):
@@ -71,6 +73,7 @@ class TrainingAgent(Agent):
                 receipt=None
             elif action=='fallback':
                 reject(state!='paused' or r['device']!='cuda','fallback requires paused CUDA goal')
+                if r['checkpoint'] is not None:reject(sha(r['checkpoint'])!=r['checkpoint_sha'],'checkpoint checksum mismatch')
                 s['device']='cpu';p=json.loads(plan);p['device_history']=p.get('device_history',[])+[p['device']];p['device']={'device':'cpu','reason':'owner directed portable checkpoint fallback'}
                 plan=jd(p);self.db.execute("UPDATE training_goals SET device='cpu' WHERE id=?",(id,))
             else:raise PolicyError('control action')
@@ -104,7 +107,7 @@ class TrainingAgent(Agent):
                     # auto selects CPU without waiting or trying a second device.
                     if not self.allow_gpu:reason='GPU not owner-admitted; CPU fallback'
                     else:
-                        try:T.device_guard(T.torch_module(),'cuda',True);chosen='cuda';reason='owner-admitted CUDA'
+                        try:T.device_guard(T.torch_module(),'cuda',True,T.get_profile(c['spec']['architecture'],c['spec']['dataset']));chosen='cuda';reason='owner-admitted CUDA'
                         except (ValueError,RuntimeError) as e:reason='GPU unavailable or denied: '+str(e)[:120]+'; CPU fallback'
                     if requested=='cuda' and chosen!='cuda':raise ValueError(reason+' (strict CUDA requested)')
                 c['spec']['device']=chosen
@@ -136,9 +139,9 @@ class TrainingAgent(Agent):
                 receipt=jd({'checkpoint_sha':hs,'model_sha':ms,'step':step,'params':params,'initial_dev':json.loads(initial),'metrics':m,'qualified':qual,'plan':json.loads(p),'actual_device':device})
                 state='done' if qual else 'failed'
             else:raise PolicyError('unknown transition')
-            if blob is not None:reject(len(blob)>T.MAX_CHECKPOINT or sha(blob)!=hs,'checkpoint bound/integrity')
+            if blob is not None:reject(len(blob)>T.max_checkpoint_for(s) or sha(blob)!=hs,'checkpoint bound/integrity')
             self.db.execute('UPDATE training_goals SET state=?,phase=?,plan=?,device=?,progress=?,checkpoint=?,checkpoint_sha=?,model_sha=?,initial_dev=?,params=?,receipt=?,lease=NULL,lease_until=NULL,reason=? WHERE id=?',(state,phase,p,device,step,blob,hs,ms,initial,params,receipt,'heldout gate failed' if state=='failed' else None,r['id']))
-            self.tr_log(n,r['id'],'committed',r['epoch'],{'phase':phase,'step':step,'checkpoint_sha':hs,'model_sha':ms,'train_nll_mean':z.get('train_nll_mean'),'qualified':z.get('qualified')});return True
+            self.tr_log(n,r['id'],'committed',r['epoch'],{'phase':phase,'step':step,'checkpoint_sha':hs,'model_sha':ms,'train_nll_mean':z.get('train_nll_mean'),'qualified':z.get('qualified'),'elapsed_s':z.get('elapsed_s'),'cuda_peak_alloc_bytes':z.get('cuda_peak_alloc_bytes'),'cuda_peak_reserved_bytes':z.get('cuda_peak_reserved_bytes')});return True
     def tick_train(self):
         c=self.claim_train()
         if c is None:return {'idle':True}

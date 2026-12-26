@@ -1,0 +1,82 @@
+{
+  "artifacts": {
+    "libsgca_durable_gpu_c.so": {
+      "bytes": 15384,
+      "sha256": "b7b1e50084e64e1716e71beef3446e162af6b0b4045acd60baa2eb6f5924fce5"
+    },
+    "libsgca_durable_gpu_rattle.so": {
+      "bytes": 132208,
+      "sha256": "b2e64cbd3d3be4262fb8e52f5e6c74edb70204e40a89d55e6c2a7af2ebcf1105"
+    },
+    "sgca_durable_gpu_rattle.elf": {
+      "bytes": 63360,
+      "sha256": "f2372cb8b7eeb22ce9152caf9b64a10f2806509206ad870bb8202095d76eceed"
+    }
+  },
+  "axioms_lines": 0,
+  "exports": [
+    "sgca_durable_artifact_commit_ok",
+    "sgca_gpu_device_admit",
+    "sgca_gpu_fallback_ok",
+    "sgca_train_step_transition_ok",
+    "sgca_causal_mask_allow",
+    "sgca_profile_spec_ok"
+  ],
+  "exports_count": 6,
+  "mutant_details": {
+    "mutant_causal_mask_peeks_future": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 10.723
+    },
+    "mutant_commit_skips_deadline": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 10.438
+    },
+    "mutant_commit_skips_epoch": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 9.358
+    },
+    "mutant_fallback_allows_unpaused": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 10.362
+    },
+    "mutant_fallback_ignores_corrupt_ckpt": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 10.6
+    },
+    "mutant_step_allows_gpu_conflict": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 9.498
+    },
+    "mutant_strict_cuda_ignores_allow_gpu": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 9.974
+    },
+    "mutant_strict_cuda_ignores_vram": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 9.973
+    }
+  },
+  "mutants_rejected": "8/8",
+  "parity_3way_cases": 70,
+  "parity_3way_pass": true,
+  "schema": "sgca-durable-gpu-rattle-proof.v1",
+  "scope_boundary": "Formally proved in Pure Rattle + AnTT (ZERO --unproved): transactional commit gate, owner-admitted GPU device policy, cross-device CUDA->CPU fallback gate, monotonic chunk step transitions, single-GPU mutex, causal mask index guard, closed 2-profile allowlist, and 2.20M parameter/checkpoint arithmetic bounds. PyTorch CUDA kernels, SQLite C library, OS scheduler, and neural generalization remain outside the proved kernel.",
+  "timings_s": {
+    "run_verdict_elf": 0.001,
+    "theorem": 14.049,
+    "typing": 2.401,
+    "verdict_cdylib": 3.649,
+    "verdict_elf": 3.34
+  },
+  "unproved_flag_used": false,
+  "verdict_elf_rc": 0
+}

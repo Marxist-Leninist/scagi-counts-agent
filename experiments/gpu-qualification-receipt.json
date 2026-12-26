@@ -1,0 +1,182 @@
+{
+  "checks": {
+    "cuda_concurrent_race_single_commit": true,
+    "cuda_continuous_auto": {
+      "peak_alloc_bytes": 69113344,
+      "peak_reserved_bytes": 71303168,
+      "receipt": {
+        "actual_device": "cuda",
+        "checkpoint_sha": "9cd2ee71df2bec15b438dbfac25603b22321715e7080db8a7e07a3c5767026f7",
+        "initial_dev": {
+          "bpb": 7.059623323900664,
+          "max_ref_logit_error": 0.0,
+          "nll_nats": 4.893358002776974,
+          "ref_windows_checked": 56,
+          "tokens": 1550,
+          "top1": 0.00903225806451613
+        },
+        "metrics": {
+          "dev": {
+            "bpb": 1.0346649855620782,
+            "max_ref_logit_error": 0.0,
+            "nll_nats": 0.717175117566451,
+            "ref_windows_checked": 56,
+            "tokens": 1550,
+            "top1": 0.7806451612903226
+          },
+          "initial_test": {
+            "bpb": 7.045207972558601,
+            "max_ref_logit_error": 0.0,
+            "nll_nats": 4.883366042637443,
+            "ref_windows_checked": 58,
+            "tokens": 1458,
+            "top1": 0.015089163237311385
+          },
+          "test": {
+            "bpb": 1.1754178889704532,
+            "max_ref_logit_error": 0.0,
+            "nll_nats": 0.8147375957195925,
+            "ref_windows_checked": 58,
+            "tokens": 1458,
+            "top1": 0.7626886145404664
+          }
+        },
+        "model_sha": "491b19e64dc8d35d6f230dec586616ee7b907c8497a9151d84392ab19245a5a6",
+        "params": 26368,
+        "plan": {
+          "architecture": "tiny-causal-byte-transformer-v1",
+          "checkpoint_limit": 16777216,
+          "chunk_steps": 8,
+          "data": {
+            "dev": {
+              "bytes": 1599,
+              "docs": 49,
+              "sha256": "7f52a6e401b40cde2b707fa2bf7ae9674f799d500ac3ff61e3562d052878fbb4"
+            },
+            "test": {
+              "bytes": 1504,
+              "docs": 46,
+              "sha256": "564ec67191b7b09a12aa1f8a53b9c10aab85b2eea25b1dee20ef68c22b3cbe4f"
+            },
+            "train": {
+              "bytes": 13601,
+              "docs": 417,
+              "sha256": "d52f27bfab2b7dfb7018c25b74f7c2835eaeba001f02e3759ddd677add182de4"
+            }
+          },
+          "dataset": "synthetic-language-v1",
+          "device": {
+            "admitted_free": 3836608512,
+            "capability": [
+              7,
+              5
+            ],
+            "cuda": "13.2",
+            "device": "cuda",
+            "gpu": "NVIDIA GeForce GTX 1650",
+            "gpu_alloc_cap": 268435456,
+            "gpu_reserved_cap": 536870912,
+            "torch": "2.14.1+cu132",
+            "total": 3895132160
+          },
+          "device_policy": {
+            "reason": "owner-admitted CUDA",
+            "requested": "auto",
+            "selected": "cuda"
+          },
+          "total_steps": 96
+        },
+        "qualified": true,
+        "step": 96
+      },
+      "ticks": 15
+    },
+    "cuda_continuous_strict_parity": {
+      "matches_auto_cuda_exact": true,
+      "model_optimizer_digest": "ccbfb91d69373d61977ef67d7a4eef677c84ce720e06c572c9af806094a5f8e7",
+      "model_sha": "491b19e64dc8d35d6f230dec586616ee7b907c8497a9151d84392ab19245a5a6"
+    },
+    "cuda_crash_resume_exact": {
+      "checkpoint_bytes": 350871,
+      "checkpoint_sha_before": "9a2f4789a4afb05f8976f3726f1b8e1f2118647bd355aa61a6849927b6a5aa7c",
+      "committed_before_crash": 32,
+      "continuous_claims": 15,
+      "exact_match_vs_continuous_cuda": true,
+      "exit_code": 91,
+      "metrics_exact": true,
+      "model_optimizer_digest": "ccbfb91d69373d61977ef67d7a4eef677c84ce720e06c572c9af806094a5f8e7",
+      "model_sha": "491b19e64dc8d35d6f230dec586616ee7b907c8497a9151d84392ab19245a5a6",
+      "resumed_claims": 16
+    },
+    "cuda_expired_lease_reclaim": true,
+    "cuda_inflight_cancel": true,
+    "cuda_live_pause_steer_resume": {
+      "dev_bpb": 2.276936496117511,
+      "final_epoch": 4,
+      "qualified": true,
+      "stale_cuda_chunk_rejected": true,
+      "steered_chunk_steps": 4,
+      "steered_target_steps": 48
+    },
+    "cuda_negative_controls": {
+      "causal_future_leak_cuda": {
+        "gpu-causal-byte-transformer-2m-v1": {
+          "last_pos_max_diff": 1.5972137451171875,
+          "prefix_max_diff": 0.0
+        },
+        "tiny-causal-byte-transformer-v1": {
+          "last_pos_max_diff": 0.9969450831413269,
+          "prefix_max_diff": 0.0
+        }
+      },
+      "corrupted_ckpt_denied_on_fallback_and_claim": true,
+      "profile_allowlist_bounds_enforced": true,
+      "strict_cuda_denied_without_owner": true
+    },
+    "cuda_single_gpu_mutual_exclusion": true,
+    "cuda_to_cpu_physical_fallback": {
+      "abs_delta_dev_bpb": 1.927510973054325e-08,
+      "abs_delta_test_bpb": 4.0188431027488036e-08,
+      "bit_identical_to_pure_cuda": false,
+      "cpu_steps_after_fallback": 48,
+      "cuda_checkpoint_sha_at_handover": "7552f8ae6b1d5aac8620d1f7dc4419f39522067a4fbfbb2e27b1f0ba0269b042",
+      "cuda_steps_before_fallback": 48,
+      "dev_bpb_fallback": 1.0346649662869685,
+      "dev_bpb_pure_cuda": 1.0346649855620782,
+      "device_history": [
+        {
+          "admitted_free": 3836608512,
+          "capability": [
+            7,
+            5
+          ],
+          "cuda": "13.2",
+          "device": "cuda",
+          "gpu": "NVIDIA GeForce GTX 1650",
+          "gpu_alloc_cap": 268435456,
+          "gpu_reserved_cap": 536870912,
+          "torch": "2.14.1+cu132",
+          "total": 3895132160
+        }
+      ],
+      "final_device": "cpu",
+      "final_model_sha": "220c023b7f5bf2c28edd7f12b84d243f5fb99f2bc031578730b28efd2f3e5927",
+      "qualified": true,
+      "resumed_without_allow_gpu": true,
+      "test_bpb_fallback": 1.1754178487820222,
+      "test_bpb_pure_cuda": 1.1754178889704532
+    }
+  },
+  "cuda_capability": [
+    7,
+    5
+  ],
+  "cuda_version": "13.2",
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "max_child_rss_kib": 1579684,
+  "max_parent_rss_kib": 1432336,
+  "passed_groups": 10,
+  "scope": "Physical GTX 1650 CUDA qualification of durable SQLite WAL trainer: continuous CUDA, mid-GPU crash + exact resume, physical CUDA->CPU fallback without --allow-gpu, live pause/steer/resume/cancel, single-GPU mutex, and CUDA causal masking.",
+  "torch_version": "2.14.1+cu132",
+  "wall_seconds": 108.829
+}

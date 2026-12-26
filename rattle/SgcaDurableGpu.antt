@@ -1,0 +1,56 @@
+-- Formal AnTT Proofs for ScAGI Durable GPU Transformer Qualification
+-- Architecture: gpu-causal-byte-transformer-2m-v1 (6L, D=192, H=6, FF=512, V=256, T=128)
+-- Plus tiny-causal-byte-transformer-v1 control (2L, D=32, H=4, FF=64, V=128, T=32).
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
+from std.Path use refl, ◌≡◌
+
+-- 1. Head dimension exact divisibility (D=192 = 6 heads * 32 dim; tiny D=32 = 4 * 8)
+pub sgca-gpu-2m-head-dim : 6 * 32 ≡ 192
+sgca-gpu-2m-head-dim = refl
+
+pub sgca-tiny-head-dim : 4 * 8 ≡ 32
+sgca-tiny-head-dim = refl
+
+-- 2. Exact parameter count of gpu-causal-byte-transformer-2m-v1 = 2,201,088
+-- Embeddings: 256*192 + 128*192 = 73,728
+pub sgca-gpu-2m-emb-params : 256 * 192 + 128 * 192 ≡ 73728
+sgca-gpu-2m-emb-params = refl
+
+-- Single Transformer block:
+-- ln1 (384) + qkv (192*576 + 576 = 111168) + proj (192*192 + 192 = 37056)
+-- + ln2 (384) + fc (192*512 + 512 = 98816) + out (512*192 + 192 = 98496) = 346,304
+pub sgca-gpu-2m-block-params : 384 + (192 * 576 + 576) + (192 * 192 + 192) + 384 + (192 * 512 + 512) + (512 * 192 + 192) ≡ 346304
+sgca-gpu-2m-block-params = refl
+
+-- Final norm (384) + head (192*256 = 49152) = 49,536
+pub sgca-gpu-2m-head-params : 384 + 192 * 256 ≡ 49536
+sgca-gpu-2m-head-params = refl
+
+-- Total: 73,728 + 6 * 346,304 + 49,536 = 2,201,088
+pub sgca-gpu-2m-total-params : 73728 + 6 * 346304 + 49536 ≡ 2201088
+sgca-gpu-2m-total-params = refl
+
+-- 3. FP32 model + AdamW (m, v) raw tensor bytes fit strictly inside 48 MiB WAL checkpoint cap
+-- 3 * 4 * 2,201,088 = 26,413,056 bytes < 50,331,648 bytes (48 MiB)
+pub sgca-gpu-2m-ckpt-fits-cap : 12 * 2201088 < 48 * 1024 * 1024
+sgca-gpu-2m-ckpt-fits-cap = omega
+
+-- 4. Exact byte token count over 1,024 steps (B=32, T=128) = 4,194,304 bytes
+pub sgca-gpu-2m-tokens-1024 : 1024 * 32 * 128 ≡ 4194304
+sgca-gpu-2m-tokens-1024 = refl
+
+-- 5. VRAM admission safety ordering: alloc cap <= reserved cap <= admitted free VRAM (2048 MiB)
+pub sgca-gpu-2m-vram-cap-order : 1024 ≤ 2048
+sgca-gpu-2m-vram-cap-order = omega
+
+pub sgca-tiny-vram-cap-order : 256 ≤ 512
+sgca-tiny-vram-cap-order = omega
+
+-- 6. Claim budget sufficiency for 1,024 steps @ chunk=64: 16 train chunks + 3 (plan, preflight, verify) = 19 <= 64
+pub sgca-gpu-2m-claims-fit : 16 + 3 ≤ 64
+sgca-gpu-2m-claims-fit = omega
+
+-- 7. Monotonic claim bound: any positive chunk step strictly advances progress
+pub sgca-step-monotonic : (prev chunk : ℕ) → 1 ≤ chunk → prev < prev + chunk
+sgca-step-monotonic prev chunk h = omega h
