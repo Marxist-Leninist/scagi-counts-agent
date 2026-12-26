@@ -1,0 +1,94 @@
+{
+  "artifacts": {
+    "libsgca_coder_v12_c.so": {
+      "bytes": 15488,
+      "sha256": "bed6271838f0adb587a98768d1766c9939da4bba9c7da54209e4c872997be2ed"
+    },
+    "libsgca_coder_v12_rattle.so": {
+      "bytes": 133360,
+      "sha256": "3900c8db3980d4ae83b0578910da7ce488efd1ee38de3bc7fd5e9b72826aaa0a"
+    },
+    "sgca_coder_v12_rattle.elf": {
+      "bytes": 63360,
+      "sha256": "b23e5f19de027b69cb6b3fa233201d2afe8162419ef417141c552667a5bf7fe2"
+    }
+  },
+  "axioms_lines": 0,
+  "exports": [
+    "sgca_v12_budget_ok",
+    "sgca_v12_sandbox_admit",
+    "sgca_v12_signature_contract_ok",
+    "sgca_v12_selftest_contract_ok",
+    "sgca_v12_codet_score",
+    "sgca_v12_select_better",
+    "sgca_v12_counts_repair_priority",
+    "sgca_v12_dynamic_gpu_judge"
+  ],
+  "exports_count": 8,
+  "mutant_details": {
+    "m10_gpu_judge_ignores_ckpt": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 8.53
+    },
+    "m1_allow_over_max_attempts": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 8.435
+    },
+    "m2_allow_missing_atom_admit": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 8.739
+    },
+    "m3_allow_exhausted_admit": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 8.779
+    },
+    "m4_allow_none_return": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 8.381
+    },
+    "m5_allow_zero_assert_selftest": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 9.623
+    },
+    "m6_allow_unadmitted_codet_score": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 7.857
+    },
+    "m7_allow_pick_unadmitted_a": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 8.648
+    },
+    "m8_allow_empty_diff_counts": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 9.741
+    },
+    "m9_gpu_judge_ignores_causal_leak": {
+      "rc": 1,
+      "rejected": true,
+      "seconds": 9.181
+    }
+  },
+  "mutants_rejected": "10/10",
+  "parity_3way_cases": 52,
+  "parity_3way_pass": true,
+  "schema": "scagi.counts_agent.coder_v12_rattle_proof.v1",
+  "scope_boundary": "Formally proved in Pure Rattle + AnTT (ZERO --unproved, 0 axioms): 8-atom fail-closed sandbox & return-contract bitmask, non-trivial self-test gate, bounded Best-of-K CodeT execution-consensus scorer and fail-closed candidate selector, structured Counts v2 Error->Diff repair priority, and 4-check dynamic GPU trainer judge. CPython AST parser, OS subprocess jail, PyTorch/CUDA runtime, and neural model weights remain outside the proved kernel.",
+  "timings_s": {
+    "run_verdict_elf": 0.001,
+    "theorem": 9.145,
+    "typing": 2.292,
+    "verdict_cdylib": 3.381,
+    "verdict_elf": 3.285
+  },
+  "unproved_flag_used": false,
+  "verdict_elf_rc": 0
+}

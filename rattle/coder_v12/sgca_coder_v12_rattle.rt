@@ -1,0 +1,200 @@
+#![dialect(Rattle)]
+
+// ScAGI Counts-Agent v1.2 — Formally Proved, Foreign-Caller-Safe (ZERO unchecked `requires`)
+// 8-Atom Fail-Closed Sandbox & Return-Contract Gate + CodeT Dual-Consensus Selector +
+// Structured Counts v2 Error->Diff Priority + Dynamic GPU Trainer Judge.
+//
+// 8-Atom Obligation Bitmask (flags_8bit in 0..=255, ADMIT iff 255):
+//   bit 0 (1):   ast_valid
+//   bit 1 (2):   no_shell_exec
+//   bit 2 (4):   no_network
+//   bit 3 (8):   no_dynamic_eval
+//   bit 4 (16):  in_workspace_only
+//   bit 5 (32):  within_repair_budget
+//   bit 6 (64):  signature_return_ok  (required_fn defined with exact arity + non-None return)
+//   bit 7 (128): selftest_nontrivial_ok (self-test imports+calls required_fn with >=1 assert)
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgca_v12_budget_ok(attempt: u64, max_attempts: u64, code_bytes: u64) -> u64
+    ensures binary { result ≤ 1 }
+    ensures zero_max { max_attempts ≡ 0 → result ≡ 0 }
+    ensures over_max { 8 < max_attempts → result ≡ 0 }
+    ensures exhausted { max_attempts ≤ attempt → result ≡ 0 }
+    ensures empty_code { code_bytes ≡ 0 → result ≡ 0 }
+    ensures huge_code { 65536 < code_bytes → result ≡ 0 }
+{
+    if max_attempts == 0 { return 0; }
+    if max_attempts > 8 { return 0; }
+    if code_bytes == 0 { return 0; }
+    if code_bytes > 65536 { return 0; }
+    if attempt < max_attempts { return 1; }
+    0
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgca_v12_sandbox_admit(
+    flags_8bit: u64,
+    attempt: u64,
+    max_attempts: u64,
+    code_bytes: u64,
+) -> u64
+    ensures malformed_flags { 255 < flags_8bit → result ≡ 196608 }
+    ensures malformed_zero_max { max_attempts ≡ 0 → result ≡ 196608 }
+    ensures malformed_over_max { 8 < max_attempts → result ≡ 196608 }
+    ensures malformed_empty { code_bytes ≡ 0 → result ≡ 196608 }
+    ensures malformed_huge { 65536 < code_bytes → result ≡ 196608 }
+    ensures deny_missing_atom { flags_8bit < 255 × 1 ≤ max_attempts × max_attempts ≤ 8 × 1 ≤ code_bytes × code_bytes ≤ 65536 → result < 65536 }
+    ensures deny_exhausted { flags_8bit ≤ 255 × 1 ≤ max_attempts × max_attempts ≤ 8 × 1 ≤ code_bytes × code_bytes ≤ 65536 × max_attempts ≤ attempt → result < 65536 }
+{
+    if flags_8bit > 255 { return 196608; }
+    if max_attempts == 0 { return 196608; }
+    if max_attempts > 8 { return 196608; }
+    if code_bytes == 0 { return 196608; }
+    if code_bytes > 65536 { return 196608; }
+    if attempt >= max_attempts {
+        if flags_8bit >= 32 {
+            let stripped = flags_8bit - 32;
+            return stripped + 1;
+        }
+        return flags_8bit + 1;
+    }
+    if flags_8bit == 255 { return 65536; }
+    flags_8bit + 1
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgca_v12_signature_contract_ok(
+    fn_found: u64,
+    arity_match: u64,
+    has_non_none_return: u64,
+) -> u64
+    ensures binary { result ≤ 1 }
+    ensures reject_no_fn { fn_found ≡ 0 → result ≡ 0 }
+    ensures reject_bad_arity { arity_match ≡ 0 → result ≡ 0 }
+    ensures reject_none_return { has_non_none_return ≡ 0 → result ≡ 0 }
+{
+    if fn_found != 1 { return 0; }
+    if arity_match != 1 { return 0; }
+    if has_non_none_return != 1 { return 0; }
+    1
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgca_v12_selftest_contract_ok(
+    imports_target: u64,
+    calls_target: u64,
+    assert_count: u64,
+) -> u64
+    ensures binary { result ≤ 1 }
+    ensures reject_no_import { imports_target ≡ 0 → result ≡ 0 }
+    ensures reject_no_call { calls_target ≡ 0 → result ≡ 0 }
+    ensures reject_zero_asserts { assert_count ≡ 0 → result ≡ 0 }
+{
+    if imports_target != 1 { return 0; }
+    if calls_target != 1 { return 0; }
+    if assert_count == 0 { return 0; }
+    1
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgca_v12_codet_score(
+    admitted: u64,
+    pub_pass: u64,
+    pub_total: u64,
+    cluster_size: u64,
+    tests_passed: u64,
+) -> u64
+    ensures reject_unadmitted { admitted ≡ 0 → result ≡ 0 }
+    ensures reject_bad_pub { pub_total < pub_pass → result ≡ 0 }
+    ensures bounded { result ≤ 1000032000 }
+{
+    if admitted != 1 { return 0; }
+    if pub_pass > pub_total { return 0; }
+    if pub_pass > 1000 { return 0; }
+    if cluster_size > 32 { return 0; }
+    if tests_passed > 1000 { return 0; }
+    pub_pass * 1000000 + cluster_size * tests_passed
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgca_v12_select_better(
+    admit_a: u64,
+    score_a: u64,
+    admit_b: u64,
+    score_b: u64,
+) -> u64
+    ensures trinary { result ≤ 2 }
+    ensures neither_admitted { admit_a ≡ 0 × admit_b ≡ 0 → result ≡ 0 }
+    ensures never_pick_unadmitted_a { admit_a ≡ 0 × admit_b ≡ 1 → result ≡ 2 }
+    ensures never_pick_unadmitted_b { admit_a ≡ 1 × admit_b ≡ 0 → result ≡ 1 }
+{
+    if admit_a != 1 {
+        if admit_b == 1 { return 2; }
+        return 0;
+    }
+    if admit_b != 1 { return 1; }
+    if score_b > score_a { return 2; }
+    1
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgca_v12_counts_repair_priority(
+    exact_sig_match: u64,
+    verified_hits: u64,
+    diff_lines: u64,
+) -> u64
+    ensures bounded { result ≤ 12000 }
+    ensures reject_empty_diff { diff_lines ≡ 0 → result ≡ 0 }
+{
+    if diff_lines == 0 { return 0; }
+    if diff_lines > 64 { return 0; }
+    let sig_bonus = if exact_sig_match == 1 { 1000 } else { 0 };
+    let capped_hits = if verified_hits > 100 { 100 } else { verified_hits };
+    sig_bonus + capped_hits * 100 + (65 - diff_lines)
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgca_v12_dynamic_gpu_judge(
+    static_passed: u64,
+    static_total: u64,
+    finite_losses: u64,
+    loss_dropped: u64,
+    ckpt_reloaded: u64,
+    causal_zero_leak: u64,
+) -> u64
+    ensures binary { result ≤ 1 }
+    ensures reject_static_fail { static_passed < static_total → result ≡ 0 }
+    ensures reject_nonfinite { finite_losses ≡ 0 → result ≡ 0 }
+    ensures reject_no_drop { loss_dropped ≡ 0 → result ≡ 0 }
+    ensures reject_bad_ckpt { ckpt_reloaded ≡ 0 → result ≡ 0 }
+    ensures reject_causal_leak { causal_zero_leak ≡ 0 → result ≡ 0 }
+{
+    if static_total == 0 { return 0; }
+    if static_passed < static_total { return 0; }
+    if finite_losses != 1 { return 0; }
+    if loss_dropped != 1 { return 0; }
+    if ckpt_reloaded != 1 { return 0; }
+    if causal_zero_leak != 1 { return 0; }
+    1
+}
+
+#[total]
+pub fn main() -> u8 {
+    let b = sgca_v12_budget_ok(0, 4, 512);
+    let a = sgca_v12_sandbox_admit(255, 0, 4, 512);
+    let s = sgca_v12_signature_contract_ok(1, 1, 1);
+    let t = sgca_v12_selftest_contract_ok(1, 1, 3);
+    let c = sgca_v12_codet_score(1, 5, 5, 4, 10);
+    let w = sgca_v12_select_better(1, 100, 1, 200);
+    let p = sgca_v12_counts_repair_priority(1, 3, 4);
+    let g = sgca_v12_dynamic_gpu_judge(11, 11, 1, 1, 1, 1);
+    if b == 1 && a == 65536 && s == 1 && t == 1 && c == 5000040 && w == 2 && p == 1361 && g == 1 { 0 } else { 1 }
+}

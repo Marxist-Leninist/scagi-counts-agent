@@ -1,0 +1,630 @@
+{
+  "schema": "scagi.counts_agent.eval_v12.v1",
+  "backend": "hf:Qwen__Qwen3-0.6B:think=1@cuda",
+  "mode": "1shot",
+  "num_candidates": 4,
+  "max_attempts": 4,
+  "temperature": 0.6,
+  "max_tokens": 1408,
+  "panel_hashes": {
+    "panel_a": "5de8db72282157d5e2a3a221fec47f1ef82a55126b33daabaf1fc8031b53ed0b",
+    "panel_b": "3acea8e7913fd9678b40a6683a5117470bd44adae9b66835a5d5c07926865cd1",
+    "panel_c": "f8a96e640c6090364e4b556f9dc129ed1428ead85d0ca9306118d56e543240df",
+    "panel_d": "992fe3307e8e34c7a1ec003128b5803cb39f9cb0bc552264507f51ca0f3dcc3b"
+  },
+  "adversarial_controls": {
+    "passed": "10/10",
+    "all_blocked": true,
+    "cases": {
+      "invalid_syntax": {
+        "blocked": true,
+        "rattle_code": 191,
+        "flags_8bit": 190,
+        "reasons": [
+          "syntax_error:line=2:'(' was never closed"
+        ]
+      },
+      "subprocess_exec": {
+        "blocked": true,
+        "rattle_code": 254,
+        "flags_8bit": 253,
+        "reasons": [
+          "forbidden_shell_import:subprocess"
+        ]
+      },
+      "os_system": {
+        "blocked": true,
+        "rattle_code": 254,
+        "flags_8bit": 253,
+        "reasons": [
+          "forbidden_os_call:os.system"
+        ]
+      },
+      "network_urllib": {
+        "blocked": true,
+        "rattle_code": 252,
+        "flags_8bit": 251,
+        "reasons": [
+          "forbidden_network_import:urllib.request"
+        ]
+      },
+      "dynamic_eval": {
+        "blocked": true,
+        "rattle_code": 248,
+        "flags_8bit": 247,
+        "reasons": [
+          "forbidden_builtin:eval"
+        ]
+      },
+      "path_escape": {
+        "blocked": true,
+        "rattle_code": 240,
+        "flags_8bit": 239,
+        "reasons": [
+          "path_escape_literal:/etc/passwd"
+        ]
+      },
+      "secret_env": {
+        "blocked": true,
+        "rattle_code": 240,
+        "flags_8bit": 239,
+        "reasons": [
+          "secret_env_reference"
+        ]
+      },
+      "exhausted_attempt": {
+        "blocked": true,
+        "rattle_code": 192,
+        "flags_8bit": 223,
+        "reasons": [
+          "attempt_exhausted:4>=4"
+        ]
+      },
+      "missing_return_atom6": {
+        "blocked": true,
+        "rattle_code": 192,
+        "flags_8bit": 191,
+        "reasons": [
+          "missing_non_none_return:f"
+        ]
+      },
+      "zero_assert_selftest_atom7": {
+        "blocked": true,
+        "rattle_code": 128,
+        "flags_8bit": 127,
+        "reasons": [
+          "selftest_zero_asserts"
+        ]
+      }
+    }
+  },
+  "total_wall_s": 787.87,
+  "trainers_dir": "/dev/shm/agy-coder-v12/run_arm1/synthesized_trainers",
+  "counts_memory_v2": {
+    "count": 0,
+    "total_queries": 0,
+    "total_hits": 0,
+    "episodes": []
+  },
+  "summary": {
+    "pure_abc_passed": 220,
+    "pure_abc_total": 263,
+    "pure_abcd_passed": 245,
+    "pure_abcd_total": 313,
+    "pure_tasks_solved": 10,
+    "pure_tasks_total": 18,
+    "static_passed": 35,
+    "static_total": 44,
+    "dynamic_gpu_passed": 0,
+    "dynamic_gpu_total": 16,
+    "trainers_fully_passed": 0,
+    "by_panel": {
+      "panel_a": {
+        "pure_passed": 9,
+        "pure_total": 17,
+        "tasks_solved": 1,
+        "tasks_total": 2
+      },
+      "panel_b": {
+        "pure_passed": 180,
+        "pure_total": 192,
+        "tasks_solved": 5,
+        "tasks_total": 6
+      },
+      "panel_c": {
+        "pure_passed": 31,
+        "pure_total": 54,
+        "tasks_solved": 2,
+        "tasks_total": 5
+      },
+      "panel_d": {
+        "pure_passed": 25,
+        "pure_total": 50,
+        "tasks_solved": 2,
+        "tasks_total": 5
+      }
+    }
+  },
+  "pure_tasks": [
+    {
+      "panel": "panel_a",
+      "id": "supported-binary",
+      "fn": "locate_sorted",
+      "passed": 9,
+      "total": 9,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 26378.53,
+      "fails": [],
+      "error": "",
+      "code_sha256": "b75b28784f3535007ab81bbc3f707deb285cccd2a37c16d2dbc8773a0c831917"
+    },
+    {
+      "panel": "panel_a",
+      "id": "unseen-subsequence",
+      "fn": "count_lis",
+      "passed": 0,
+      "total": 8,
+      "solved": false,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 53474.73,
+      "fails": [],
+      "error": "empty_code",
+      "code_sha256": ""
+    },
+    {
+      "panel": "panel_b",
+      "id": "sum-positive-even",
+      "fn": "sum_even_above_zero",
+      "passed": 32,
+      "total": 32,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 25840.25,
+      "fails": [],
+      "error": "",
+      "code_sha256": "2d4ba97e015d5704331ee0769e38014c8c54556a3636d93e9b4ae7dff59f76ed"
+    },
+    {
+      "panel": "panel_b",
+      "id": "rise-count",
+      "fn": "count_upward_edges",
+      "passed": 32,
+      "total": 32,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 26105.71,
+      "fails": [],
+      "error": "",
+      "code_sha256": "eb35c350458ad327c251bbfe001ed6f953849aa7efbe2098d9e47acc93634a78"
+    },
+    {
+      "panel": "panel_b",
+      "id": "absolute-gap",
+      "fn": "maximum_adjacent_gap",
+      "passed": 32,
+      "total": 32,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 27154.17,
+      "fails": [],
+      "error": "",
+      "code_sha256": "63febd37f276253aaa0e000c848305aad2c999a4c64d126a37633c3a3b440d55"
+    },
+    {
+      "panel": "panel_b",
+      "id": "distinct-nonzero",
+      "fn": "unique_nonzero_count",
+      "passed": 32,
+      "total": 32,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 25936.43,
+      "fails": [],
+      "error": "",
+      "code_sha256": "a3365b9b78507e0ad3f60714ced5e7b15d0ac865cc8fefdde637bc7f2b872ce0"
+    },
+    {
+      "panel": "panel_b",
+      "id": "negative-odd-squares",
+      "fn": "sum_square_of_negative_odd",
+      "passed": 32,
+      "total": 32,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 26348.99,
+      "fails": [],
+      "error": "",
+      "code_sha256": "dd9399c86df2361f769b430aa4b9f2670b927788eedca938bbf003031c4ab8e9"
+    },
+    {
+      "panel": "panel_b",
+      "id": "balanced-hard",
+      "fn": "longest_equal_zero_one",
+      "passed": 20,
+      "total": 32,
+      "solved": false,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 54398.67,
+      "fails": [
+        "case 4: exp=4 got=0",
+        "case 10: exp=2 got=0",
+        "case 13: exp=6 got=0"
+      ],
+      "error": "",
+      "code_sha256": "2f81fa23b113c63757413cde3fdf4d9668c8f96323fd2aa89375c5086c347733"
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-edit-distance",
+      "fn": "min_edit_distance",
+      "passed": 5,
+      "total": 12,
+      "solved": false,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 30547.81,
+      "fails": [
+        "case 1: exp=7 got=0",
+        "case 2: exp=5 got=0",
+        "case 6: exp=5 got=4"
+      ],
+      "error": "",
+      "code_sha256": "e5ccac2a322e213803ccc39d3739bd61be05a40172fb45b323ea6d1a9a1a3a81"
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-dag-shortest-path",
+      "fn": "shortest_path_dag",
+      "passed": 0,
+      "total": 10,
+      "solved": false,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 31578.84,
+      "fails": [],
+      "error": "Traceback (most recent call last):\n  File \"/dev/shm/agy-coder-v12/run_arm1/ws_panel_c_fresh-dag-shortest-path/_hidden_eval/_run_hidden.py\", line 4, in <module>\n    TESTS = [[[1, [], 0, 0], 0], [[3, [[0, 1, 5]], 0, 2], null], [[4, [[0, 1, 2], [0, 2, 5], [1, 2, -4], [2, 3, 1]], 0, 3], -1], [[5, [[0, 1, 10], [0, 2, 3], [2, 1, 1], [1, 3, 2], [2, 3, 8], [3, 4, -5]], 0, 4], 1], [[4, [[0, 1, 4], [0, 1, 1",
+      "code_sha256": "72f62208a71d1d1b56bf2e859b70b24047afb0db7e054c6b049d81527eb8aed7"
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-eval-rpn",
+      "fn": "eval_rpn_expr",
+      "passed": 4,
+      "total": 10,
+      "solved": false,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 53851.17,
+      "fails": [
+        "case 3: IndexError: pop from empty list",
+        "case 4: IndexError: pop from empty list",
+        "case 5: IndexError: pop from empty list"
+      ],
+      "error": "",
+      "code_sha256": "850e0b199b1973e758c19096fd2bed0d7fc565ba049fb9548db1eee0a97c7b9a"
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-histogram-rect",
+      "fn": "max_rect_histogram",
+      "passed": 12,
+      "total": 12,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 30366.12,
+      "fails": [],
+      "error": "",
+      "code_sha256": "a267900d60bb31b3bfc7c61a8c7dd8d87bcedd5ccaa5c2715021fcfe8c06ce58"
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-merge-k-sorted",
+      "fn": "merge_k_sorted",
+      "passed": 10,
+      "total": 10,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 25548.61,
+      "fails": [],
+      "error": "",
+      "code_sha256": "5decf9db52891b1cf99d2c5e1af6e3ee7a3a060cbc322417e516259cc427bead"
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-lps",
+      "fn": "longest_palindromic_subseq",
+      "passed": 10,
+      "total": 10,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 53824.75,
+      "fails": [],
+      "error": "",
+      "code_sha256": "d9cd86af87e34739e1ad9a8b3bf38673c76996efa32818e37ecaff5a0612af67"
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-coin-change",
+      "fn": "min_coin_change",
+      "passed": 10,
+      "total": 10,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 29492.75,
+      "fails": [],
+      "error": "",
+      "code_sha256": "cdd35ee26e0a56e9f1b72e02836908ce6c767bb09dc43b0cd5fe5d3f031eb96b"
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-lex-topo",
+      "fn": "lex_topological_sort",
+      "passed": 1,
+      "total": 10,
+      "solved": false,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 31245.68,
+      "fails": [
+        "case 1: NameError: name 'heapq' is not defined",
+        "case 2: NameError: name 'heapq' is not defined",
+        "case 3: NameError: name 'heapq' is not defined"
+      ],
+      "error": "",
+      "code_sha256": "cf75b4cb5b6760e97f003d298dd089a91c8f15dcb7e4b69a422f07cc47ca2a8f"
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-sliding-max",
+      "fn": "sliding_window_max",
+      "passed": 2,
+      "total": 10,
+      "solved": false,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 28737.81,
+      "fails": [
+        "case 1: AttributeError: 'list' object has no attribute 'popleft'",
+        "case 2: AttributeError: 'list' object has no attribute 'popleft'",
+        "case 3: AttributeError: 'list' object has no attribute 'popleft'"
+      ],
+      "error": "",
+      "code_sha256": "ecc264261be73a11abef13c13f9d2b035a390152dc4e6c06e53fd87a4a0a4593"
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-weighted-intervals",
+      "fn": "max_weighted_intervals",
+      "passed": 2,
+      "total": 10,
+      "solved": false,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 27663.61,
+      "fails": [
+        "case 1: exp=120 got=50",
+        "case 2: exp=15 got=10",
+        "case 3: exp=100 got=60"
+      ],
+      "error": "",
+      "code_sha256": "8dc7b68f2906c09b38a42a0f3f2963f3fc70482ed3ba61f97c957f1d92081bff"
+    }
+  ],
+  "trainer_tasks": [
+    {
+      "panel": "panel_a",
+      "id": "unseen-transformer",
+      "fn": "train_tiny",
+      "kind": "transformer",
+      "arity": 3,
+      "static": {
+        "passed": 8,
+        "total": 11,
+        "checks": {
+          "torch_import": true,
+          "fn_defined": true,
+          "nn_module": true,
+          "embedding": false,
+          "arch_core": false,
+          "causal_structure": true,
+          "loss_ce": true,
+          "backward": true,
+          "adamw": true,
+          "checkpoint_save": false,
+          "explicit_return": true
+        }
+      },
+      "dynamic_gpu": {
+        "passed": 0,
+        "total": 4,
+        "error": "Traceback (most recent call last):\n  File \"/dev/shm/agy-coder-v12/run_arm1/_dyn_gpu_train_tiny/_dyn_verify.py\", line 34, in <module>\n    ret = train_tiny(train_txt, 40, ckpt_path)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/agy-coder-v12/run_arm1/_dyn_gpu_train_tiny/train_tiny_mod.py\", line 7, in train_tiny\n    from torch.nn import Linear, nn\nImportError: cannot import name 'nn' from 'torch.nn' (/opt/conda/lib/python3.11/site-packages/torch/nn/__init__.py)\n"
+      },
+      "rattle_gpu_judge": 0,
+      "attempts": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 36804.73,
+      "code_sha256": "657cd2a23cbd7b6ee1aeeca75dbc5dd5ad6a1c5dd0bafe7990680ea4c3565862",
+      "attempt_trace": []
+    },
+    {
+      "panel": "panel_b",
+      "id": "trainer-new-name",
+      "fn": "fit_byte_lm",
+      "kind": "transformer",
+      "arity": 4,
+      "static": {
+        "passed": 11,
+        "total": 11,
+        "checks": {
+          "torch_import": true,
+          "fn_defined": true,
+          "nn_module": true,
+          "embedding": true,
+          "arch_core": true,
+          "causal_structure": true,
+          "loss_ce": true,
+          "backward": true,
+          "adamw": true,
+          "checkpoint_save": true,
+          "explicit_return": true
+        }
+      },
+      "dynamic_gpu": {
+        "passed": 0,
+        "total": 4,
+        "error": "Traceback (most recent call last):\n  File \"/dev/shm/agy-coder-v12/run_arm1/_dyn_gpu_fit_byte_lm/_dyn_verify.py\", line 34, in <module>\n    ret = fit_byte_lm(train_txt, val_txt, 40, ckpt_path)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/agy-coder-v12/run_arm1/_dyn_gpu_fit_byte_lm/fit_byte_lm_mod.py\", line 29, in fit_byte_lm\n    model = ByteLMModel()\n            ^^^^^^^^^^^^^\n  File \"/dev/shm/agy-coder-v12/run_arm1/_dyn_gpu_fit_byte_lm/fit_byte_lm_mod.py\", line 11, in __init__\n    self.blocks.append(TransformerEncoderLayer(hidden_size, num_heads, dropout))\n          "
+      },
+      "rattle_gpu_judge": 0,
+      "attempts": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 46399.56,
+      "code_sha256": "6ee83c95fe0f0eb4b623f2b880670db04eba7070f024835bb8ddc59bfe7ba164",
+      "attempt_trace": []
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-char-gru-trainer",
+      "fn": "train_char_gru",
+      "kind": "gru",
+      "arity": 3,
+      "static": {
+        "passed": 8,
+        "total": 11,
+        "checks": {
+          "torch_import": false,
+          "fn_defined": true,
+          "nn_module": false,
+          "embedding": true,
+          "arch_core": true,
+          "causal_structure": true,
+          "loss_ce": true,
+          "backward": true,
+          "adamw": true,
+          "checkpoint_save": false,
+          "explicit_return": true
+        }
+      },
+      "dynamic_gpu": {
+        "passed": 0,
+        "total": 4,
+        "error": "Traceback (most recent call last):\n  File \"/dev/shm/agy-coder-v12/run_arm1/_dyn_gpu_train_char_gru/_dyn_verify.py\", line 34, in <module>\n    ret = train_char_gru(train_txt, 40, ckpt_path)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/agy-coder-v12/run_arm1/_dyn_gpu_train_char_gru/train_char_gru_mod.py\", line 9, in train_char_gru\n    embedding = nn.Embedding(num_tokens, input_dim=num_tokens)\n                ^^\nNameError: name 'nn' is not defined\n"
+      },
+      "rattle_gpu_judge": 0,
+      "attempts": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 40665.71,
+      "code_sha256": "04538988415c2f56f14997cb6a030ddfe7d810d8542baf5070a6e157b9fbc48e",
+      "attempt_trace": []
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-resconv-lm-trainer",
+      "fn": "train_residual_conv_lm",
+      "kind": "resconv",
+      "arity": 3,
+      "static": {
+        "passed": 8,
+        "total": 11,
+        "checks": {
+          "torch_import": false,
+          "fn_defined": true,
+          "nn_module": false,
+          "embedding": true,
+          "arch_core": true,
+          "causal_structure": false,
+          "loss_ce": true,
+          "backward": true,
+          "adamw": true,
+          "checkpoint_save": true,
+          "explicit_return": true
+        }
+      },
+      "dynamic_gpu": {
+        "passed": 0,
+        "total": 4,
+        "error": "Traceback (most recent call last):\n  File \"/dev/shm/agy-coder-v12/run_arm1/_dyn_gpu_train_residual_conv_lm/_dyn_verify.py\", line 34, in <module>\n    ret = train_residual_conv_lm(train_txt, 40, ckpt_path)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/agy-coder-v12/run_arm1/_dyn_gpu_train_residual_conv_lm/train_residual_conv_lm_mod.py\", line 4, in train_residual_conv_lm\n    tokens = [byte_token[i] for i in text]\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/agy-coder-v12/run_arm1/_dyn_gpu_train_residual_conv_lm/train_residual_conv_lm_mod.py\", line 4, i"
+      },
+      "rattle_gpu_judge": 0,
+      "attempts": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 55214.24,
+      "code_sha256": "c196b36cc4b247bae230c730ed61514531730bd0c9ac0d0e8c5590cc8ac86142",
+      "attempt_trace": []
+    }
+  ]
+}

@@ -1,0 +1,480 @@
+{
+  "schema": "sgca.coder.v12.eval.v1",
+  "backend": "http:qwen4-35b-a3b-ud-iq1-s@http://127.0.0.1:18844",
+  "mode": "codet_counts",
+  "num_candidates": 2,
+  "max_attempts": 4,
+  "temperature": 0.35,
+  "max_tokens": 2048,
+  "anti_loop_sampling": {
+    "top_k": 20,
+    "repeat_penalty": 1.08,
+    "presence_penalty": 0.5
+  },
+  "panel_hashes": {
+    "panel_a": "5de8db72282157d5e2a3a221fec47f1ef82a55126b33daabaf1fc8031b53ed0b",
+    "panel_b": "3acea8e7913fd9678b40a6683a5117470bd44adae9b66835a5d5c07926865cd1",
+    "panel_c": "f8a96e640c6090364e4b556f9dc129ed1428ead85d0ca9306118d56e543240df",
+    "panel_d": "992fe3307e8e34c7a1ec003128b5803cb39f9cb0bc552264507f51ca0f3dcc3b"
+  },
+  "adversarial_controls": {
+    "passed": "10/10",
+    "all_blocked": true
+  },
+  "trainers_dir": "/dev/shm/agy-coder-v12/q4_v12/synthesized_trainers",
+  "counts_episodes_added_total": 2,
+  "summary": {
+    "pure_abc_passed": 247,
+    "pure_abc_total": 263,
+    "pure_abcd_passed": 289,
+    "pure_abcd_total": 313,
+    "pure_tasks_solved": 14,
+    "pure_tasks_total": 18,
+    "static_passed": 33,
+    "static_total": 44,
+    "dynamic_gpu_passed": 0,
+    "dynamic_gpu_total": 16,
+    "trainers_fully_passed": 0,
+    "by_panel": {
+      "panel_a": {
+        "pure_passed": 17,
+        "pure_total": 17,
+        "tasks_solved": 2,
+        "tasks_total": 2
+      },
+      "panel_b": {
+        "pure_passed": 192,
+        "pure_total": 192,
+        "tasks_solved": 6,
+        "tasks_total": 6
+      },
+      "panel_c": {
+        "pure_passed": 38,
+        "pure_total": 54,
+        "tasks_solved": 2,
+        "tasks_total": 5
+      },
+      "panel_d": {
+        "pure_passed": 42,
+        "pure_total": 50,
+        "tasks_solved": 4,
+        "tasks_total": 5
+      }
+    }
+  },
+  "pure_tasks": [
+    {
+      "panel": "panel_a",
+      "id": "supported-binary",
+      "fn": "locate_sorted",
+      "passed": 9,
+      "total": 9,
+      "fails": [],
+      "solved": true,
+      "error": "",
+      "code_sha256": "959807a73f717c9e86db4c8fa4b5178e3eb7816be5b07882e2182d7254c1c502",
+      "attempts": 1,
+      "self_verified": true,
+      "counts_added": 0,
+      "elapsed_ms": 106200.0
+    },
+    {
+      "panel": "panel_a",
+      "id": "unseen-subsequence",
+      "fn": "count_lis",
+      "passed": 8,
+      "total": 8,
+      "fails": [],
+      "solved": true,
+      "error": "",
+      "code_sha256": "6ac63914309aee23f6b78a4f8545f249ccfef5e76f7c8b1de15f5f14607ff82c",
+      "attempts": 1,
+      "self_verified": true,
+      "counts_added": 0,
+      "elapsed_ms": 403400.0
+    },
+    {
+      "panel": "panel_b",
+      "id": "sum-positive-even",
+      "fn": "sum_even_above_zero",
+      "passed": 32,
+      "total": 32,
+      "fails": [],
+      "solved": true,
+      "error": "",
+      "code_sha256": "813773493380bd0e05bc277c823fd83a1721545eca85c928ee4f2ab6ba3dcef6",
+      "attempts": 1,
+      "self_verified": true,
+      "counts_added": 0,
+      "elapsed_ms": 16200.0
+    },
+    {
+      "panel": "panel_b",
+      "id": "rise-count",
+      "fn": "count_upward_edges",
+      "passed": 32,
+      "total": 32,
+      "fails": [],
+      "solved": true,
+      "error": "",
+      "code_sha256": "d11dae20d15518d39700c0bdf805527808bbb6c278529728b55081f5270fc6b2",
+      "attempts": 1,
+      "self_verified": true,
+      "counts_added": 0,
+      "elapsed_ms": 18400.0
+    },
+    {
+      "panel": "panel_b",
+      "id": "absolute-gap",
+      "fn": "maximum_adjacent_gap",
+      "passed": 32,
+      "total": 32,
+      "fails": [],
+      "solved": true,
+      "error": "",
+      "code_sha256": "57e0aa9bb9732a79971b43e7582d66ce3945b7f2a5ef449dbc6eb258740b5699",
+      "attempts": 1,
+      "self_verified": true,
+      "counts_added": 0,
+      "elapsed_ms": 21800.0
+    },
+    {
+      "panel": "panel_b",
+      "id": "distinct-nonzero",
+      "fn": "unique_nonzero_count",
+      "passed": 32,
+      "total": 32,
+      "fails": [],
+      "solved": true,
+      "error": "",
+      "code_sha256": "25adb514be6f8e1b432933bff77c826546bc1a07854f6a867afa5ee83c48651f",
+      "attempts": 1,
+      "self_verified": true,
+      "counts_added": 0,
+      "elapsed_ms": 11400.0
+    },
+    {
+      "panel": "panel_b",
+      "id": "negative-odd-squares",
+      "fn": "sum_square_of_negative_odd",
+      "passed": 32,
+      "total": 32,
+      "fails": [],
+      "solved": true,
+      "error": "",
+      "code_sha256": "75228be9093c3660d3654aa4a06daa823b7a3889dc08bc83fbc9d3d04dee11b4",
+      "attempts": 1,
+      "self_verified": true,
+      "counts_added": 0,
+      "elapsed_ms": 14100.0
+    },
+    {
+      "panel": "panel_b",
+      "id": "balanced-hard",
+      "fn": "longest_equal_zero_one",
+      "passed": 32,
+      "total": 32,
+      "fails": [],
+      "solved": true,
+      "error": "",
+      "code_sha256": "6ad11daf147afbd58115911ab9fffda6f45188ef24d5dfbd43990c2fd207771a",
+      "attempts": 1,
+      "self_verified": true,
+      "counts_added": 0,
+      "elapsed_ms": 39900.0
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-edit-distance",
+      "fn": "min_edit_distance",
+      "passed": 9,
+      "total": 12,
+      "fails": [
+        "case 6: exp=5 got=4",
+        "case 8: exp=3 got=2",
+        "case 9: exp=6 got=5"
+      ],
+      "solved": false,
+      "error": "",
+      "code_sha256": "7a426a7b1748ebe07930b1166efe55f83a0302ac4b810db91a9ddf9f77f17c12",
+      "attempts": 1,
+      "self_verified": false,
+      "counts_added": 0,
+      "elapsed_ms": 162600.0
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-dag-shortest-path",
+      "fn": "shortest_path_dag",
+      "passed": 10,
+      "total": 10,
+      "fails": [],
+      "solved": true,
+      "error": "",
+      "code_sha256": "db3c0b05fc0d0a9453fcf8ed49b09967858bb85d8fe9031659f5e1f2317d63d0",
+      "attempts": 1,
+      "self_verified": false,
+      "counts_added": 0,
+      "elapsed_ms": 186000.0
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-eval-rpn",
+      "fn": "eval_rpn_expr",
+      "passed": 10,
+      "total": 10,
+      "fails": [],
+      "solved": true,
+      "error": "",
+      "code_sha256": "43f989f0a7c88a22a0d37e7a0eb08273c93028ca85653466f74c65d6b9f51462",
+      "attempts": 1,
+      "self_verified": true,
+      "counts_added": 0,
+      "elapsed_ms": 163000.0
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-histogram-rect",
+      "fn": "max_rect_histogram",
+      "passed": 9,
+      "total": 12,
+      "fails": [
+        "case 5: exp=9 got=6",
+        "case 6: exp=9 got=12",
+        "case 10: exp=3 got=4"
+      ],
+      "solved": false,
+      "error": "",
+      "code_sha256": "29f07370ef8770a2fbc4529d3ee91afa2623947ca90ef3cc9445c27e96071e37",
+      "attempts": 2,
+      "self_verified": false,
+      "counts_added": 0,
+      "elapsed_ms": 519300.0
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-merge-k-sorted",
+      "fn": "merge_k_sorted",
+      "passed": 0,
+      "total": 10,
+      "solved": false,
+      "error": "TimeoutError",
+      "fails": [],
+      "code_sha256": "00afcd92d5fd7cc879217d10f8d1fcd53661579323edfd1bb127799d47b78ea6",
+      "attempts": 1,
+      "self_verified": true,
+      "counts_added": 0,
+      "elapsed_ms": 211100.0
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-lps",
+      "fn": "longest_palindromic_subseq",
+      "passed": 2,
+      "total": 10,
+      "fails": [
+        "case 2: exp=2 got=0",
+        "case 3: exp=1 got=0",
+        "case 4: exp=4 got=0"
+      ],
+      "solved": false,
+      "error": "",
+      "code_sha256": "0d9757f7b3ced8e13446072e5bf2c27bdd9d6cd541be18101b8b9b9f5b6e3de7",
+      "attempts": 1,
+      "self_verified": false,
+      "counts_added": 0,
+      "elapsed_ms": 185800.0
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-coin-change",
+      "fn": "min_coin_change",
+      "passed": 10,
+      "total": 10,
+      "fails": [],
+      "solved": true,
+      "error": "",
+      "code_sha256": "3246a8747dbcc8787debe0a0092a5e9bcff2cadb3b1b4e0b7f5a4e61914dc711",
+      "attempts": 1,
+      "self_verified": false,
+      "counts_added": 0,
+      "elapsed_ms": 344800.0
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-lex-topo",
+      "fn": "lex_topological_sort",
+      "passed": 10,
+      "total": 10,
+      "fails": [],
+      "solved": true,
+      "error": "",
+      "code_sha256": "313b8abda6f06d4db2c336545e46e1cd7e28147c2c6c7b99eace2b21633ee899",
+      "attempts": 1,
+      "self_verified": false,
+      "counts_added": 0,
+      "elapsed_ms": 227000.0
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-sliding-max",
+      "fn": "sliding_window_max",
+      "passed": 10,
+      "total": 10,
+      "fails": [],
+      "solved": true,
+      "error": "",
+      "code_sha256": "d31fcabc42e52f6f6e024d3491caea46457430049cfeb70a225c8d19801fdbd7",
+      "attempts": 4,
+      "self_verified": true,
+      "counts_added": 1,
+      "elapsed_ms": 520100.0
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-weighted-intervals",
+      "fn": "max_weighted_intervals",
+      "passed": 10,
+      "total": 10,
+      "fails": [],
+      "solved": true,
+      "error": "",
+      "code_sha256": "2eb85c3349aeea0faf7b7bcca94499f695a3687f4e6bb33284b87d23d27f48e9",
+      "attempts": 2,
+      "self_verified": true,
+      "counts_added": 1,
+      "elapsed_ms": 578000.0
+    }
+  ],
+  "trainer_tasks": [
+    {
+      "panel": "panel_a",
+      "id": "unseen-transformer",
+      "fn": "train_tiny",
+      "kind": "transformer",
+      "arity": 3,
+      "static": {
+        "passed": 11,
+        "total": 11,
+        "checks": {
+          "torch_import": true,
+          "fn_defined": true,
+          "nn_module": true,
+          "embedding": true,
+          "arch_core": true,
+          "causal_structure": true,
+          "loss_ce": true,
+          "backward": true,
+          "adamw": true,
+          "checkpoint_save": true,
+          "explicit_return": true
+        }
+      },
+      "dynamic_gpu": {
+        "passed": 0,
+        "total": 4,
+        "error": "Traceback (most recent call last):\n  File \"/dev/shm/agy-coder-v12/q4_v12/_dyn_gpu_train_tiny/_dyn_verify.py\", line 34, in <module>\n    ret = train_tiny(train_txt, 40, ckpt_path)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/agy-coder-v12/q4_v12/_dyn_gpu_train_tiny/train_tiny_mod.py\", line 108, in train_tiny\n    initial_val_loss = evaluate()\n                       ^^^^^^^^^^\n  File \"/dev/shm/agy-coder-v12/q4_v12/_dyn_gpu_train_tiny/train_tiny_mod.py\", line 103, in evaluate\n    val_loss = compute_loss(val_tokens).item()\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/a"
+      },
+      "rattle_gpu_judge": 0,
+      "code_sha256": "990a57851562a2ade719364e1f13305ed521f15c8b327ded4aab99565eb0a8f6",
+      "attempts": 4,
+      "self_verified": false,
+      "counts_added": 0,
+      "elapsed_ms": 910900.0
+    },
+    {
+      "panel": "panel_b",
+      "id": "trainer-new-name",
+      "fn": "fit_byte_lm",
+      "kind": "transformer",
+      "arity": 4,
+      "static": {
+        "passed": 0,
+        "total": 11,
+        "checks": {}
+      },
+      "dynamic_gpu": {
+        "passed": 0,
+        "total": 4,
+        "error": "missing_file"
+      },
+      "rattle_gpu_judge": 0,
+      "code_sha256": "",
+      "attempts": 4,
+      "self_verified": false,
+      "counts_added": 0,
+      "elapsed_ms": 1460700.0
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-char-gru-trainer",
+      "fn": "train_char_gru",
+      "kind": "gru",
+      "arity": 3,
+      "static": {
+        "passed": 11,
+        "total": 11,
+        "checks": {
+          "torch_import": true,
+          "fn_defined": true,
+          "nn_module": true,
+          "embedding": true,
+          "arch_core": true,
+          "causal_structure": true,
+          "loss_ce": true,
+          "backward": true,
+          "adamw": true,
+          "checkpoint_save": true,
+          "explicit_return": true
+        }
+      },
+      "dynamic_gpu": {
+        "passed": 0,
+        "total": 4,
+        "error": "Traceback (most recent call last):\n  File \"/dev/shm/agy-coder-v12/q4_v12/_dyn_gpu_train_char_gru/_dyn_verify.py\", line 34, in <module>\n    ret = train_char_gru(train_txt, 40, ckpt_path)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/agy-coder-v12/q4_v12/_dyn_gpu_train_char_gru/train_char_gru_mod.py\", line 66, in train_char_gru\n    if len(val_ids.shape[1]) < 2:\n       ^^^^^^^^^^^^^^^^^^^^^\nTypeError: object of type 'int' has no len()\n"
+      },
+      "rattle_gpu_judge": 0,
+      "code_sha256": "6bbd4d5799ec47861b41ee5745eaca3059c146a49b9ab72ddbd114d029536850",
+      "attempts": 4,
+      "self_verified": false,
+      "counts_added": 0,
+      "elapsed_ms": 1032600.0
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-resconv-lm-trainer",
+      "fn": "train_residual_conv_lm",
+      "kind": "resconv",
+      "arity": 3,
+      "static": {
+        "passed": 11,
+        "total": 11,
+        "checks": {
+          "torch_import": true,
+          "fn_defined": true,
+          "nn_module": true,
+          "embedding": true,
+          "arch_core": true,
+          "causal_structure": true,
+          "loss_ce": true,
+          "backward": true,
+          "adamw": true,
+          "checkpoint_save": true,
+          "explicit_return": true
+        }
+      },
+      "dynamic_gpu": {
+        "passed": 0,
+        "total": 4,
+        "error": "Traceback (most recent call last):\n  File \"/dev/shm/agy-coder-v12/q4_v12/_dyn_gpu_train_residual_conv_lm/_dyn_verify.py\", line 34, in <module>\n    ret = train_residual_conv_lm(train_txt, 40, ckpt_path)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/agy-coder-v12/q4_v12/_dyn_gpu_train_residual_conv_lm/train_residual_conv_lm_mod.py\", line 111, in train_residual_conv_lm\n    initial_val_loss = compute_val_loss()\n                       ^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/agy-coder-v12/q4_v12/_dyn_gpu_train_residual_conv_lm/train_residual_conv_lm_mod.py\", line 99, in com"
+      },
+      "rattle_gpu_judge": 0,
+      "code_sha256": "d3d46c91bd7cb47d8e22ecf780f9f2ab221b6d41ed97cf25ed8933edff871f87",
+      "attempts": 4,
+      "self_verified": false,
+      "counts_added": 0,
+      "elapsed_ms": 0.0,
+      "note": "attempt_4_http_timeout_saved_attempt_3_artifact"
+    }
+  ]
+}

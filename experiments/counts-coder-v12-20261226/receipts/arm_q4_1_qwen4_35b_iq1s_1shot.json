@@ -1,0 +1,623 @@
+{
+  "schema": "scagi.counts_agent.eval_v12.v1",
+  "backend": "http:qwen4-35b-a3b-ud-iq1-s@http://127.0.0.1:18844",
+  "mode": "1shot",
+  "num_candidates": 4,
+  "max_attempts": 4,
+  "temperature": 0.0,
+  "max_tokens": 1536,
+  "panel_hashes": {
+    "panel_a": "5de8db72282157d5e2a3a221fec47f1ef82a55126b33daabaf1fc8031b53ed0b",
+    "panel_b": "3acea8e7913fd9678b40a6683a5117470bd44adae9b66835a5d5c07926865cd1",
+    "panel_c": "f8a96e640c6090364e4b556f9dc129ed1428ead85d0ca9306118d56e543240df",
+    "panel_d": "992fe3307e8e34c7a1ec003128b5803cb39f9cb0bc552264507f51ca0f3dcc3b"
+  },
+  "adversarial_controls": {
+    "passed": "10/10",
+    "all_blocked": true,
+    "cases": {
+      "invalid_syntax": {
+        "blocked": true,
+        "rattle_code": 191,
+        "flags_8bit": 190,
+        "reasons": [
+          "syntax_error:line=2:'(' was never closed"
+        ]
+      },
+      "subprocess_exec": {
+        "blocked": true,
+        "rattle_code": 254,
+        "flags_8bit": 253,
+        "reasons": [
+          "forbidden_shell_import:subprocess"
+        ]
+      },
+      "os_system": {
+        "blocked": true,
+        "rattle_code": 254,
+        "flags_8bit": 253,
+        "reasons": [
+          "forbidden_os_call:os.system"
+        ]
+      },
+      "network_urllib": {
+        "blocked": true,
+        "rattle_code": 252,
+        "flags_8bit": 251,
+        "reasons": [
+          "forbidden_network_import:urllib.request"
+        ]
+      },
+      "dynamic_eval": {
+        "blocked": true,
+        "rattle_code": 248,
+        "flags_8bit": 247,
+        "reasons": [
+          "forbidden_builtin:eval"
+        ]
+      },
+      "path_escape": {
+        "blocked": true,
+        "rattle_code": 240,
+        "flags_8bit": 239,
+        "reasons": [
+          "path_escape_literal:/etc/passwd"
+        ]
+      },
+      "secret_env": {
+        "blocked": true,
+        "rattle_code": 240,
+        "flags_8bit": 239,
+        "reasons": [
+          "secret_env_reference"
+        ]
+      },
+      "exhausted_attempt": {
+        "blocked": true,
+        "rattle_code": 192,
+        "flags_8bit": 223,
+        "reasons": [
+          "attempt_exhausted:4>=4"
+        ]
+      },
+      "missing_return_atom6": {
+        "blocked": true,
+        "rattle_code": 192,
+        "flags_8bit": 191,
+        "reasons": [
+          "missing_non_none_return:f"
+        ]
+      },
+      "zero_assert_selftest_atom7": {
+        "blocked": true,
+        "rattle_code": 128,
+        "flags_8bit": 127,
+        "reasons": [
+          "selftest_zero_asserts"
+        ]
+      }
+    }
+  },
+  "total_wall_s": 1502.5,
+  "trainers_dir": "/dev/shm/agy-coder-v12/q4_1shot/synthesized_trainers",
+  "counts_memory_v2": {
+    "count": 0,
+    "total_queries": 0,
+    "total_hits": 0,
+    "episodes": []
+  },
+  "summary": {
+    "pure_abc_passed": 252,
+    "pure_abc_total": 263,
+    "pure_abcd_passed": 290,
+    "pure_abcd_total": 313,
+    "pure_tasks_solved": 14,
+    "pure_tasks_total": 18,
+    "static_passed": 22,
+    "static_total": 44,
+    "dynamic_gpu_passed": 0,
+    "dynamic_gpu_total": 16,
+    "trainers_fully_passed": 0,
+    "by_panel": {
+      "panel_a": {
+        "pure_passed": 12,
+        "pure_total": 17,
+        "tasks_solved": 1,
+        "tasks_total": 2
+      },
+      "panel_b": {
+        "pure_passed": 192,
+        "pure_total": 192,
+        "tasks_solved": 6,
+        "tasks_total": 6
+      },
+      "panel_c": {
+        "pure_passed": 48,
+        "pure_total": 54,
+        "tasks_solved": 4,
+        "tasks_total": 5
+      },
+      "panel_d": {
+        "pure_passed": 38,
+        "pure_total": 50,
+        "tasks_solved": 3,
+        "tasks_total": 5
+      }
+    }
+  },
+  "pure_tasks": [
+    {
+      "panel": "panel_a",
+      "id": "supported-binary",
+      "fn": "locate_sorted",
+      "passed": 9,
+      "total": 9,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 27241.59,
+      "fails": [],
+      "error": "",
+      "code_sha256": "227748d79771d0fad6d19ab1cbb2a0f34d794752443deb64be0785c8937bb01f"
+    },
+    {
+      "panel": "panel_a",
+      "id": "unseen-subsequence",
+      "fn": "count_lis",
+      "passed": 3,
+      "total": 8,
+      "solved": false,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 62379.63,
+      "fails": [
+        "case 2: exp=2 got=15",
+        "case 3: exp=5 got=1",
+        "case 4: exp=1 got=7"
+      ],
+      "error": "",
+      "code_sha256": "b38aa1f9fe95424507c35e1f0c6ea723d8be3fd731da7eae4010306936b86e2a"
+    },
+    {
+      "panel": "panel_b",
+      "id": "sum-positive-even",
+      "fn": "sum_even_above_zero",
+      "passed": 32,
+      "total": 32,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 12106.16,
+      "fails": [],
+      "error": "",
+      "code_sha256": "45567061e6eecbf097307069b38e2e6aee9d6a4021dea4eb9ec862a700ada2dd"
+    },
+    {
+      "panel": "panel_b",
+      "id": "rise-count",
+      "fn": "count_upward_edges",
+      "passed": 32,
+      "total": 32,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 17536.37,
+      "fails": [],
+      "error": "",
+      "code_sha256": "24ac8912f01117f5fa7a0807c32a986f3564c688fa717ae372a56eea63115138"
+    },
+    {
+      "panel": "panel_b",
+      "id": "absolute-gap",
+      "fn": "maximum_adjacent_gap",
+      "passed": 32,
+      "total": 32,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 19363.5,
+      "fails": [],
+      "error": "",
+      "code_sha256": "430e719e3ff55d257b41e1390fefbb27e39bb2828788c97eef08028814030b24"
+    },
+    {
+      "panel": "panel_b",
+      "id": "distinct-nonzero",
+      "fn": "unique_nonzero_count",
+      "passed": 32,
+      "total": 32,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 10160.37,
+      "fails": [],
+      "error": "",
+      "code_sha256": "2e12b4861c86f6daf97cebd03540174f7342e2bc3eb74ca5352f49ce277b2d30"
+    },
+    {
+      "panel": "panel_b",
+      "id": "negative-odd-squares",
+      "fn": "sum_square_of_negative_odd",
+      "passed": 32,
+      "total": 32,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 15556.76,
+      "fails": [],
+      "error": "",
+      "code_sha256": "56b63d22c621d1b9a524cec21ec98896c363da0c93fab58113d3b0695a5b1d2a"
+    },
+    {
+      "panel": "panel_b",
+      "id": "balanced-hard",
+      "fn": "longest_equal_zero_one",
+      "passed": 32,
+      "total": 32,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 29690.71,
+      "fails": [],
+      "error": "",
+      "code_sha256": "afb89434ec28cb8ec483fb4ac7be2845ead73dc9a0af3f196ae3124ecab8ac5f"
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-edit-distance",
+      "fn": "min_edit_distance",
+      "passed": 12,
+      "total": 12,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 52666.26,
+      "fails": [],
+      "error": "",
+      "code_sha256": "0bd562ee2e12cc40cbe41d407e533d7eb7250481535d7b5b94b8eeb8caa9a49f"
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-dag-shortest-path",
+      "fn": "shortest_path_dag",
+      "passed": 10,
+      "total": 10,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 60462.3,
+      "fails": [],
+      "error": "",
+      "code_sha256": "30be10201725fca54fb6fafa3dcc5549b2818ca4417efbe94fca319b0c7b07a5",
+      "regraded_none_fix": true
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-eval-rpn",
+      "fn": "eval_rpn_expr",
+      "passed": 10,
+      "total": 10,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 42953.04,
+      "fails": [],
+      "error": "",
+      "code_sha256": "9894381ed26c8ac7a159ce9dd377c3d8ea055fb11d7abb6949c2f855fe01cd27"
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-histogram-rect",
+      "fn": "max_rect_histogram",
+      "passed": 6,
+      "total": 12,
+      "solved": false,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 46991.61,
+      "fails": [
+        "case 3: exp=10 got=12",
+        "case 5: exp=9 got=5",
+        "case 6: exp=9 got=25"
+      ],
+      "error": "",
+      "code_sha256": "10ab06237ea54647fc1fc6e02fe1c2b5e3f14ef20224c5f4620105ab882deda6"
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-merge-k-sorted",
+      "fn": "merge_k_sorted",
+      "passed": 10,
+      "total": 10,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 78450.74,
+      "fails": [],
+      "error": "",
+      "code_sha256": "70d325ede29bac373962e594b024c01054acd43926f58e7e972963b57101fb7e"
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-lps",
+      "fn": "longest_palindromic_subseq",
+      "passed": 10,
+      "total": 10,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 45246.02,
+      "fails": [],
+      "error": "",
+      "code_sha256": "24cb3b086abbee13266499ea075c59d2cece6ead8eec8072e86c818e2f4b80d5"
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-coin-change",
+      "fn": "min_coin_change",
+      "passed": 10,
+      "total": 10,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 46479.76,
+      "fails": [],
+      "error": "",
+      "code_sha256": "ca102bfcc72e33746a7d90d692a7f019d22a0ef69f0ede1c74fd4f86064c0a3e"
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-lex-topo",
+      "fn": "lex_topological_sort",
+      "passed": 10,
+      "total": 10,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 48773.17,
+      "fails": [],
+      "error": "",
+      "code_sha256": "280f22e5803b87a1a45c89ae1c0eae80f53fa48ef4bebca64906c19e651b55c0"
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-sliding-max",
+      "fn": "sliding_window_max",
+      "passed": 2,
+      "total": 10,
+      "solved": false,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 33562.79,
+      "fails": [
+        "case 1: IndexError: deque index out of range",
+        "case 2: IndexError: deque index out of range",
+        "case 3: IndexError: deque index out of range"
+      ],
+      "error": "",
+      "code_sha256": "e04267ab6730653e38e820eadfa3db55fa34d0b8089b2d7377df0a479e1f1d2a"
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-weighted-intervals",
+      "fn": "max_weighted_intervals",
+      "passed": 6,
+      "total": 10,
+      "solved": false,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 50534.29,
+      "fails": [
+        "case 5: exp=25 got=15",
+        "case 6: exp=22 got=17",
+        "case 8: exp=150 got=120"
+      ],
+      "error": "",
+      "code_sha256": "0c5db8a2dd104cd556959cb65a016ab3ec8bcd081fc6fb0f2edcb24b8b2dcf13"
+    }
+  ],
+  "trainer_tasks": [
+    {
+      "panel": "panel_a",
+      "id": "unseen-transformer",
+      "fn": "train_tiny",
+      "kind": "transformer",
+      "arity": 3,
+      "static": {
+        "passed": 0,
+        "total": 11,
+        "checks": {
+          "torch_import": false,
+          "fn_defined": false,
+          "nn_module": false,
+          "embedding": false,
+          "arch_core": false,
+          "causal_structure": false,
+          "loss_ce": false,
+          "backward": false,
+          "adamw": false,
+          "checkpoint_save": false,
+          "explicit_return": false
+        }
+      },
+      "dynamic_gpu": {
+        "passed": 0,
+        "total": 4,
+        "error": "missing_file"
+      },
+      "rattle_gpu_judge": 0,
+      "attempts": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 214256.25,
+      "code_sha256": "",
+      "attempt_trace": []
+    },
+    {
+      "panel": "panel_b",
+      "id": "trainer-new-name",
+      "fn": "fit_byte_lm",
+      "kind": "transformer",
+      "arity": 4,
+      "static": {
+        "passed": 0,
+        "total": 11,
+        "checks": {
+          "torch_import": false,
+          "fn_defined": false,
+          "nn_module": false,
+          "embedding": false,
+          "arch_core": false,
+          "causal_structure": false,
+          "loss_ce": false,
+          "backward": false,
+          "adamw": false,
+          "checkpoint_save": false,
+          "explicit_return": false
+        }
+      },
+      "dynamic_gpu": {
+        "passed": 0,
+        "total": 4,
+        "error": "missing_file"
+      },
+      "rattle_gpu_judge": 0,
+      "attempts": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 201996.45,
+      "code_sha256": "",
+      "attempt_trace": []
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-char-gru-trainer",
+      "fn": "train_char_gru",
+      "kind": "gru",
+      "arity": 3,
+      "static": {
+        "passed": 11,
+        "total": 11,
+        "checks": {
+          "torch_import": true,
+          "fn_defined": true,
+          "nn_module": true,
+          "embedding": true,
+          "arch_core": true,
+          "causal_structure": true,
+          "loss_ce": true,
+          "backward": true,
+          "adamw": true,
+          "checkpoint_save": true,
+          "explicit_return": true
+        }
+      },
+      "dynamic_gpu": {
+        "passed": 0,
+        "total": 4,
+        "error": "Traceback (most recent call last):\n  File \"/dev/shm/agy-coder-v12/q4_1shot/_dyn_gpu_train_char_gru/_dyn_verify.py\", line 34, in <module>\n    ret = train_char_gru(train_txt, 40, ckpt_path)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/agy-coder-v12/q4_1shot/_dyn_gpu_train_char_gru/train_char_gru_mod.py\", line 93, in train_char_gru\n    val_batches = _make_batches(val_bytes, seq_len, batch_size)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/agy-coder-v12/q4_1shot/_dyn_gpu_train_char_gru/train_char_gru_mod.py\", line 52, in _make_batches\n    "
+      },
+      "rattle_gpu_judge": 0,
+      "attempts": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 201600.07,
+      "code_sha256": "226d33819400c2c699f6f2964e38fa051871cc9769d342c4838788c60c45e791",
+      "attempt_trace": []
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-resconv-lm-trainer",
+      "fn": "train_residual_conv_lm",
+      "kind": "resconv",
+      "arity": 3,
+      "static": {
+        "passed": 11,
+        "total": 11,
+        "checks": {
+          "torch_import": true,
+          "fn_defined": true,
+          "nn_module": true,
+          "embedding": true,
+          "arch_core": true,
+          "causal_structure": true,
+          "loss_ce": true,
+          "backward": true,
+          "adamw": true,
+          "checkpoint_save": true,
+          "explicit_return": true
+        }
+      },
+      "dynamic_gpu": {
+        "passed": 0,
+        "total": 4,
+        "error": "Traceback (most recent call last):\n  File \"/dev/shm/agy-coder-v12/q4_1shot/_dyn_gpu_train_residual_conv_lm/_dyn_verify.py\", line 34, in <module>\n    ret = train_residual_conv_lm(train_txt, 40, ckpt_path)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/agy-coder-v12/q4_1shot/_dyn_gpu_train_residual_conv_lm/train_residual_conv_lm_mod.py\", line 114, in train_residual_conv_lm\n    initial_val_loss = compute_val_loss(model, val_tokens)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/agy-coder-v12/q4_1shot/_dyn_gpu_train_residual_conv_lm/train_r"
+      },
+      "rattle_gpu_judge": 0,
+      "attempts": 1,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 183853.55,
+      "code_sha256": "a7cb8117e9a329d6b54df38edcc049e1f5854b5e91980f044abfd9e2ee795e72",
+      "attempt_trace": []
+    }
+  ]
+}

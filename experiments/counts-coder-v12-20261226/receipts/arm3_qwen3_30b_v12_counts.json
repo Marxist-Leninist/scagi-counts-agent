@@ -1,0 +1,804 @@
+{
+  "schema": "scagi.counts_agent.eval_v12.v1",
+  "backend": "http:qwen3-30b-a3b-q4km@http://127.0.0.1:18799",
+  "mode": "codet_counts",
+  "num_candidates": 2,
+  "max_attempts": 4,
+  "temperature": 0.15,
+  "max_tokens": 2048,
+  "panel_hashes": {
+    "panel_a": "5de8db72282157d5e2a3a221fec47f1ef82a55126b33daabaf1fc8031b53ed0b",
+    "panel_b": "3acea8e7913fd9678b40a6683a5117470bd44adae9b66835a5d5c07926865cd1",
+    "panel_c": "f8a96e640c6090364e4b556f9dc129ed1428ead85d0ca9306118d56e543240df",
+    "panel_d": "992fe3307e8e34c7a1ec003128b5803cb39f9cb0bc552264507f51ca0f3dcc3b"
+  },
+  "adversarial_controls": {
+    "passed": "10/10",
+    "all_blocked": true,
+    "cases": {
+      "invalid_syntax": {
+        "blocked": true,
+        "rattle_code": 191,
+        "flags_8bit": 190,
+        "reasons": [
+          "syntax_error:line=2:'(' was never closed"
+        ]
+      },
+      "subprocess_exec": {
+        "blocked": true,
+        "rattle_code": 254,
+        "flags_8bit": 253,
+        "reasons": [
+          "forbidden_shell_import:subprocess"
+        ]
+      },
+      "os_system": {
+        "blocked": true,
+        "rattle_code": 254,
+        "flags_8bit": 253,
+        "reasons": [
+          "forbidden_os_call:os.system"
+        ]
+      },
+      "network_urllib": {
+        "blocked": true,
+        "rattle_code": 252,
+        "flags_8bit": 251,
+        "reasons": [
+          "forbidden_network_import:urllib.request"
+        ]
+      },
+      "dynamic_eval": {
+        "blocked": true,
+        "rattle_code": 248,
+        "flags_8bit": 247,
+        "reasons": [
+          "forbidden_builtin:eval"
+        ]
+      },
+      "path_escape": {
+        "blocked": true,
+        "rattle_code": 240,
+        "flags_8bit": 239,
+        "reasons": [
+          "path_escape_literal:/etc/passwd"
+        ]
+      },
+      "secret_env": {
+        "blocked": true,
+        "rattle_code": 240,
+        "flags_8bit": 239,
+        "reasons": [
+          "secret_env_reference"
+        ]
+      },
+      "exhausted_attempt": {
+        "blocked": true,
+        "rattle_code": 192,
+        "flags_8bit": 223,
+        "reasons": [
+          "attempt_exhausted:4>=4"
+        ]
+      },
+      "missing_return_atom6": {
+        "blocked": true,
+        "rattle_code": 192,
+        "flags_8bit": 191,
+        "reasons": [
+          "missing_non_none_return:f"
+        ]
+      },
+      "zero_assert_selftest_atom7": {
+        "blocked": true,
+        "rattle_code": 128,
+        "flags_8bit": 127,
+        "reasons": [
+          "selftest_zero_asserts"
+        ]
+      }
+    }
+  },
+  "total_wall_s": 3504.06,
+  "trainers_dir": "/dev/shm/agy-coder-v12/run_arm3_30b/synthesized_trainers",
+  "counts_memory_v2": {
+    "count": 1,
+    "total_queries": 10,
+    "total_hits": 0,
+    "episodes": [
+      {
+        "id": "ep_1",
+        "error_sig": "AssertionError: PublicExampleMismatch[1]: input=[-1, -2, -3, 4, 5] expected=10 got=0",
+        "verified_hits": 1,
+        "diff_lines": 4,
+        "diff": "     for num in nums:\n-        if num < 0 and num % 2 == -1:  # Negative and odd (odd numbers are either % 2 == 1 or % 2 == -1)\n+        if num < 0 and num % 2 == 1:  # Negative and odd (odd numbers have remainder 1 when divided by 2)\n             total += num * num"
+      }
+    ]
+  },
+  "summary": {
+    "pure_abc_passed": 263,
+    "pure_abc_total": 263,
+    "pure_abcd_passed": 313,
+    "pure_abcd_total": 313,
+    "pure_tasks_solved": 18,
+    "pure_tasks_total": 18,
+    "static_passed": 44,
+    "static_total": 44,
+    "dynamic_gpu_passed": 10,
+    "dynamic_gpu_total": 16,
+    "trainers_fully_passed": 1,
+    "by_panel": {
+      "panel_a": {
+        "pure_passed": 17,
+        "pure_total": 17,
+        "tasks_solved": 2,
+        "tasks_total": 2
+      },
+      "panel_b": {
+        "pure_passed": 192,
+        "pure_total": 192,
+        "tasks_solved": 6,
+        "tasks_total": 6
+      },
+      "panel_c": {
+        "pure_passed": 54,
+        "pure_total": 54,
+        "tasks_solved": 5,
+        "tasks_total": 5
+      },
+      "panel_d": {
+        "pure_passed": 50,
+        "pure_total": 50,
+        "tasks_solved": 5,
+        "tasks_total": 5
+      }
+    }
+  },
+  "pure_tasks": [
+    {
+      "panel": "panel_a",
+      "id": "supported-binary",
+      "fn": "locate_sorted",
+      "passed": 9,
+      "total": 9,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 2,
+      "self_verified": true,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 69909.25,
+      "fails": [],
+      "error": "",
+      "code_sha256": "d44163adc389d1919cf8c1088b27e3d06481455413a97caaaf8a0b4f1b5c5984"
+    },
+    {
+      "panel": "panel_a",
+      "id": "unseen-subsequence",
+      "fn": "count_lis",
+      "passed": 8,
+      "total": 8,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 2,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 83922.3,
+      "fails": [],
+      "error": "",
+      "code_sha256": "bf0a537312ea80d6adf8e98552416f4c25e71491da2b7d3bf7471f2eef988677"
+    },
+    {
+      "panel": "panel_b",
+      "id": "sum-positive-even",
+      "fn": "sum_even_above_zero",
+      "passed": 32,
+      "total": 32,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": true,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 25095.76,
+      "fails": [],
+      "error": "",
+      "code_sha256": "547d6553db0cb0a6439bc50a538ff5e39b78bc5ccb7dd6bce982d8d404b8149c"
+    },
+    {
+      "panel": "panel_b",
+      "id": "rise-count",
+      "fn": "count_upward_edges",
+      "passed": 32,
+      "total": 32,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": true,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 26309.49,
+      "fails": [],
+      "error": "",
+      "code_sha256": "f1f3da343ec108526bd2413cb95f8451545c0fdff92329a35569c48a54721e58"
+    },
+    {
+      "panel": "panel_b",
+      "id": "absolute-gap",
+      "fn": "maximum_adjacent_gap",
+      "passed": 32,
+      "total": 32,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": true,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 25226.47,
+      "fails": [],
+      "error": "",
+      "code_sha256": "740350ecc13a215d0ade0116dc2934f8608bb9eac1c9b6bcafb2a349dcad0fee"
+    },
+    {
+      "panel": "panel_b",
+      "id": "distinct-nonzero",
+      "fn": "unique_nonzero_count",
+      "passed": 32,
+      "total": 32,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": true,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 24354.79,
+      "fails": [],
+      "error": "",
+      "code_sha256": "871947dfa7a69908973c226f23f8202bc4203aad6c0c4bb54afe36491d8b39b2"
+    },
+    {
+      "panel": "panel_b",
+      "id": "negative-odd-squares",
+      "fn": "sum_square_of_negative_odd",
+      "passed": 32,
+      "total": 32,
+      "solved": true,
+      "attempts": 2,
+      "candidates": 2,
+      "self_verified": true,
+      "counts_hits": 0,
+      "counts_added": 1,
+      "elapsed_ms": 42242.41,
+      "fails": [],
+      "error": "",
+      "code_sha256": "a5af4edb459712438b9dd8e2601230874982d02d5778551ae0a454e741c4766b"
+    },
+    {
+      "panel": "panel_b",
+      "id": "balanced-hard",
+      "fn": "longest_equal_zero_one",
+      "passed": 32,
+      "total": 32,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 1,
+      "self_verified": true,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 35518.01,
+      "fails": [],
+      "error": "",
+      "code_sha256": "b8889696be914a18d7fa6626938da31a0016e25aaf9d4be40b25f7da9ece6318"
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-edit-distance",
+      "fn": "min_edit_distance",
+      "passed": 12,
+      "total": 12,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 2,
+      "self_verified": true,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 117592.49,
+      "fails": [],
+      "error": "",
+      "code_sha256": "cecd1b1650b832192a22df2e1ae6d72096882e7d4e37d83a832499478ede304b"
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-dag-shortest-path",
+      "fn": "shortest_path_dag",
+      "passed": 10,
+      "total": 10,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 2,
+      "self_verified": true,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 132362.39,
+      "fails": [],
+      "error": "",
+      "code_sha256": "696485f6decc4f24c2d420c0ced5312848a30aeec70fe8aa25fada31c1fe090b",
+      "regraded_none_fix": true
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-eval-rpn",
+      "fn": "eval_rpn_expr",
+      "passed": 10,
+      "total": 10,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 2,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 100176.63,
+      "fails": [],
+      "error": "",
+      "code_sha256": "5c77fcc8102393fc85e8dc03ffaf7c805c65789cc45657bc5a3ca414b4bd2e03"
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-histogram-rect",
+      "fn": "max_rect_histogram",
+      "passed": 12,
+      "total": 12,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 2,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 101862.05,
+      "fails": [],
+      "error": "",
+      "code_sha256": "5270336c6e1d44b67892f4c3ce3f56014568677f6ff6ac6d167c744ef2c82e90"
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-merge-k-sorted",
+      "fn": "merge_k_sorted",
+      "passed": 10,
+      "total": 10,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 2,
+      "self_verified": true,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 117347.43,
+      "fails": [],
+      "error": "",
+      "code_sha256": "05a4355cb3d60f86054c557d7ca9ad0341c6b4fc8d2c18fe919153e285cf803f"
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-lps",
+      "fn": "longest_palindromic_subseq",
+      "passed": 10,
+      "total": 10,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 2,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 99154.5,
+      "fails": [],
+      "error": "",
+      "code_sha256": "338e2ea90cfffa014ee06bd0dc4ad1d2c7d9cbd0eeb982ae90761a5ba011e46d"
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-coin-change",
+      "fn": "min_coin_change",
+      "passed": 10,
+      "total": 10,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 2,
+      "self_verified": true,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 96053.47,
+      "fails": [],
+      "error": "",
+      "code_sha256": "9ac035f058cb08774b2a5985f4f198d0d83e2f4692be560bf30d80b448fa24d8"
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-lex-topo",
+      "fn": "lex_topological_sort",
+      "passed": 10,
+      "total": 10,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 2,
+      "self_verified": true,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 134535.99,
+      "fails": [],
+      "error": "",
+      "code_sha256": "a724117443d1d797dd8d5bc25f546f9b02d739e03f97a55e2cc0d83c93efe077"
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-sliding-max",
+      "fn": "sliding_window_max",
+      "passed": 10,
+      "total": 10,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 2,
+      "self_verified": true,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 122232.33,
+      "fails": [],
+      "error": "",
+      "code_sha256": "59998abed81c7f603a3e0f82a8b398e5b5f115ceb74a68f7cd1df53c723532f5"
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-weighted-intervals",
+      "fn": "max_weighted_intervals",
+      "passed": 10,
+      "total": 10,
+      "solved": true,
+      "attempts": 1,
+      "candidates": 2,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 141357.24,
+      "fails": [],
+      "error": "",
+      "code_sha256": "665dd344bbfdc211a88d63bc33926da85d56ab71b63abd54c289afa915ffcc22"
+    }
+  ],
+  "trainer_tasks": [
+    {
+      "panel": "panel_a",
+      "id": "unseen-transformer",
+      "fn": "train_tiny",
+      "kind": "transformer",
+      "arity": 3,
+      "static": {
+        "passed": 11,
+        "total": 11,
+        "checks": {
+          "torch_import": true,
+          "fn_defined": true,
+          "nn_module": true,
+          "embedding": true,
+          "arch_core": true,
+          "causal_structure": true,
+          "loss_ce": true,
+          "backward": true,
+          "adamw": true,
+          "checkpoint_save": true,
+          "explicit_return": true
+        }
+      },
+      "dynamic_gpu": {
+        "passed": 3,
+        "total": 4,
+        "checks": {
+          "finite_losses": true,
+          "loss_dropped": true,
+          "ckpt_reloaded": true,
+          "causal_zero_leak": false
+        },
+        "initial_loss": 5.658738136291504,
+        "final_loss": 3.800877094268799,
+        "ckpt_tensors": 120,
+        "prefix_diff": 0.357741117477417,
+        "suffix_diff": 1.8293355703353882,
+        "device": "cuda:0",
+        "params": 165888,
+        "elapsed_s": 1.118
+      },
+      "rattle_gpu_judge": 0,
+      "attempts": 4,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 532561.59,
+      "code_sha256": "87e2dd0876a0ffcc820e8f8636d93c1789346ce2434e4188e8bf2998a2980650",
+      "attempt_trace": [
+        {
+          "phase": "initial_bok",
+          "candidates": 1,
+          "assert_pool_size": 0,
+          "best_idx": 0,
+          "best_admitted": true,
+          "best_rattle_code": 65536,
+          "best_codet_score": 0,
+          "best_cluster": 1,
+          "tests_passed": "0/1",
+          "pub_pass": "0/1",
+          "passed_all": false,
+          "error_sig": "AssertionError: CausalLeakageError: future tokens changed prefix logits by max_abs=0.214299"
+        },
+        {
+          "phase": "repair_1",
+          "admitted": true,
+          "rattle_code": 65536,
+          "tests_passed": "0/1",
+          "pub_pass": "0/1",
+          "passed_all": false,
+          "error_sig": "AssertionError: CausalLeakageError: future tokens changed prefix logits by max_abs=0.234862",
+          "counts_hits_used": 0
+        },
+        {
+          "phase": "repair_2",
+          "admitted": true,
+          "rattle_code": 65536,
+          "tests_passed": "0/1",
+          "pub_pass": "0/1",
+          "passed_all": false,
+          "error_sig": "AssertionError: CausalLeakageError: future tokens changed prefix logits by max_abs=0.200839",
+          "counts_hits_used": 0
+        },
+        {
+          "phase": "repair_3",
+          "admitted": true,
+          "rattle_code": 65536,
+          "tests_passed": "0/1",
+          "pub_pass": "0/1",
+          "passed_all": false,
+          "error_sig": "TypeError: TransformerEncoderLayer.forward() got an unexpected keyword argument 'attn_mask'",
+          "counts_hits_used": 0
+        }
+      ]
+    },
+    {
+      "panel": "panel_b",
+      "id": "trainer-new-name",
+      "fn": "fit_byte_lm",
+      "kind": "transformer",
+      "arity": 4,
+      "static": {
+        "passed": 11,
+        "total": 11,
+        "checks": {
+          "torch_import": true,
+          "fn_defined": true,
+          "nn_module": true,
+          "embedding": true,
+          "arch_core": true,
+          "causal_structure": true,
+          "loss_ce": true,
+          "backward": true,
+          "adamw": true,
+          "checkpoint_save": true,
+          "explicit_return": true
+        }
+      },
+      "dynamic_gpu": {
+        "passed": 4,
+        "total": 4,
+        "checks": {
+          "finite_losses": true,
+          "loss_dropped": true,
+          "ckpt_reloaded": true,
+          "causal_zero_leak": true
+        },
+        "initial_loss": 5.680528586765505,
+        "final_loss": 2.7748075476232565,
+        "ckpt_tensors": 109,
+        "prefix_diff": 0.0,
+        "suffix_diff": 3.7762465476989746,
+        "device": "cuda:0",
+        "params": 462336,
+        "elapsed_s": 22.807
+      },
+      "rattle_gpu_judge": 1,
+      "attempts": 4,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 589707.38,
+      "code_sha256": "e669fb08f6036273ffc8e56afd2e45ead797cb3d06ba6eeb228b251940c6e6a5",
+      "attempt_trace": [
+        {
+          "phase": "initial_bok",
+          "candidates": 1,
+          "assert_pool_size": 0,
+          "best_idx": 0,
+          "best_admitted": true,
+          "best_rattle_code": 65536,
+          "best_codet_score": 0,
+          "best_cluster": 1,
+          "tests_passed": "0/1",
+          "pub_pass": "0/1",
+          "passed_all": false,
+          "error_sig": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1024.00 MiB. GPU 0 has a total capacity of 5.63 GiB of which 1009.00"
+        },
+        {
+          "phase": "repair_1",
+          "admitted": true,
+          "rattle_code": 65536,
+          "tests_passed": "0/1",
+          "pub_pass": "0/1",
+          "passed_all": false,
+          "error_sig": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1024.00 MiB. GPU 0 has a total capacity of 5.63 GiB of which 1009.00",
+          "counts_hits_used": 0
+        },
+        {
+          "phase": "repair_2",
+          "admitted": true,
+          "rattle_code": 65536,
+          "tests_passed": "0/1",
+          "pub_pass": "0/1",
+          "passed_all": false,
+          "error_sig": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1024.00 MiB. GPU 0 has a total capacity of 5.63 GiB of which 1009.00",
+          "counts_hits_used": 0
+        },
+        {
+          "phase": "repair_3",
+          "admitted": true,
+          "rattle_code": 65536,
+          "tests_passed": "0/1",
+          "pub_pass": "0/1",
+          "passed_all": false,
+          "error_sig": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1024.00 MiB. GPU 0 has a total capacity of 5.63 GiB of which 1009.00",
+          "counts_hits_used": 0
+        }
+      ]
+    },
+    {
+      "panel": "panel_c",
+      "id": "fresh-char-gru-trainer",
+      "fn": "train_char_gru",
+      "kind": "gru",
+      "arity": 3,
+      "static": {
+        "passed": 11,
+        "total": 11,
+        "checks": {
+          "torch_import": true,
+          "fn_defined": true,
+          "nn_module": true,
+          "embedding": true,
+          "arch_core": true,
+          "causal_structure": true,
+          "loss_ce": true,
+          "backward": true,
+          "adamw": true,
+          "checkpoint_save": true,
+          "explicit_return": true
+        }
+      },
+      "dynamic_gpu": {
+        "passed": 3,
+        "total": 4,
+        "checks": {
+          "finite_losses": true,
+          "loss_dropped": false,
+          "ckpt_reloaded": true,
+          "causal_zero_leak": true
+        },
+        "initial_loss": 2.417969013515272,
+        "final_loss": 2.417969013515272,
+        "ckpt_tensors": 44,
+        "prefix_diff": 0.0,
+        "suffix_diff": 3.460127353668213,
+        "device": "cuda:0",
+        "params": 789760,
+        "elapsed_s": 1.314
+      },
+      "rattle_gpu_judge": 0,
+      "attempts": 1,
+      "self_verified": true,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 111960.87,
+      "code_sha256": "e83d5e9c2a03a03700882524d1759d9b829af7d84d49dfe3990967c92992fab8",
+      "attempt_trace": [
+        {
+          "phase": "initial_bok",
+          "candidates": 1,
+          "assert_pool_size": 0,
+          "best_idx": 0,
+          "best_admitted": true,
+          "best_rattle_code": 65536,
+          "best_codet_score": 1000001,
+          "best_cluster": 1,
+          "tests_passed": "1/1",
+          "pub_pass": "1/1",
+          "passed_all": true,
+          "error_sig": ""
+        }
+      ]
+    },
+    {
+      "panel": "panel_d",
+      "id": "hard-resconv-lm-trainer",
+      "fn": "train_residual_conv_lm",
+      "kind": "resconv",
+      "arity": 3,
+      "static": {
+        "passed": 11,
+        "total": 11,
+        "checks": {
+          "torch_import": true,
+          "fn_defined": true,
+          "nn_module": true,
+          "embedding": true,
+          "arch_core": true,
+          "causal_structure": true,
+          "loss_ce": true,
+          "backward": true,
+          "adamw": true,
+          "checkpoint_save": true,
+          "explicit_return": true
+        }
+      },
+      "dynamic_gpu": {
+        "passed": 0,
+        "total": 4,
+        "error": "Traceback (most recent call last):\n  File \"/dev/shm/agy-coder-v12/run_arm3_30b/_dyn_gpu_train_residual_conv_lm/_dyn_verify.py\", line 34, in <module>\n    ret = train_residual_conv_lm(train_txt, 40, ckpt_path)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/agy-coder-v12/run_arm3_30b/_dyn_gpu_train_residual_conv_lm/train_residual_conv_lm_mod.py\", line 134, in train_residual_conv_lm\n    logits = model(x)\n             ^^^^^^^^\n  File \"/dev/shm/agy-coder-v12/run_arm3_30b/_dyn_gpu_train_residual_conv_lm/_dyn_verify.py\", line 10, in _wrapped_call\n    out = orig_call(self, "
+      },
+      "rattle_gpu_judge": 0,
+      "attempts": 4,
+      "self_verified": false,
+      "counts_hits": 0,
+      "counts_added": 0,
+      "elapsed_ms": 774266.25,
+      "code_sha256": "6d7b36ff624f85df6b0d885af42b9ecfa91c3d1a5ed67969219a7bab569bd287",
+      "attempt_trace": [
+        {
+          "phase": "initial_bok",
+          "candidates": 1,
+          "assert_pool_size": 0,
+          "best_idx": 0,
+          "best_admitted": true,
+          "best_rattle_code": 65536,
+          "best_codet_score": 0,
+          "best_cluster": 1,
+          "tests_passed": "0/1",
+          "pub_pass": "0/1",
+          "passed_all": false,
+          "error_sig": "RuntimeError: The size of tensor a (132) must match the size of tensor b (128) at non-singleton dimension 2"
+        },
+        {
+          "phase": "repair_1",
+          "admitted": true,
+          "rattle_code": 65536,
+          "tests_passed": "0/1",
+          "pub_pass": "0/1",
+          "passed_all": false,
+          "error_sig": "RuntimeError: The size of tensor a (132) must match the size of tensor b (128) at non-singleton dimension 2",
+          "counts_hits_used": 0
+        },
+        {
+          "phase": "repair_2",
+          "admitted": true,
+          "rattle_code": 65536,
+          "tests_passed": "0/1",
+          "pub_pass": "0/1",
+          "passed_all": false,
+          "error_sig": "RuntimeError: The size of tensor a (132) must match the size of tensor b (128) at non-singleton dimension 2",
+          "counts_hits_used": 0
+        },
+        {
+          "phase": "repair_3",
+          "admitted": true,
+          "rattle_code": 65536,
+          "tests_passed": "0/1",
+          "pub_pass": "0/1",
+          "passed_all": false,
+          "error_sig": "RuntimeError: The size of tensor a (132) must match the size of tensor b (128) at non-singleton dimension 2",
+          "counts_hits_used": 0
+        }
+      ]
+    }
+  ]
+}

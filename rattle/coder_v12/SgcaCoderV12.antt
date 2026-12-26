@@ -1,0 +1,30 @@
+-- Formal AnTT Proofs for ScAGI Counts-Agent v1.2 (8-Atom Fail-Closed Coder & Execution-Consensus Gate)
+from Prim.Native.Nat use suc, zero, ℕ, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
+from std.Path use refl, ◌≡◌
+
+-- 1. 8-atom bitmask exact all-pass sentinel (2^8 - 1 = 255)
+pub sgca-v12-all-atoms-mask : 1 + 2 + 4 + 8 + 16 + 32 + 64 + 128 ≡ 255
+sgca-v12-all-atoms-mask = refl
+
+-- 2. Strict separation between DENY tags (1..255), ADMIT (65536), and MALFORMED (196608)
+pub sgca-v12-deny-lt-admit : 255 < 65536
+sgca-v12-deny-lt-admit = omega
+
+pub sgca-v12-admit-lt-malformed : 65536 < 196608
+sgca-v12-admit-lt-malformed = omega
+
+-- 3. Maximum Best-of-K dual-consensus score fits safely under u64 without overflow
+-- pub_pass <= 1000, cluster <= 32, tests <= 1000 => 1000*1000000 + 32*1000 = 1000032000 < 2^32
+pub sgca-v12-codet-score-bounded : 1000 * 1000000 + 32 * 1000 < 4294967296
+sgca-v12-codet-score-bounded = omega
+
+-- 4. Frozen Panel A (17) + B (192) + C (54) + D (50) = 313 pure tests + 4 GPU trainers (44 static + 16 dynamic)
+pub sgca-v12-total-pure-tests : 17 + 192 + 54 + 50 ≡ 313
+sgca-v12-total-pure-tests = refl
+
+pub sgca-v12-total-trainer-checks : 4 * 11 + 4 * 4 ≡ 60
+sgca-v12-total-trainer-checks = refl
+
+-- 5. Monotone priority boost: exact error-signature match adds strict positive weight (+1000)
+pub sgca-v12-exact-sig-monotone : (base : ℕ) → base < base + 1000
+sgca-v12-exact-sig-monotone base = omega

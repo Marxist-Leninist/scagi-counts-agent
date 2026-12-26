@@ -1,0 +1,114 @@
+{
+  "experiments/counts-coder-v12-20261226/README.md": {
+    "bytes": 11267,
+    "sha256": "453ca63efadd79040414ef46e320a070a31740ec90157fa1a2a6bc94ac2d9f50"
+  },
+  "experiments/counts-coder-v12-20261226/freeze_panel_d.py": {
+    "bytes": 8967,
+    "sha256": "1b58c9c24d17f5e6c6323da003f921bbaaa75269e7ca6ff8b6af1598588d6738"
+  },
+  "experiments/counts-coder-v12-20261226/panel-d-hard-blind.json": {
+    "bytes": 17682,
+    "sha256": "992fe3307e8e34c7a1ec003128b5803cb39f9cb0bc552264507f51ca0f3dcc3b"
+  },
+  "experiments/counts-coder-v12-20261226/receipts/arm1_qwen3_06b_think_1shot.json": {
+    "bytes": 18936,
+    "sha256": "0676d0423af1094f749a6a8f5f3560e1a12470337b1958105666eef6ec37cd67"
+  },
+  "experiments/counts-coder-v12-20261226/receipts/arm3_qwen3_30b_v12_counts.json": {
+    "bytes": 23184,
+    "sha256": "fc5fbd2be6c463931263565df80f40954c7e022a6ac74ff00c8d5b6c0440fe98"
+  },
+  "experiments/counts-coder-v12-20261226/receipts/arm_q4_1_qwen4_35b_iq1s_1shot.json": {
+    "bytes": 17174,
+    "sha256": "8367deddae78f8b971ead88d08be520e5c76b0dfb0fe6d56a9fb85423c23fdb3"
+  },
+  "experiments/counts-coder-v12-20261226/receipts/arm_q4_2_qwen4_35b_iq1s_v12_counts.json": {
+    "bytes": 14227,
+    "sha256": "d87a74011c02eda4b240888edd24a31bfe6c8f55eb8044369a77444cd554affe"
+  },
+  "experiments/counts-coder-v12-20261226/receipts/sgca_coder_v12_rattle_receipt.json": {
+    "bytes": 2689,
+    "sha256": "f36cc54e4e3cfa8b71b995ea881501cf68ccec38ddcd815b695d211fab288bc0"
+  },
+  "experiments/counts-coder-v12-20261226/run_eval_v12.py": {
+    "bytes": 24179,
+    "sha256": "e060e36b8ae4263aa2e3844b163f8bc8239572873a3df02d9c1d294f56d31dc2"
+  },
+  "experiments/counts-coder-v12-20261226/synthesized_trainers/arm1_qwen3_06b/fresh-char-gru-trainer_train_char_gru.py": {
+    "bytes": 1793,
+    "sha256": "04538988415c2f56f14997cb6a030ddfe7d810d8542baf5070a6e157b9fbc48e"
+  },
+  "experiments/counts-coder-v12-20261226/synthesized_trainers/arm1_qwen3_06b/hard-resconv-lm-trainer_train_residual_conv_lm.py": {
+    "bytes": 2587,
+    "sha256": "c196b36cc4b247bae230c730ed61514531730bd0c9ac0d0e8c5590cc8ac86142"
+  },
+  "experiments/counts-coder-v12-20261226/synthesized_trainers/arm1_qwen3_06b/trainer-new-name_fit_byte_lm.py": {
+    "bytes": 2895,
+    "sha256": "6ee83c95fe0f0eb4b623f2b880670db04eba7070f024835bb8ddc59bfe7ba164"
+  },
+  "experiments/counts-coder-v12-20261226/synthesized_trainers/arm1_qwen3_06b/unseen-transformer_train_tiny.py": {
+    "bytes": 1583,
+    "sha256": "657cd2a23cbd7b6ee1aeeca75dbc5dd5ad6a1c5dd0bafe7990680ea4c3565862"
+  },
+  "experiments/counts-coder-v12-20261226/synthesized_trainers/arm3_qwen3_30b_v12/fresh-char-gru-trainer_train_char_gru.py": {
+    "bytes": 4230,
+    "sha256": "e83d5e9c2a03a03700882524d1759d9b829af7d84d49dfe3990967c92992fab8"
+  },
+  "experiments/counts-coder-v12-20261226/synthesized_trainers/arm3_qwen3_30b_v12/hard-resconv-lm-trainer_train_residual_conv_lm.py": {
+    "bytes": 6169,
+    "sha256": "6d7b36ff624f85df6b0d885af42b9ecfa91c3d1a5ed67969219a7bab569bd287"
+  },
+  "experiments/counts-coder-v12-20261226/synthesized_trainers/arm3_qwen3_30b_v12/trainer-new-name_fit_byte_lm.py": {
+    "bytes": 5731,
+    "sha256": "e669fb08f6036273ffc8e56afd2e45ead797cb3d06ba6eeb228b251940c6e6a5"
+  },
+  "experiments/counts-coder-v12-20261226/synthesized_trainers/arm3_qwen3_30b_v12/unseen-transformer_train_tiny.py": {
+    "bytes": 4911,
+    "sha256": "87e2dd0876a0ffcc820e8f8636d93c1789346ce2434e4188e8bf2998a2980650"
+  },
+  "experiments/counts-coder-v12-20261226/synthesized_trainers/arm_q4_1_1shot/fresh-char-gru-trainer_train_char_gru.py": {
+    "bytes": 5620,
+    "sha256": "226d33819400c2c699f6f2964e38fa051871cc9769d342c4838788c60c45e791"
+  },
+  "experiments/counts-coder-v12-20261226/synthesized_trainers/arm_q4_1_1shot/hard-resconv-lm-trainer_train_residual_conv_lm.py": {
+    "bytes": 5346,
+    "sha256": "a7cb8117e9a329d6b54df38edcc049e1f5854b5e91980f044abfd9e2ee795e72"
+  },
+  "experiments/counts-coder-v12-20261226/synthesized_trainers/arm_q4_2_v12/fresh-char-gru-trainer_train_char_gru.py": {
+    "bytes": 4885,
+    "sha256": "6bbd4d5799ec47861b41ee5745eaca3059c146a49b9ab72ddbd114d029536850"
+  },
+  "experiments/counts-coder-v12-20261226/synthesized_trainers/arm_q4_2_v12/hard-resconv-lm-trainer_train_residual_conv_lm.py": {
+    "bytes": 5635,
+    "sha256": "d3d46c91bd7cb47d8e22ecf780f9f2ab221b6d41ed97cf25ed8933edff871f87"
+  },
+  "experiments/counts-coder-v12-20261226/synthesized_trainers/arm_q4_2_v12/unseen-transformer_train_tiny.py": {
+    "bytes": 4484,
+    "sha256": "990a57851562a2ade719364e1f13305ed521f15c8b327ded4aab99565eb0a8f6"
+  },
+  "rattle/coder_v12/Lib.antt": {
+    "bytes": 206,
+    "sha256": "dffe5cdcab61c253c7930ee9d65da2daecc634d1d17ca9fe3a8def366e66e689"
+  },
+  "rattle/coder_v12/SgcaCoderV12.antt": {
+    "bytes": 1442,
+    "sha256": "dc9b6f53da8af66969e2934ee6a71d0f846bebdb7765d57c214e724841d9f00c"
+  },
+  "rattle/coder_v12/prove_coder_v12.py": {
+    "bytes": 10125,
+    "sha256": "ed1fd932f22a45ae8028cc7d6fdfad7dcb9b333c882f05ee45ddbe1daff81506"
+  },
+  "rattle/coder_v12/sgca_coder_v12_c.c": {
+    "bytes": 2384,
+    "sha256": "9dc0e03adbc6c931c3fd5cab295b0ebeadf3445cfc671b782ecb899573b42519"
+  },
+  "rattle/coder_v12/sgca_coder_v12_rattle.rt": {
+    "bytes": 7059,
+    "sha256": "7d650cba265f905edec38c051071777b9b0bec40dec3ad5895ab30bbf56d5b7e"
+  },
+  "src/sgca_coder_v12.py": {
+    "bytes": 57047,
+    "sha256": "d9aed273e772ace57570c5e69fbc249b93e4fb0c96119799b9d6d28916a3d95f"
+  }
+}
